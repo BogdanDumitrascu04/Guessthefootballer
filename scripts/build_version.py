@@ -21,11 +21,11 @@ GAME = "games/guess-the-footballer"
 
 # What the site serves to a player. images/share.jpg is left out: only link previews ask for it.
 PATTERNS = [
-    "*.html", "*.css", "pwa.js", "manifest.webmanifest",
+    "*.html", "*.css", "pwa.js",
     "fonts/*.css", "fonts/*.woff2",
     "images/logo.svg", "images/Header/*.svg", "images/icons/*",
     "vendor/*.js",
-    "data/manifest.json", "data/badges.json", "data/album/**/*.json", "data/seasons/**/*.json",
+    "data/manifest.json", "data/badges.json", "data/album/**/*.json", "data/seasons/**/*.json", "data/links/*.json",
     f"{GAME}/*.html", f"{GAME}/*.css", f"{GAME}/*.js", f"{GAME}/album/*.css", f"{GAME}/album/*.js",
 ]
 

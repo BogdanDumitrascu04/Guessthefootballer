@@ -2,17 +2,14 @@
 const MAX_ATTEMPTS = 6;
 const MAX_SUGGESTIONS = 30;
 const DIFFICULTIES = ['easy', 'medium', 'hard']; // each hides only players of its own level (data/fame.csv)
-// Each hint unlocks after this many guesses, so the game stays a deduction game.
+// Each hint unlocks after this many guesses, so the game stays a deduction game; each one opened costs one step.
+// "more" is the second clue (the first opens the round for free); the database accepts up to three (game_results.sql).
 const HINTS = [
+    { key: 'more', after: 1 },
     { key: 'team', after: 2 },
     { key: 'age', after: 4 },
 ];
-// Facts for the opening clue, by difficulty; "body" (foot and height) is the fallback, since almost everyone has it.
-const CLUES_BY_DIFFICULTY = {
-    easy: ['transfer', 'season'],
-    medium: ['transfer', 'season'],
-    hard: ['position', 'caps', 'peak', 'contract', 'body', 'born'],
-};
+const POP_TIME = 1600; // ms the points lost stay on screen
 // Letters that Unicode normalization does not reduce to a plain one.
 const SPECIAL_LETTERS = { ø: 'o', æ: 'ae', œ: 'oe', ß: 'ss', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i' };
 
@@ -23,8 +20,8 @@ const dailyMode = params.has('daily'); // the league and the player then come fr
 let difficulty = dailyMode ? 'easy' : [params.get('difficulty'), localStorage.getItem('gtf-difficulty')].find(d => DIFFICULTIES.includes(d)) ?? 'medium';
 
 let league, players, targetPlayer;
-let clues = {}; // player ID -> facts; seasons without a clues file simply have none
-let currentClue = null;
+let clues = {}; // player ID -> [clue 1, clue 2], each a list of facts; seasons without a clues file simply have none
+let currentClues = [];
 let lastRound = null; // what the result page and the account receive
 let roundStart = null; // the promise of this round's row in the account
 let rowId = null; // that row, once it exists: leaving now would count as a loss
@@ -165,7 +162,7 @@ function startRound() {
     const target = pickTarget();
     // Saved as soon as it starts, so leaving the page counts as a loss instead of erasing it.
     const start = saveRoundStart({ league: league.info.id, season: league.seasonUsed, difficulty });
-    beginRound({ target, clue: pickClue(target), start });
+    beginRound({ target, clues: cluesOf(target), start });
 }
 
 // The round of the day waits for the database, which fixes the day and allows only one.
@@ -185,11 +182,10 @@ async function startDaily() {
 // From the start, or from where a reload has interrupted it.
 function resumeDaily(target, roundId = today.roundId) {
     const made = (today.guesses ?? []).map(id => players.find(p => p.id === id)).filter(Boolean);
-    const clue = daily.pickOfDay(suitedClues(target), today.day);
-    beginRound({ target, clue, start: Promise.resolve(roundId), made, hints: today.hints ?? [] });
+    beginRound({ target, clues: cluesOf(target), start: Promise.resolve(roundId), made, hints: today.hints ?? [] });
 }
 
-function beginRound({ target, clue, start, made = [], hints = [] }) {
+function beginRound({ target, clues, start, made = [], hints = [] }) {
     started = true;
     guesses = [...made];
     lastRound = null;
@@ -201,7 +197,7 @@ function beginRound({ target, clue, start, made = [], hints = [] }) {
     cardNote = null;
     rowId = null;
     targetPlayer = target;
-    currentClue = clue;
+    currentClues = clues;
     roundStart = start;
     start.then(id => {
         if (start === roundStart) rowId = id;
@@ -215,16 +211,9 @@ function beginRound({ target, clue, start, made = [], hints = [] }) {
     focusInput();
 }
 
-function suitedClues(player) {
-    const facts = clues[player.id] || [];
-    const suited = facts.filter(f => CLUES_BY_DIFFICULTY[difficulty].includes(f.type));
-    return suited.length ? suited : facts.filter(f => f.type === 'body');
-}
-
-// A different fact each round, so the same player does not always open the same way.
-function pickClue(player) {
-    const pool = suitedClues(player);
-    return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+// Every player has his own two clues, chosen for his level (scripts/build_clues.py), so a round of the day is the same for all.
+function cluesOf(player) {
+    return clues[player.id] ?? [];
 }
 
 // After a reload, the round of the day goes on from here.
@@ -400,7 +389,7 @@ function endRound() {
         hints: [...revealedHints],
         target: targetPlayer,
         guesses,
-        clue: currentClue,
+        clues: currentClues,
     });
     if (today) daily.finish(lastRound);
     revealAfter(saveRound(roundStart, lastRound), lastRound);
@@ -413,7 +402,7 @@ function showFinished(round) {
     lastRound = round;
     targetPlayer = round.target;
     guesses = round.guesses;
-    currentClue = round.clue;
+    currentClues = round.clues;
     if (dailyState === 'unsaved') { // the connection was lost at the end of the round
         roundStart = Promise.resolve(today.roundId);
         revealAfter(saveRound(roundStart, round), round);
@@ -626,7 +615,7 @@ function render() {
 }
 
 function renderClue() {
-    const card = createClueCard(currentClue, difficulty);
+    const card = createClueCard(currentClues, difficulty, { more: revealedHints.has('more') });
     document.getElementById('clue').replaceChildren(...(card ? [card] : []));
     const text = card?.querySelector('.clue-text');
     if (!text || !document.body.classList.contains('typing') || text.scrollHeight <= text.clientHeight + 2) return;
@@ -708,7 +697,20 @@ function createSaveStatus() {
 function renderHints() {
     hintsBox.innerHTML = '';
     if (roundOver) return;
-    for (const { key, after } of HINTS) hintsBox.appendChild(createHint(key, after));
+    for (const { key, after } of HINTS) {
+        if (key === 'more' && currentClues.length < 2) continue; // a player the data knows little about has one clue
+        hintsBox.appendChild(createHint(key, after));
+    }
+}
+
+// What the next guess would bring if it found the player, with this many hints open (the rule of roundPoints()).
+function pointsIfFoundNext(hintsOpen) {
+    const steps = Math.max(1, MAX_ATTEMPTS + 1 - (guesses.length + 1) - hintsOpen);
+    return POINT_STEP * DIFFICULTY_MULTIPLIER[difficulty] * steps;
+}
+
+function hintCost() {
+    return pointsIfFoundNext(revealedHints.size) - pointsIfFoundNext(revealedHints.size + 1);
 }
 
 function createHint(key, after) {
@@ -718,29 +720,52 @@ function createHint(key, after) {
     label.className = 'hint-label';
     const value = document.createElement('span');
     value.className = 'hint-value';
+    const name = key === 'more' ? t('hintMore') : t(key);
     if (revealedHints.has(key)) {
         chip.className = 'hint-chip revealed';
         chip.disabled = true;
-        label.textContent = t(key);
-        if (key === 'team') value.appendChild(createTeamLogo(targetPlayer.team, 'hint-logo'));
-        value.append(String(targetPlayer[key]));
+        label.textContent = name;
+        if (key === 'more') value.textContent = t('hintShown');
+        else {
+            if (key === 'team') value.appendChild(createTeamLogo(targetPlayer.team, 'hint-logo'));
+            value.append(String(targetPlayer[key]));
+        }
     } else if (guesses.length >= after) {
+        const cost = hintCost();
         chip.className = 'hint-chip ready';
-        label.textContent = `💡 ${t(key)}`;
-        value.textContent = t('hintShow');
+        label.textContent = `💡 ${name}`;
+        value.textContent = cost ? `${t('hintShow')} · ${t('hintCost', { n: cost })}` : t('hintShow');
         chip.addEventListener('click', () => {
+            const over = chip.offsetLeft + chip.offsetWidth / 2; // the chip is drawn again, so its place is kept first
             revealedHints.add(key);
             keepProgress();
             renderHints();
+            if (key === 'more') renderClue();
+            showPointsLost(cost, over);
         });
     } else {
         chip.className = 'hint-chip locked';
         chip.disabled = true;
-        label.textContent = `🔒 ${t(key)}`;
-        value.textContent = t('hintAfter', { n: after });
+        label.textContent = `🔒 ${name}`;
+        value.textContent = after === 1 ? t('hintAfterOne') : t('hintAfter', { n: after });
     }
     chip.append(label, value);
     return chip;
+}
+
+// The points a hint costs, shown for a moment where it was opened (Bogdan, 25 Nov); a win keeps one step, so it can cost nothing.
+function showPointsLost(cost, over) {
+    const pop = document.createElement('div');
+    pop.className = 'points-pop';
+    pop.style.left = `${over}px`;
+    pop.setAttribute('role', 'status');
+    const lost = document.createElement('strong');
+    lost.textContent = cost ? t('pointsLost', { n: cost }) : t('pointsKept');
+    const now = document.createElement('span');
+    now.textContent = t('worthNow', { n: pointsIfFoundNext(revealedHints.size) });
+    pop.append(lost, now);
+    hintsBox.append(pop);
+    setTimeout(() => pop.remove(), POP_TIME);
 }
 
 function renderAttempts() {

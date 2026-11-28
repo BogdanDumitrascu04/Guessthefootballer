@@ -268,46 +268,6 @@ h2 {
     list-style: none;
 }
 
-.install-button {
-    display: inline-flex;
-    gap: 8px;
-    align-items: center;
-    padding: 8px 16px;
-    font: inherit;
-    font-weight: 600;
-    color: var(--accent);
-    cursor: pointer;
-    background: transparent;
-    border: 1px solid var(--accent);
-    border-radius: 8px;
-}
-
-.install-button:hover {
-    color: var(--on-accent);
-    background: var(--accent);
-}
-
-.install-button svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.install-button[hidden],
-.install-hint[hidden] {
-    display: none;
-}
-
-.install-hint {
-    margin: 0;
-    font-size: 0.875rem;
-    color: var(--muted);
-}
-
 .stats strong {
     font-family: var(--font-display);
     font-size: 1.5rem;

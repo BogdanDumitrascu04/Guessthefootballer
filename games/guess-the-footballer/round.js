@@ -1,9 +1,15 @@
 // A finished round as a short text that fits in a link. It keeps only what happened; whether the
 // round was won, the colours and the points are worked out from it. Each player carries what was
 // shown during the round, so a later transfer or birthday does not change an old round.
-const ROUND_VERSION = 2; // bump when the format changes, and keep reading the old versions
-const READABLE_VERSIONS = [1, 2]; // 2 added the opening clue
-const CLUE_TYPES = ['transfer', 'season', 'position', 'caps', 'peak', 'contract', 'body', 'born'];
+const ROUND_VERSION = 3; // bump when the format changes, and keep reading the old versions
+const READABLE_VERSIONS = [1, 2, 3]; // 2 added the opening clue; 3 holds both clues, each a list of facts
+const CLUE_TYPES = [
+    'position', 'goals', 'assists', 'goalsAssists', 'defenderGoals', 'yellows', 'reds', 'allGames', 'games', 'noYellows',
+    'uclWins', 'worldCup', 'ballonDor', 'cleanSheets', 'moment', 'playedFor', 'academy', 'transfer', 'promoted', 'debut',
+    'leagues', 'alsoLeague', 'born', 'bornYear', 'height', 'foot', 'footHeight', 'peakOver', 'uclGames', 'uclPlayed',
+    'oneClub', 'family', 'contract',
+    'season', 'caps', 'peak', 'body', // the first clues, in version 2 links
+];
 const PLAYER_FIELDS = ['id', 'name', 'team', 'position', 'age', 'number', 'nationality', 'photo'];
 const OWN_PORTRAIT = /^images\/portraits\/(?!.*\.\.)[\w./ -]+$/;
 
@@ -18,7 +24,7 @@ function snapshot(player) {
     return copy;
 }
 
-function createRound({ league, season, difficulty, date, max, hints, target, guesses, clue = null }) {
+function createRound({ league, season, difficulty, date, max, hints, target, guesses, clues = [] }) {
     const copy = snapshot(target);
     return {
         league,
@@ -27,7 +33,8 @@ function createRound({ league, season, difficulty, date, max, hints, target, gue
         date,
         max, // the attempt limit of that day: a later change of rules must not rewrite old rounds
         hints: [...hints],
-        clue: clue ? { ...clue } : null, // the opening clue the player saw, so a friend sees it too
+        // Both clues travel with the round, so a friend sees what the player saw; the second only if it was opened.
+        clues: clues.map(clue => clue.map(fact => ({ ...fact }))),
         target: copy,
         // The winning guess is the target itself, so it is stored once and compared by identity.
         guesses: guesses.map(p => (p === target ? copy : snapshot(p))),
@@ -86,29 +93,42 @@ function encodeRound(round) {
     const order = round.guesses.map(p => players.indexOf(p));
     const packed = [
         ROUND_VERSION, round.league, round.season, round.difficulty, round.date, round.max, round.hints, players.map(packPlayer), order,
-        round.clue,
+        round.clues,
     ];
     return toBase64Url(JSON.stringify(packed));
 }
 
-// A clue from a link is shown as text only; anything that is not a known type with plain values is dropped.
-function cleanClue(clue) {
-    if (!clue || typeof clue !== 'object' || Array.isArray(clue) || !CLUE_TYPES.includes(clue.type)) return null;
-    const plain = value => value === null || ['string', 'number'].includes(typeof value);
-    const ok = Object.values(clue).every(v => plain(v) || (Array.isArray(v) && v.length === 2 && v.every(plain)));
-    return ok ? clue : null;
+// A fact from a link is shown as text only; anything that is not a known type with plain values is dropped.
+// Lists are short: a fee band, two or three clubs, the years of a title.
+function cleanFact(fact) {
+    if (!fact || typeof fact !== 'object' || Array.isArray(fact) || !CLUE_TYPES.includes(fact.type)) return null;
+    const plain = value => value === null || ['string', 'number', 'boolean'].includes(typeof value);
+    const ok = Object.values(fact).every(v => plain(v) || (Array.isArray(v) && v.length <= 3 && v.every(plain)));
+    return ok ? fact : null;
+}
+
+function cleanClues(clues, version) {
+    if (version < 3) return clues && cleanFact(clues) ? [[clues]] : []; // version 2: one fact, the opening clue
+    if (!Array.isArray(clues)) return [];
+    const out = [];
+    for (const clue of clues.slice(0, 2)) {
+        const facts = Array.isArray(clue) ? clue.slice(0, 3).map(cleanFact) : [];
+        if (!facts.length || facts.includes(null)) break; // a second clue never stands without its first
+        out.push(facts);
+    }
+    return out;
 }
 
 // Links are typed, cut and pasted by people, so anything unreadable gives null instead of an error.
 function decodeRound(code) {
     try {
-        const [version, league, season, difficulty, date, max, hints, players, order, clue] = JSON.parse(fromBase64Url(code));
+        const [version, league, season, difficulty, date, max, hints, players, order, clues] = JSON.parse(fromBase64Url(code));
         if (!READABLE_VERSIONS.includes(version) || !Array.isArray(players) || !players.length || !Array.isArray(order)) return null;
         if (!players.every(p => Array.isArray(p) && typeof p[1] === 'string' && p[1])) return null; // every player needs a name
         if (!Number.isInteger(max) || max < 1 || !Array.isArray(hints) || order.some(i => !Number.isInteger(i) || i < 0 || i >= players.length)) return null;
         const unpacked = players.map(unpackPlayer);
-        const opening = version >= 2 ? cleanClue(clue) : null;
-        return { league, season, difficulty, date, max, hints, clue: opening, target: unpacked[0], guesses: order.map(i => unpacked[i]) };
+        const shown = version >= 2 ? cleanClues(clues, version) : [];
+        return { league, season, difficulty, date, max, hints, clues: shown, target: unpacked[0], guesses: order.map(i => unpacked[i]) };
     } catch {
         return null;
     }

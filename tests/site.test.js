@@ -65,25 +65,19 @@ test('the browser checks a file the same way git does', async () => {
 });
 
 test('the site has one name, the same on every page', () => {
-    for (const file of [...CODE, 'manifest.webmanifest', 'README.md']) assert.doesNotMatch(read(file), /Bogdy/, file);
+    for (const file of [...CODE, 'README.md']) assert.doesNotMatch(read(file), /Bogdy/, file);
     for (const page of PAGES.filter(page => page !== 'privacy-policy.html')) {
         assert.match(read(page), /class="brand-name"><span>Guess the<\/span> <strong>Footballer<\/strong>/, page);
     }
 });
 
-test('every page can be installed', () => {
+// Only the offline copy: the site is not offered as an installable app (decided 28 nov).
+test('every page keeps the offline copy, and none offers to install the site', () => {
     for (const page of PAGES) {
-        for (const file of ['manifest.webmanifest', 'pwa.js', 'images/icons/apple-touch-icon.png']) assert.ok(filesOf(page).includes(file), `${page}: ${file}`);
+        assert.ok(filesOf(page).includes('pwa.js'), `${page}: pwa.js`);
+        assert.doesNotMatch(read(page), /rel="manifest"|installButton/, page);
     }
-});
-
-test('the icons of the app have the sizes the manifest says', () => {
-    const { icons } = JSON.parse(read('manifest.webmanifest'));
-    for (const icon of icons.filter(i => i.type === 'image/png')) {
-        const png = fs.readFileSync(path.join(ROOT, icon.src));
-        assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, icon.sizes, icon.src);
-    }
-    assert.ok(icons.some(icon => icon.purpose === 'maskable'));
+    assert.equal(exists('manifest.webmanifest'), false);
 });
 
 test('the four languages have the same texts', () => {

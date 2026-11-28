@@ -13,7 +13,7 @@ create table if not exists game_results (
     -- Written once, by finish_round().
     finished_at      timestamptz,
     guesses          smallint,
-    hints_used       smallint    check (hints_used between 0 and 2), -- two hints exist: team and age
+    hints_used       smallint    check (hints_used between 0 and 3), -- three hints: the second clue, the team, the age
     won              boolean,
     target_player_id integer,    -- football-data.org ID, unknown for 2024-25; no foreign key while players is empty
     round_code       text,       -- encodeRound(), opened by result.html?r=
@@ -36,6 +36,11 @@ create table if not exists game_results (
         or (finished_at is not null and num_nulls(guesses, hints_used, won, round_code) = 0)
     )
 );
+
+-- The second clue became a third hint on 29 Nov 2026 (HINTS in engine.js). A table made before that keeps its old
+-- limit of two, because "create table if not exists" does not touch it: the check is replaced on every run.
+alter table game_results drop constraint if exists game_results_hints_used_check;
+alter table game_results add constraint game_results_hints_used_check check (hints_used between 0 and 3);
 
 -- The game's attempt limit (MAX_ATTEMPTS in engine.js), set by the database, not by the browser.
 -- Applied on every run: changing it here changes new rounds only; old ones keep the limit they were played with.

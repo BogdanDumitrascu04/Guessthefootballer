@@ -159,7 +159,7 @@ function createTile(player, { key, numeric }, target, hidden = false) {
     return tile;
 }
 
-// The opening clue: the game and the result page write the same sentence from the same fact.
+// The clues: the game and the result page write the same sentence from the same facts (data/.../clues, build_clues.py).
 const CLUE_WHEN = { summer: 'whenSummer', winter: 'whenWinter', year: 'whenYear' };
 
 function clueMoney([min, max]) {
@@ -182,23 +182,132 @@ function clueHeight(cm) {
     return `${(cm / 100).toLocaleString(currentLanguage, { minimumFractionDigits: 2 })} m`;
 }
 
+// "7 goals", "1 gol", "20 de goluri": the browser knows each language's plural forms.
+function counted(word, n) {
+    const rule = new Intl.PluralRules(currentLanguage).select(n);
+    const key = `n_${word}_${rule}`;
+    const text = t(key, { n });
+    return text === key ? t(`n_${word}_other`, { n }) : text;
+}
+
+function ordinal(n) {
+    if (currentLanguage === 'en') {
+        const suffix = { one: 'st', two: 'nd', few: 'rd' }[new Intl.PluralRules('en', { type: 'ordinal' }).select(n)] ?? 'th';
+        return `${n}${suffix}`;
+    }
+    if (currentLanguage === 'fr') return n === 1 ? '1er' : `${n}e`;
+    if (currentLanguage === 'es') return `${n}.º`;
+    return String(n);
+}
+
+function cluePlace(c) {
+    return t(c.tie ? 'placeTie' : 'place', { n: ordinal(c.rank) });
+}
+
+// Top-5 league names are the same everywhere; another league reads better as a country ("a Belgian club").
+function clueLeague(name) {
+    const key = `league_${name}`;
+    const own = t(key);
+    return own === key ? name : own;
+}
+
+function clueWhen(c) {
+    return c.year ? t(CLUE_WHEN[c.window] || 'whenYear', { year: c.year }) : '';
+}
+
+function clueList(names) {
+    return new Intl.ListFormat(currentLanguage, { type: 'conjunction' }).format(names);
+}
+
+// How a player arrived. Older links carry the first version of this fact (league, window, fee): it reads the same way.
+function clueMove(c) {
+    const when = clueWhen(c);
+    const fee = c.fee ? t('forFee', { fee: clueMoney(c.fee) }) : '';
+    const free = c.free ? t('forFree') : '';
+    const league = c.league && clueLeague(c.league);
+    if (c.rival === 'rival') return t('moveRival', { when });
+    if (c.rival === 'city') return c.free ? t('moveCityRival', { when }) + free : t('moveFromCityRival', { when }) + fee;
+    if (c.to || c.into) {
+        if (!league) return t('moveInto', { into: clueLeague(c.into), when });
+        return t('moveBetween', { league, to: clueLeague(c.to || c.into), when }) + fee;
+    }
+    if (c.changed) return t('moveChanged', { when });
+    if (c.outside === 'europe') return t('moveOutsideEurope', { when });
+    if (c.outside) return t('moveOutside', { when }) + fee;
+    if (c.from) return t(when ? 'moveFrom' : 'moveFromAny', { club: c.from, when }) + fee + free;
+    if (league) return t(when ? (c.same ? 'moveSameLeague' : 'moveLeague') : 'moveLeagueAny', { league, when }) + fee + free;
+    if (c.fee) return t(when ? 'moveFee' : 'moveFeeAny', { fee: clueMoney(c.fee), when });
+    return t('moveWhen', { when });
+}
+
+function clueTrophies(c) {
+    if (c.n === 1) {
+        if (c.club && c.year) return t('clueUclWinWith', { club: c.club, year: c.year });
+        return c.year ? t('clueUclWinYear', { year: c.year }) : t('clueUclWin');
+    }
+    const years = c.years ? t('clueUclYears', { years: c.years.join(', ') }) : '';
+    const clubs = c.clubs ? t('clueUclClubs', { n: c.clubs }) : '';
+    return t('clueUclWins', { times: counted('times', c.n) }) + years + clubs;
+}
+
+const MOMENTS = { finalWinner: 'momentFinalWinner', finalTwice: 'momentFinalTwice', finalGoal: 'momentFinalGoal',
+    finalAssist: 'momentFinalAssist', semiWinner: 'momentSemiWinner' };
+
 const CLUE_TEXT = {
-    transfer: c => t(c.league ? 'clueTransfer' : 'clueTransferNoLeague', {
-        when: t(CLUE_WHEN[c.window] || 'whenYear', { year: c.year }), league: c.league, fee: clueMoney(c.fee),
-    }),
+    position: c => t(`pos_${c.detail}`),
+    goals: c => {
+        if (c.rank) return t('clueGoalsRank', { place: cluePlace(c), league: c.league, goals: counted('goals', c.n) });
+        const games = c.games ? t('clueInGames', { games: counted('games', c.games) }) : '';
+        return t('clueGoals', { goals: counted('goals', c.n), league: c.league }) + games;
+    },
+    assists: c => (c.rank
+        ? t('clueAssistsRank', { place: cluePlace(c), league: c.league, n: c.n })
+        : t('clueAssists', { assists: counted('assists', c.n), league: c.league })),
+    goalsAssists: c => t('clueGoalsAssists', { goals: counted('goals', c.goals), assists: counted('assists', c.assists), league: c.league }),
+    defenderGoals: c => (c.rank === 1 && !c.tie
+        ? t('clueDefenderTop', { league: c.league, n: c.n })
+        : t('clueDefenderRank', { place: cluePlace(c), league: c.league, n: c.n })),
+    yellows: c => t('clueYellows', { place: cluePlace(c), league: c.league, n: c.n }),
+    reds: c => t('clueReds', { reds: counted('reds', c.n), league: c.league }),
+    allGames: c => t('clueAllGames', { league: c.league }),
+    games: c => t('clueGames', { games: counted('games', c.n), league: c.league }),
+    noYellows: c => t('clueNoYellows', { games: counted('games', c.games), league: c.league }),
+    uclWins: clueTrophies,
+    worldCup: c => t('clueWorldCup', c),
+    ballonDor: c => t('clueBallonDor', c),
+    cleanSheets: c => t('clueCleanSheets', c),
+    moment: c => t(MOMENTS[c.what] ?? 'momentFinalGoal', { cup: t(`cupOf_${c.cup}`), year: c.year, against: c.against }),
+    playedFor: c => t(c.also ? 'clueBigClubsAlso' : 'clueBigClubs', { clubs: clueList(c.clubs) }),
+    academy: c => t('clueAcademy', c),
+    transfer: clueMove,
+    promoted: c => t('cluePromoted', c),
+    debut: c => t('clueDebut', { league: c.league, age: counted('age', c.age) }),
+    leagues: c => t('clueLeagues', c),
+    alsoLeague: c => t('clueAlsoLeague', { league: c.league }),
+    born: c => t('clueBornIn', { country: clueCountry(c.country) }),
+    bornYear: c => t('clueBornYear', c),
+    height: c => t('clueHeightOnly', { height: clueHeight(c.cm) }),
+    foot: c => t(`clueFoot_${c.foot}`),
+    footHeight: c => `${t(`clueFoot_${c.foot}`)}, ${t('clueHeightOnly', { height: clueHeight(c.cm) })}`,
+    peakOver: c => t('cluePeakOver', c),
+    uclGames: c => t('clueUclGames', { games: counted('games', c.n) }),
+    uclPlayed: () => t('clueUclPlayed'),
+    oneClub: c => t(c.pro ? 'clueOneClubPro' : 'clueOneClub'),
+    family: c => t(`family_${c.relation}`, c),
+    contract: c => t('clueUntil', c),
+    // The first clues, still in links shared before 29 Nov 2026.
     season: c => t('clueSeason', c),
-    position: c => t('cluePosition', { detail: t(`pos_${c.detail}`) }),
     caps: c => t('clueCaps', c),
     peak: c => t('cluePeak', { value: clueMoney(c.value) }),
-    contract: c => t('clueContract', c),
     body: c => [c.foot && t('clueFoot', { foot: t(`foot_${c.foot}`) }), c.height && t('clueHeight', { height: clueHeight(c.height) })]
         .filter(Boolean).join(' · '),
-    born: c => t('clueBorn', { country: clueCountry(c.country) }),
 };
 
+// A clue is a list of facts ("Fundaș central, 1,94 m"); an old link has a single fact instead.
 function describeClue(clue) {
-    const text = clue && CLUE_TEXT[clue.type];
-    return text ? text(clue) : null;
+    const facts = Array.isArray(clue) ? clue : clue ? [clue] : [];
+    const text = facts.map(f => CLUE_TEXT[f?.type]?.(f)).filter(Boolean).join(', ');
+    return text ? text[0].toUpperCase() + text.slice(1) : null;
 }
 
 // Stars are recognised by their careers, lesser-known players by curiosities (Bogdan's choice, 23 Nov 2026).
@@ -206,8 +315,10 @@ function clueTitle(difficulty) {
     return t(difficulty === 'hard' ? 'clueTrivia' : 'clueScout');
 }
 
-function createClueCard(clue, difficulty) {
-    const text = describeClue(clue);
+// The first clue is free; the second shows once its hint is opened.
+function createClueCard(clues, difficulty, { more = false } = {}) {
+    const [first, second] = clues ?? [];
+    const text = describeClue(first);
     if (!text) return null;
     const card = document.createElement('section');
     card.className = 'clue-card';
@@ -218,5 +329,12 @@ function createClueCard(clue, difficulty) {
     body.className = 'clue-text';
     body.textContent = text; // a clue can come from a link anyone can edit: text only, never HTML
     card.append(title, body);
+    const extra = more && describeClue(second);
+    if (extra) {
+        const line = document.createElement('p');
+        line.className = 'clue-text clue-second';
+        line.textContent = extra;
+        card.append(line);
+    }
     return card;
 }

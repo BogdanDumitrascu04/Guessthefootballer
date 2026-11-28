@@ -1,0 +1,460 @@
+// The Link: two clubs, name a player who played for both. The pairs and every valid answer come from
+// data/links/links.json (scripts/build_links.py); the page judges a name only against that list.
+// link.html is the pair of the day, the same for everyone; link.html?endless is the endless run.
+const linkGame = (() => {
+    const TRIES = 3; // a day's tries, and the lives of an endless run
+    const EASY_START = 3; // an endless run opens with pairs of the day, which have more famous answers
+    const MAX_SUGGESTIONS = 30;
+    const SHOWN_ANSWERS = 12;
+    const DAY_RECORD = 'gtf-link-daily';
+    const BEST_RECORD = 'gtf-link-best';
+    const DAY_LENGTH = 86_400_000;
+    const SPECIAL_LETTERS = { ø: 'o', æ: 'ae', œ: 'oe', ß: 'ss', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i' };
+
+    // The same rules as the search box of the main game (engine.js), so a name is found the same way in both.
+    function normalize(text) {
+        return text
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[̀-ͯ]/g, '')
+            .replace(/[øæœßłđðþı]/g, letter => SPECIAL_LETTERS[letter])
+            .replace(/['’.]/g, '')
+            .replace(/-/g, ' ')
+            .trim();
+    }
+
+    // The file, ready to search: players keep the file's order (the most valuable first).
+    function prepare(data) {
+        const players = data.players.map(([id, name]) => ({ id, name, search: normalize(name) }));
+        const pairs = data.pairs.map(([a, b, answers], index) => ({ index, clubs: [a, b], answers }));
+        return { clubs: data.clubs, players, byId: new Map(players.map(p => [p.id, p])), pairs, daily: data.daily };
+    }
+
+    // One pair a day, from the day's date alone: everyone gets the same one without asking a server.
+    function pairOfDay(game, day) {
+        const list = game.daily.length ? game.daily : game.pairs.map(pair => pair.index);
+        return game.pairs[list[Math.floor(Date.parse(day) / DAY_LENGTH) % list.length]];
+    }
+
+    // The next pair of an endless run, never one already seen while others are left.
+    function nextPair(game, seen, random = Math.random) {
+        const easy = game.daily.filter(i => !seen.has(i));
+        const rest = game.pairs.map(pair => pair.index).filter(i => !seen.has(i));
+        const pool = seen.size < EASY_START && easy.length ? easy : rest.length ? rest : game.pairs.map(pair => pair.index);
+        return game.pairs[pool[Math.floor(random() * pool.length)]];
+    }
+
+    function isAnswer(pair, playerId) {
+        return pair.answers.includes(playerId);
+    }
+
+    function matchRank(player, input) {
+        if (player.search === input) return -1;
+        if (player.search.startsWith(input)) return 0;
+        return ` ${player.search}`.includes(` ${input}`) ? 1 : 2; // a surname beats the middle of a word
+    }
+
+    // A stable sort keeps the most valuable first among names that match equally well.
+    function suggest(game, text, excluded = []) {
+        const input = normalize(text);
+        if (!input) return [];
+        return game.players
+            .filter(p => p.search.includes(input) && !excluded.includes(p.id))
+            .sort((a, b) => matchRank(a, input) - matchRank(b, input))
+            .slice(0, MAX_SUGGESTIONS);
+    }
+
+    function findByName(game, text) {
+        const wanted = normalize(text);
+        return game.players.find(p => p.search === wanted) ?? null;
+    }
+
+    // What a day looks like from its guesses (player IDs, in order).
+    function dayState(pair, guesses) {
+        const won = guesses.some(id => isAnswer(pair, id));
+        const wrong = guesses.filter(id => !isAnswer(pair, id)).length;
+        return { won, wrong, left: TRIES - wrong, over: won || wrong >= TRIES };
+    }
+
+    // ❌❌✅: the tries without the names, so a shared result gives nothing away.
+    function shareGrid(pair, guesses) {
+        return guesses.map(id => (isAnswer(pair, id) ? '✅' : '❌')).join('');
+    }
+
+    function romanianClock(now = new Date()) {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/Bucharest', year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+        }).formatToParts(now);
+        const part = type => parts.find(p => p.type === type).value;
+        const seconds = Number(part('hour')) * 3600 + Number(part('minute')) * 60 + Number(part('second'));
+        return { day: `${part('year')}-${part('month')}-${part('day')}`, msToMidnight: (86_400 - seconds) * 1000 };
+    }
+
+    function timeLeft(ms) {
+        const seconds = Math.max(0, Math.ceil(ms / 1000));
+        return [seconds / 3600, (seconds / 60) % 60, seconds % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':');
+    }
+
+    const logic = { TRIES, normalize, prepare, pairOfDay, nextPair, isAnswer, suggest, findByName, dayState, shareGrid, romanianClock, timeLeft };
+    if (typeof document === 'undefined' || !document.getElementById('linkGame')) return logic;
+
+    // The page
+    const endless = new URLSearchParams(location.search).has('endless');
+    const $ = id => document.getElementById(id);
+    const input = $('guessInput');
+    const resultsBox = document.querySelector('.result-box');
+    let game = null;
+    let pair = null;
+    let guesses = [];
+    let highlighted = -1;
+    const run = { score: 0, lives: TRIES, seen: new Set(), solved: false, startBest: 0, newBest: false };
+    let today = null;
+
+    // A private window may refuse to store anything: the game still works, it only forgets.
+    function readStored(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key));
+        } catch {
+            return null;
+        }
+    }
+
+    function store(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch (error) {
+            console.warn('Not kept in this browser:', error.message);
+        }
+    }
+
+    function roundOver() {
+        return endless ? run.solved || run.lives === 0 : dayState(pair, guesses).over;
+    }
+
+    function clubCard(clubId) {
+        const [name, league] = game.clubs[clubId];
+        const card = document.createElement('div');
+        card.className = 'link-club';
+        leagueMarks.paint(card, league);
+        const mark = leagueMarks.create(league);
+        const label = document.createElement('strong');
+        label.className = 'link-club-name';
+        label.textContent = name;
+        card.append(...(mark ? [mark] : []), label);
+        return card;
+    }
+
+    function drawPair() {
+        const box = $('linkClubs');
+        const joint = document.createElement('span');
+        joint.className = 'link-joint';
+        joint.setAttribute('aria-hidden', 'true');
+        joint.textContent = '+';
+        box.replaceChildren(clubCard(pair.clubs[0]), joint, clubCard(pair.clubs[1]));
+        box.setAttribute('aria-label', game.clubs[pair.clubs[0]][0] + ' + ' + game.clubs[pair.clubs[1]][0]);
+    }
+
+    function chip(text, extra = '') {
+        const span = document.createElement('span');
+        span.className = `counter-chip ${extra}`;
+        span.textContent = text;
+        return span;
+    }
+
+    function drawMeta() {
+        const meta = $('linkMeta');
+        if (endless) {
+            const best = Math.max(readStored(BEST_RECORD) ?? 0, run.score);
+            meta.replaceChildren(
+                chip(t('linkScore', { n: run.score }), 'link-score'),
+                chip(`${'♥'.repeat(run.lives)}${'♡'.repeat(TRIES - run.lives)}`, 'link-lives'),
+                chip(t('linkBest', { n: best })),
+            );
+            meta.lastChild.previousSibling.setAttribute('aria-label', t('linkLives', { n: run.lives }));
+        } else {
+            const { left } = dayState(pair, guesses);
+            meta.replaceChildren(chip(dateLabel(today.day)), chip(t(left === 1 ? 'linkTriesOne' : 'linkTries', { n: left })));
+        }
+    }
+
+    function dateLabel(day) {
+        return new Date(`${day}T12:00:00`).toLocaleDateString(currentLanguage, { day: 'numeric', month: 'long' });
+    }
+
+    function drawGuesses() {
+        const list = $('linkGuesses');
+        list.replaceChildren(...guesses.slice().reverse().map(id => {
+            const li = document.createElement('li');
+            const right = isAnswer(pair, id);
+            li.className = right ? 'right' : 'wrong';
+            const mark = document.createElement('span');
+            mark.className = 'link-mark';
+            mark.setAttribute('aria-hidden', 'true');
+            mark.textContent = right ? '✓' : '✗';
+            const name = document.createElement('span');
+            name.textContent = game.byId.get(id)?.name ?? id;
+            const said = document.createElement('span');
+            said.className = 'visually-hidden';
+            said.textContent = right ? t('linkRightShort') : t('linkWrongShort');
+            li.append(mark, name, said);
+            return li;
+        }));
+    }
+
+    function drawAnswers() {
+        const box = document.createElement('div');
+        box.className = 'link-answers';
+        const title = document.createElement('p');
+        title.textContent = t('linkAnswers', { n: pair.answers.length });
+        const list = document.createElement('ul');
+        for (const id of pair.answers.slice(0, SHOWN_ANSWERS)) {
+            const li = document.createElement('li');
+            li.textContent = game.byId.get(id)?.name ?? id;
+            if (guesses.includes(id)) li.className = 'named';
+            list.append(li);
+        }
+        box.append(title, list);
+        const more = pair.answers.length - SHOWN_ANSWERS;
+        if (more > 0) {
+            const line = document.createElement('p');
+            line.className = 'link-more';
+            line.textContent = t('linkMore', { n: more });
+            box.append(line);
+        }
+        return box;
+    }
+
+    function button(textKey, onClick, className = 'primary-button') {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = className;
+        b.textContent = t(textKey);
+        b.addEventListener('click', onClick);
+        return b;
+    }
+
+    function countdown() {
+        const line = document.createElement('p');
+        line.className = 'link-next-day';
+        const draw = () => {
+            const clock = romanianClock();
+            if (clock.day !== today.day) {
+                const link = document.createElement('a');
+                link.className = 'link-button';
+                link.href = 'link.html';
+                link.textContent = t('linkReady');
+                line.replaceChildren(link);
+                return false;
+            }
+            line.textContent = t('linkNextDay', { time: timeLeft(clock.msToMidnight) });
+            return true;
+        };
+        if (draw()) {
+            const timer = setInterval(() => {
+                if (!line.isConnected || !draw()) clearInterval(timer);
+            }, 1000);
+        }
+        return line;
+    }
+
+    async function share() {
+        const [a, b] = pair.clubs.map(id => game.clubs[id][0]);
+        const { won } = dayState(pair, guesses);
+        const text = `${t('linkDaily')} · ${dateLabel(today.day)}\n${a} + ${b}\n${shareGrid(pair, guesses)} ${won ? guesses.length : 'X'}/${TRIES}`;
+        const url = new URL('link.html', location.href).href;
+        try {
+            if (navigator.share) {
+                await navigator.share({ text, url });
+                return;
+            }
+            await navigator.clipboard.writeText(`${text}\n${url}`);
+            $('linkFeedback').textContent = t('linkCopied');
+        } catch (error) {
+            if (error.name !== 'AbortError') console.warn('Not shared:', error.message);
+        }
+    }
+
+    function drawOutcome() {
+        const box = $('linkOutcome');
+        const feedback = $('linkFeedback');
+        const actions = $('linkActions');
+        box.querySelector('.link-answers')?.remove();
+        actions.replaceChildren();
+        document.body.classList.toggle('round-over', roundOver());
+        input.disabled = roundOver();
+        if (!roundOver()) {
+            if (endless) actions.append(button('linkSkip', skip, 'secondary-button'));
+            return;
+        }
+        const found = guesses.find(id => isAnswer(pair, id));
+        if (endless) {
+            if (run.solved) {
+                feedback.textContent = t('linkRight', { name: game.byId.get(found).name });
+                actions.append(button('linkNext', nextRound));
+            } else {
+                feedback.textContent = t(run.newBest ? 'linkNewBest' : 'linkGameOver', { n: run.score });
+                actions.append(button('linkAgain', newRun));
+            }
+        } else {
+            feedback.textContent = found ? t('linkRight', { name: game.byId.get(found).name }) : t('linkLost');
+            actions.append(button('shareShort', share));
+            const other = document.createElement('a');
+            other.className = 'secondary-button';
+            other.href = 'link.html?endless';
+            other.textContent = t('linkPlayEndless');
+            actions.append(other, countdown());
+        }
+        actions.after(drawAnswers()); // the buttons stay right under the message, in sight on a phone
+    }
+
+    function draw() {
+        drawPair();
+        drawMeta();
+        drawGuesses();
+        drawOutcome();
+    }
+
+    function closeSuggestions() {
+        resultsBox.replaceChildren();
+        highlighted = -1;
+    }
+
+    function showSuggestions() {
+        closeSuggestions();
+        const matches = suggest(game, input.value, guesses);
+        if (!matches.length) return;
+        const list = document.createElement('ul');
+        list.setAttribute('role', 'listbox');
+        for (const p of matches) {
+            const li = document.createElement('li');
+            li.dataset.id = p.id;
+            li.setAttribute('role', 'option');
+            li.textContent = p.name;
+            list.append(li);
+        }
+        resultsBox.append(list);
+        highlight(0, false);
+    }
+
+    function highlight(index, scroll = true) {
+        const items = [...resultsBox.querySelectorAll('li')];
+        highlighted = index;
+        items.forEach((li, i) => li.classList.toggle('active', i === index));
+        if (scroll) items[index]?.scrollIntoView({ block: 'nearest' });
+    }
+
+    function guess(player) {
+        closeSuggestions();
+        const feedback = $('linkFeedback');
+        if (!player) {
+            feedback.textContent = t('notFound');
+            return;
+        }
+        if (guesses.includes(player.id)) {
+            feedback.textContent = t('alreadyGuessed', { name: player.name });
+            return;
+        }
+        input.value = '';
+        guesses.push(player.id);
+        const right = isAnswer(pair, player.id);
+        if (endless) {
+            if (right) {
+                run.solved = true;
+                run.score += 1;
+                if (run.score > (readStored(BEST_RECORD) ?? 0)) store(BEST_RECORD, run.score); // kept even if the tab is closed mid-run
+            } else {
+                run.lives -= 1;
+            }
+            if (run.lives === 0) endRun();
+        } else {
+            store(DAY_RECORD, { day: today.day, pair: pair.clubs.join('-'), guesses });
+        }
+        feedback.textContent = right ? '' : t('linkWrong', { name: player.name });
+        draw();
+        if (!roundOver()) input.focus();
+    }
+
+    function endRun() {
+        run.newBest = run.score > run.startBest;
+    }
+
+    function skip() {
+        run.lives -= 1;
+        $('linkFeedback').textContent = '';
+        if (run.lives === 0) {
+            endRun();
+            draw();
+            return;
+        }
+        nextRound();
+    }
+
+    function nextRound() {
+        pair = nextPair(game, run.seen);
+        run.seen.add(pair.index);
+        run.solved = false;
+        guesses = [];
+        $('linkFeedback').textContent = '';
+        draw();
+        input.focus();
+    }
+
+    function newRun() {
+        Object.assign(run, { score: 0, lives: TRIES, seen: new Set(), startBest: readStored(BEST_RECORD) ?? 0, newBest: false });
+        nextRound();
+    }
+
+    function startDay() {
+        today = romanianClock();
+        pair = pairOfDay(game, today.day);
+        const record = readStored(DAY_RECORD);
+        // The file may change between two visits; old guesses only count for the same two clubs.
+        guesses = record?.day === today.day && record.pair === pair.clubs.join('-') ? record.guesses : [];
+        draw();
+    }
+
+    input.addEventListener('input', showSuggestions);
+    resultsBox.addEventListener('mousedown', event => event.preventDefault()); // a tap on a name keeps the keyboard open
+    resultsBox.addEventListener('click', event => {
+        const li = event.target.closest('li[data-id]');
+        if (li) guess(game.byId.get(li.dataset.id));
+    });
+    input.addEventListener('keydown', event => {
+        const items = [...resultsBox.querySelectorAll('li')];
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            if (!items.length) return;
+            const step = event.key === 'ArrowDown' ? 1 : -1;
+            highlight((highlighted + step + items.length) % items.length);
+        } else if (event.key === 'Enter') {
+            event.preventDefault();
+            const chosen = items[highlighted];
+            guess(chosen ? game.byId.get(chosen.dataset.id) : findByName(game, input.value));
+        } else if (event.key === 'Escape') {
+            closeSuggestions();
+        }
+    });
+    input.addEventListener('blur', closeSuggestions);
+    document.addEventListener('languagechange', () => game && pair && draw());
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        $(endless ? 'tabEndless' : 'tabDaily').setAttribute('aria-current', 'page');
+        try {
+            const response = await fetch('../../data/links/links.json');
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            game = prepare(await response.json());
+        } catch (error) {
+            console.error('Link game not loaded:', error);
+            $('linkFeedback').textContent = t('linkUnavailable');
+            input.disabled = true;
+            return;
+        }
+        if (endless) newRun();
+        else startDay();
+    });
+
+    return logic;
+})();
+
+if (typeof module !== 'undefined') module.exports = linkGame;

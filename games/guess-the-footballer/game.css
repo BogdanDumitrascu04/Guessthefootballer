@@ -490,12 +490,63 @@ button {
     box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22);
 }
 
-/* Hints: locked until enough guesses, then one click shows them */
+/* Hints: locked until enough guesses, then one click shows them; as many columns as there are hints */
 .hint-row {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
     gap: 8px;
     margin-top: 10px;
+}
+
+/* The points a hint has just cost: over the hints, gone on its own */
+.points-pop {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 16px;
+    pointer-events: none;
+    background: var(--surface-raised);
+    border: 1px solid var(--error);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+    transform: translate(-50%, -100%);
+    animation: points-pop 1.6s ease-out forwards;
+}
+
+.points-pop strong {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--error);
+}
+
+.points-pop span {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+@keyframes points-pop {
+    0% { opacity: 0; transform: translate(-50%, -70%) scale(0.85); }
+    15% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+    75% { opacity: 1; transform: translate(-50%, -100%); }
+    100% { opacity: 0; transform: translate(-50%, -135%); }
+}
+
+@keyframes points-fade {
+    0%, 80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .points-pop {
+        animation-name: points-fade;
+    }
 }
 
 .hint-row:empty {
@@ -916,6 +967,13 @@ button {
     margin: 4px 0 0;
     font-weight: 600;
     line-height: 1.35;
+}
+
+/* The second clue, once its hint is opened */
+.clue-second {
+    padding-top: 6px;
+    margin-top: 6px;
+    border-top: 1px dashed var(--border);
 }
 
 .result-summary .clue-card {

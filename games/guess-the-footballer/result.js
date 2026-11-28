@@ -68,14 +68,14 @@ function createMiniGrid() {
 function renderSummary() {
     const won = isWon(round);
     const tries = round.guesses.length;
-    const hintNames = round.hints.filter(key => ATTRIBUTES.some(a => a.key === key)).map(key => t(key));
+    const hintNames = round.hints.map(key => (key === 'more' ? t('hintMore') : ATTRIBUTES.some(a => a.key === key) ? t(key) : null)).filter(Boolean);
     const summary = document.getElementById('summary');
     summary.replaceChildren(
         el('p', `result-score ${won ? 'won' : 'lost'}`, `${won ? tries : 'X'}/${round.max}`),
         el('p', 'result-outcome', won ? t('resultWon', { n: tries, max: round.max }) : t('resultLost', { max: round.max })),
         el('p', 'result-points', t('pointsLine', { n: roundPoints(round) })),
         el('p', 'result-hints', hintNames.length ? t('resultHints', { list: hintNames.join(', ') }) : t('resultNoHints')),
-        ...[createClueCard(round.clue, round.difficulty)].filter(Boolean),
+        ...[createClueCard(round.clues, round.difficulty, { more: round.hints.includes('more') })].filter(Boolean),
         createMiniGrid(),
     );
 }

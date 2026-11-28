@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="game.css">
+    <link rel="stylesheet" href="shell.css">
+    <link rel="stylesheet" href="link.css">
+    <link rel="icon" href="../../images/icons/icon.svg" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="../../images/icons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="../../images/icons/apple-touch-icon.png">
+    <meta name="theme-color" content="#141d2e">
+    <meta name="description" content="Two clubs, one name: find a footballer who played for both.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Link: who played for both clubs?">
+    <meta property="og:description" content="Two clubs, one name: find a footballer who played for both.">
+    <meta property="og:image" content="https://bogdandumitrascu04.github.io/Guessthefootballer/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>The Link · Guess the Footballer</title>
+</head>
+<body>
+    <header class="header">
+        <div class="header-side">
+            <button id="menuButton" class="icon-button" aria-label="Menu">&#9776;</button>
+            <button id="infoButton" class="icon-button" aria-label="How to play">ⓘ</button>
+        </div>
+        <a class="brand" href="../../index.html">
+            <img class="brand-logo" src="../../images/logo.svg" alt="" width="76" height="60">
+            <span class="brand-name"><span>Guess the</span> <strong>Footballer</strong></span>
+        </a>
+        <div class="header-side header-tools">
+            <label class="language-selector">
+                <span class="visually-hidden">Language</span>
+                <span class="language-code" aria-hidden="true">EN</span>
+                <select id="language">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="ro">Română</option>
+                </select>
+            </label>
+        </div>
+        <div id="infoContent" class="hidden">
+            <button id="closeButton" class="icon-button" aria-label="Close">&times;</button>
+            <h2 data-translate="howToPlay">How to Play</h2>
+            <p data-translate="linkRule">Name a player who played for both clubs.</p>
+            <p data-translate="linkHowDaily">Link of the day: the same two clubs for everyone, 3 tries.</p>
+            <p data-translate="linkHowEndless">Endless: pairs one after another, 3 lives for the whole run.</p>
+            <p data-translate="linkHowCounts">A player counts if he played an official game for both clubs since 2012.</p>
+            <p class="link-source" data-translate="linkSource">Data: transfermarkt-datasets (CC0).</p>
+        </div>
+        <div class="navbar hidden" id="navbar">
+            <nav id="menuContent">
+                <a href="link.html" data-translate="linkDaily">Link of the day</a>
+                <a href="link.html?endless" data-translate="linkEndless">Endless</a>
+                <a href="game.html?daily" data-translate="daily">Player of the day</a>
+                <a href="index.html">Guess the Footballer</a>
+                <a href="../../index.html" data-translate="allGames">All games</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content" id="linkGame">
+        <section class="link-head">
+            <h1 data-translate="linkTitle">The Link</h1>
+            <nav class="link-tabs">
+                <a id="tabDaily" href="link.html" data-translate="linkDaily">Link of the day</a>
+                <a id="tabEndless" href="link.html?endless" data-translate="linkEndless">Endless</a>
+            </nav>
+        </section>
+
+        <p class="link-rule" data-translate="linkRule">Name a player who played for both clubs.</p>
+        <div id="linkClubs" class="link-clubs" role="group"></div>
+        <div id="linkMeta" class="game-meta link-meta"></div>
+
+        <div class="Guess">
+            <input type="search" enterkeyhint="search" id="guessInput" placeholder="Type player name..." aria-label="Player name"
+                   autocomplete="off" autocapitalize="off" spellcheck="false">
+            <div class="result-box"></div>
+        </div>
+
+        <div id="linkOutcome" class="link-outcome">
+            <p id="linkFeedback" role="status" aria-live="polite"></p>
+            <div id="linkActions" class="link-actions"></div>
+        </div>
+        <ul id="linkGuesses" class="link-guesses"></ul>
+    </main>
+
+    <script defer src="i18n.js"></script>
+    <script defer src="link-i18n.js"></script>
+    <script defer src="league-marks.js"></script>
+    <script defer src="link.js"></script>
+    <script defer src="ui.js"></script>
+    <script defer src="../../pwa.js"></script>
+</body>
+</html>

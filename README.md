@@ -54,7 +54,7 @@ value, caps, Champions League games), cut separately in each league and checked 
 - **Three difficulty modes** driven by per-player tiers
 - **No photos and no logos**: a club is drawn as a ticket stub from its code and colours, a league as a season pass, a player as a match ticket with a floodlight on his position
 - **Album**: every player you guess while signed in becomes a card, with a stamp for the number of guesses
-- **Installable (PWA)**: opens full screen from the phone's home screen; online it always takes the newest files, offline it keeps the leagues you have played
+- **Offline copy**: pages open from a copy kept in the browser, one whole version of the site, checked file by file; a new version is downloaded in the background
 - **New seasons without code changes**: one script run; the season picker appears when there is more than one
 - **Autocomplete search** with keyboard navigation (Enter picks the highlighted name) and no need for accents ("odegaard" finds "Ødegaard")
 - **Responsive layout** for phones and desktops
@@ -73,7 +73,7 @@ One parameterized engine replaces the old copy-per-league code. League and seaso
 
 ```
 ├── index.html                     # Platform hub — pick a game
-├── sw.js, pwa.js, manifest.webmanifest # The installable app: network first, a copy for offline
+├── sw.js, pwa.js, version.json      # The offline copy: copy first, one whole version at a time
 ├── games/
 │   └── guess-the-footballer/
 │       ├── index.html             # League and difficulty picker

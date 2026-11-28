@@ -332,3 +332,45 @@ Punct de plecare: propunerile lui Gemini, verificate pe pagina reală, plus idei
 | Copia contului | Cardurile, cifrele și ultimele runde stau în browser (`gtf-cards`, `gtf-profile`) și se reîmprospătează în spate; se șterg la deconectare | Albumul și profilul așteptau baza la fiecare deschidere. Trecut în politica de confidențialitate. |
 | Albumul: un fișier pe ligă | Nu | Cu copia locală, cele 20 de fișiere de club se citesc de pe telefon în câțiva ms. |
 | Serverul local | `serve.py` trimite fișierele cu sfârșit de rând LF, ca GitHub | Altfel verificarea din `sw.js` respinge fișierele salvate pe Windows. |
+
+## 28 nov 2026 — fără instalare
+
+| Decizie | Ce am ales | De ce |
+|---|---|---|
+| Instalarea site-ului | **Înlocuiește** PWA-ul instalabil din 25 nov: ies butonul „Instalează aplicația”, indicația pentru iPhone și `manifest.webmanifest`; copia locală (`sw.js`, `pwa.js`) rămâne | Decizia lui Bogdan: site-ul rămâne doar web până la aplicația de telefon din magazine (sfârșitul lui ianuarie 2027). Viteza vine din copia locală, nu din manifest. Iconițele din `images/icons/` rămân. |
+
+## 29 nov 2026 — Legătura (Etapa 15)
+
+| Decizie | Ce am ales | De ce |
+|---|---|---|
+| Jocul | Două cluburi; orice jucător care a jucat la amândouă e corect, nu doar unul. La final, lista tuturor răspunsurilor, cei mai valoroși primii. Ideea: emisiunea SquizGame (Hey Football) și jocurile de tip grilă; numele și aspectul lor nu se iau. | Aprobat de Bogdan pe 28 nov: primul mod nou, și pe site-ul public, înaintea înghețării din ianuarie. |
+| Variante | **Legătura zilei**: aceeași pereche pentru toți, aleasă din data României (fără server), 3 încercări, share fără nume (❌✅). **Fără sfârșit** (`link.html?endless`): perechi la rând, 3 vieți pe tot jocul, o greșeală sau un salt costă o viață; recordul stă în browser (`gtf-link-best`), ziua în `gtf-link-daily`. | Recomandările acceptate de Bogdan. |
+| Ce înseamnă „a jucat” | Un meci oficial (≥1 minut) din iulie 2012 până în iunie 2026, un transfer de la sau spre club (și împrumuturile fără meciuri) sau lotul 2026-27 | Regula largă pentru răspunsuri: cine știe un jucător nu trebuie să fie pedepsit pentru câte minute a avut. |
+| Cluburile | Doar cele 5 ligi mari (176 de cluburi din 2012, inclusiv retrogradatele; 108 intră în perechi). Echipele de tineret și echipele a doua au alt ID și nu sunt în cele 5 ligi, deci ies singure. | Ales de Bogdan; Porto, Ajax, Benfica pot veni mai târziu. |
+| Perechile | O pereche intră doar cu cel puțin 3 jucători **cunoscuți** în comun (≥270 de minute la fiecare club și valoare maximă ≥15 mil. €); ziua ia doar perechi cu cel puțin 5. Rezultat: 571 de perechi, 185 pentru zile (6 luni fără repetare). | Regula strictă pentru alegere: fiecare pereche trebuie să fie rezolvabilă. |
+| Clubul din 2026-27 | Echipa football-data devine clubul Transfermarkt la care erau cei mai mulți dintre jucătorii ei legați (aceeași legătură ca în `build_season.py`: data nașterii + nume, `manual_tm.csv`) | Fără potrivire după numele clubului, care diferă între surse. |
+| Căutarea | Toți cei 12.789 de jucători cu un club din cele 5 ligi, nu doar răspunsurile; cei mai valoroși primii; doi jucători cu același nume primesc anul nașterii („Danilo (1991)”) | Dacă lista ar avea doar răspunsurile, ar spune cine a jucat la două cluburi. |
+| Numele cluburilor | Numele scurte din transferuri („Man City”, „PSG”), cu câteva corecturi în `CLUB_NAMES` (`build_links.py`) | Numele lungi („Società Sportiva Lazio S.p.A.”) nu încap pe telefon la 320 px. |
+| Textele | În `link-i18n.js`, adăugate la dicționarele din `i18n.js`; `tests/link.test.js` verifică cele 4 limbi | Alte conversații lucrau în paralel în `i18n.js`; jocul nou rămâne separat. |
+| Un fișier pentru tot | `data/links/links.json` (~400 KB, ~100 KB comprimat), în copia locală (`build_version.py`) | Fără bază și fără server: jocul merge și pe site-ul public, înaintea înghețării. |
+
+## 29 nov 2026 — două indicii pe jucător, pe nivel (cerințele lui Bogdan, 25–29 nov)
+
+| Decizie | Ce am ales | De ce |
+|---|---|---|
+| Două indicii | Indiciul 1, gratis, la începutul rundei; indiciul 2 e un indiciu plătit, ca echipa și vârsta: se deschide după 1 încercare (echipa după 2, vârsta după 4) | Primul te pune pe drum, al doilea strânge. |
+| Costul | O treaptă pe fiecare indiciu deschis: 10 / 20 / 40 (Ușor / Mediu / Greu); `hints_used` acceptă 0–3 în bază | Aceeași regulă ca până acum. O victorie valorează cel puțin o treaptă, deci un indiciu luat târziu poate să nu coste nimic. |
+| Pop-up-ul | La deschidere, deasupra indiciului: „−10 puncte · Acum valorează 40”, dispare după 1,6 s; fără mișcare la cine a oprit animațiile; butonul arată prețul înainte („Arată · −10”) | Cerința lui Bogdan (25 nov): să vezi cum pierzi puncte. |
+| Ce e un indiciu | O listă de fapte (tip + valori), scrisă de joc în 4 limbi (`CLUE_TEXT` în `common.js`, textele în `i18n.js`) | Ca pe 23 nov: un fapt se verifică și se testează. |
+| Cine alege | Ușor (153) și Mediu (357): alegerile din Excel, în `data/clue_choices.json`; `build_clues.py` verifică fiecare fapt pe date și respinge ce nu e adevărat. Greu (1.907): scriptul, după regulile de mai jos | Ca la tier: Bogdan alege, importul validează. |
+| Ușor | Un fapt care duce la jucător: golurile sau pasele din 2025-26, un trofeu (Liga Campionilor, Campionatul Mondial, Balonul de Aur), o fostă echipă mare, un transfer; postul exact doar când faptul singur nu ajunge | Corecturile lui Bogdan (26 nov): „cât mai pe jucător”. |
+| Mediu | Indiciul 1 e un fapt concret (statistică, trofeu, transfer, fostă echipă, toate meciurile, debut, înălțime); valoarea, locul nașterii, „a mai jucat în” și o mutare rămân pentru indiciul 2. Transfer de la un club mare: doar clubul și anul | Corecturile lui Bogdan pe 13 rânduri (28 nov). |
+| Greu | Indiciul 1 e o curiozitate care lasă 5–25 de nume (locul nașterii, debutul, piciorul și înălțimea, ligile, de unde a venit, contractul); indiciul 2 strânge | „Un about despre jucător mai greu de ghicit” (26 nov). |
+| Ce nu apare | Selecțiile și golurile la națională, păreri, o statistică 0, valoarea de piață pe Greu; nici „din 2012” | Vagi sau ambigue (26 și 28 nov). „Cel puțin N meciuri în Champions League” rămâne adevărat și fără precizare. |
+| Cluburi mari | Fosta echipă e numită doar dacă e una din cele 25 din `BIG_CLUBS`; altfel, liga | Decis 26 nov. |
+| „A jucat la X” | Doar dacă a jucat meciuri pentru X (sau a ajuns acolo înainte de iulie 2012) | Itakura, Romero și Maignan doar semnaseră. |
+| Transferurile | Doar mutarea care l-a adus la clubul de acum: ultimul lui meci din date e pentru acest club, sau mutarea din vara 2026 e în date. O taxă 0 se scrie „fără să coste bani” | Setul se oprește în iunie 2026 și unii s-au mutat după; transferul liber și împrumutul arată la fel în set. |
+| Echipele promovate | Jucătorul unei echipe abia promovate nu „a venit” de nicăieri: „a venit în vara 2026” doar cu mutarea în date | 386 de indicii greșite găsite și scoase pe 28 nov. |
+| Testul de indicii vagi | După ambele indicii rămân cel mult 4 (Ușor), 8 (Mediu), 10 (Greu) jucători de pe același nivel al ligii; o statistică 0 e respinsă (`tests/test_build_clues.py`) | Cerința: „un test respinge indiciile care nu restrâng destul”. |
+| Trofeele | Liga Campionilor din setul Transfermarkt (a jucat în campania câștigată și era la club la final); finala din 2026 (PSG), loturile campioane mondiale (2018, 2022, 2026) și Balonul de Aur (2018, 2024–2026), verificate online pe 26–27 nov | Setul nu are finala din 2026 și nici echipele naționale. |
+| Fișa rundei | Versiunea 3 păstrează ambele indicii; linkurile de versiunea 1 și 2 se deschid în continuare | Prietenul vede ce ai văzut. |

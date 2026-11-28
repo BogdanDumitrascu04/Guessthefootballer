@@ -3,17 +3,18 @@
 Unlike `python -m http.server`, it tells the browser to check every file for changes, so a test
 never shows an old copy from the browser's cache.
 
-Run from the project folder:
+Run from the project folder (another port as the first argument, when two copies run side by side):
     .venv\\Scripts\\python.exe scripts\\serve.py
 """
 
 import functools
 import http.server
 import io
+import sys
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-PORT = 8765
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 TEXT = {".html", ".css", ".js", ".json", ".svg", ".webmanifest", ".txt", ".md"}
 
 

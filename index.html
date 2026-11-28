@@ -18,10 +18,10 @@
     <link rel="stylesheet" href="games/guess-the-footballer/shell.css">
     <link rel="stylesheet" href="games/guess-the-footballer/account.css">
     <link rel="stylesheet" href="games/guess-the-footballer/daily.css">
+    <link rel="stylesheet" href="games/guess-the-footballer/link.css">
     <link rel="icon" href="images/icons/icon.svg" type="image/svg+xml" sizes="any">
     <link rel="icon" href="images/icons/icon-192.png" sizes="192x192">
     <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
-    <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#141d2e">
 </head>
 <body>
@@ -100,6 +100,15 @@
             <span class="daily-go"></span>
         </a>
 
+        <a class="link-card" href="games/guess-the-footballer/link.html">
+            <span class="link-card-icon" aria-hidden="true"><span></span><b>+</b><span></span></span>
+            <span class="link-card-text">
+                <strong class="link-card-title" data-translate="linkTitle">The Link</strong>
+                <span class="link-card-line" data-translate="linkHubDesc">Two clubs, one name: find a player who played for both.</span>
+            </span>
+            <span class="link-card-go" data-translate="play">Play</span>
+        </a>
+
         <section class="featured">
             <div class="featured-head">
                 <svg class="game-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -120,11 +129,6 @@
                     <li><strong>2586</strong> <span data-translate="statPlayers">players</span></li>
                     <li><strong>4</strong> <span data-translate="statLanguages">languages</span></li>
                 </ul>
-                <button id="installButton" class="install-button" type="button" hidden>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg>
-                    <span data-translate="installApp">Install the app</span>
-                </button>
-                <p id="installHint" class="install-hint" data-translate="installIos" hidden>On iPhone: Share, then Add to Home Screen.</p>
             </div>
 
             <p class="leagues-label" data-translate="jumpToLeague">Or jump straight into a league</p>
@@ -171,6 +175,7 @@
     </footer>
 
     <script defer src="games/guess-the-footballer/i18n.js"></script>
+    <script defer src="games/guess-the-footballer/link-i18n.js"></script>
     <script defer src="vendor/supabase-js-2.119.0.js"></script>
     <script defer src="games/guess-the-footballer/auth.js"></script>
     <script defer src="games/guess-the-footballer/league-marks.js"></script>

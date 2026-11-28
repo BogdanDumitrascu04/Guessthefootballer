@@ -114,13 +114,13 @@ def test_unknown_difficulty_is_refused(db):
         {"guesses": 0},
         {"guesses": 7},  # more than the limit of 6
         {"guesses": 3, "won": False},  # lost before the last guess
-        {"hints": 3},
+        {"hints": 4},  # three hints exist: the second clue, the team, the age
         {"code": "x" * 4001},
         {"code": None},  # finished without the code, so the profile could not open it
         {"code": ""},
         {"code": "<script>alert(1)</script>"},  # the profile puts the code in links
     ],
-    ids=["no-guess", "over-limit", "lost-early", "three-hints", "huge-code", "no-code", "empty-code", "foreign-text"],
+    ids=["no-guess", "over-limit", "lost-early", "four-hints", "huge-code", "no-code", "empty-code", "foreign-text"],
 )
 def test_impossible_results_are_refused(db, result):
     as_player(db, BOGDAN)

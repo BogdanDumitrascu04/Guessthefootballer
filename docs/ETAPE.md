@@ -261,6 +261,20 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 - [x] lotul și indiciile cerute în paralel în `engine.js` (fără câștig măsurabil: jocul 0,63–0,69 s pe telefonul simulat, între rulări; restul e timpul procesorului)
 - [x] testul lui Bogdan pe iPhone (27 nov): „merge bine”; cardul din fereastra de câștig nu mai trage pagina după el
 - [x] commit + push (`cf6dc85`, `4578acc`)
+- [x] 28 nov: fără instalare (butonul, indicația și `manifest.webmanifest` scoase); copia locală rămâne
+
+## Etapa 15 — Legătura (28–29 nov)
+**Scop:** primul mod nou, pe site-ul public: două cluburi, numești un jucător care a jucat la amândouă. Datele pe ciclul de învățare (scriptul Python), interfața o face Claude.
+
+- [x] conceptul și regulile aprobate de Bogdan (28 nov): ziua (3 încercări) + fără sfârșit (3 vieți); „a jucat” = un meci, un transfer sau lotul 2026-27; doar cele 5 ligi mari; perechi cu ≥3 cunoscuți
+- [ ] cerința scriptului în cuvintele lui Bogdan (început: „citește meciurile și transferurile, păstrează cluburile din top 5”; lipsesc pragurile și ce scrie la final)
+- [x] `scripts/build_links.py` + 8 teste (`tests/test_build_links.py`): 571 de perechi, 185 pentru zile, 12.789 de jucători în căutare → `data/links/links.json`; se rulează cu `python -m scripts.build_links`
+- [x] `link.html` + `link.js` + `link.css` + `link-i18n.js` (4 limbi), cardul de pe prima pagină; 7 teste în `tests/link.test.js`
+- [x] verificat local la 320 și 375 px: o încercare greșită, una corectă, lista răspunsurilor, saltul, sfârșitul jocului, româna
+- [ ] Bogdan rulează scriptul și explică în 2–3 propoziții ce face; 1–2 întrebări de verificare
+- [ ] review cu alt AI pe script → Bogdan decide
+- [ ] testul lui Bogdan pe telefon
+- [ ] `build_version.py`, apoi commit + push (Bogdan), înaintea înghețării din ianuarie
 
 ## După
 - „joacă același jucător” din pagina de rezultat, share-ul întregului istoric din profil, modul Icons

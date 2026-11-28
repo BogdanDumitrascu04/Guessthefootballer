@@ -91,6 +91,7 @@ test('each hint costs one step, but a win keeps at least one', () => {
     assert.equal(roundPoints(played(2, 'easy', ['team'])), 40);
     assert.equal(roundPoints(played(4, 'hard', ['team', 'age'])), 40);
     assert.equal(roundPoints(played(6, 'hard', ['team', 'age'])), 40);
+    assert.equal(roundPoints(played(2, 'medium', ['more', 'team', 'age'])), 40); // the second clue is the third hint
 });
 
 test('a lost round or an unknown difficulty gives nothing', () => {
@@ -102,7 +103,7 @@ test('a lost round or an unknown difficulty gives nothing', () => {
 // The database computes points too (sql/game_results.sql); tests/test_game_results.py checks it against the same table.
 test('points match the table shared with the database', () => {
     for (const c of require('./points_cases.json')) {
-        const round = played(c.guesses, c.difficulty, ['team', 'age'].slice(0, c.hints), c.won, c.max);
+        const round = played(c.guesses, c.difficulty, ['more', 'team', 'age'].slice(0, c.hints), c.won, c.max);
         assert.equal(roundPoints(round), c.points, JSON.stringify(c));
     }
 });
@@ -112,7 +113,7 @@ test('a broken or unknown code gives null', () => {
     assert.equal(decodeRound(''), null);
     assert.equal(decodeRound('not a round'), null);
     assert.equal(decodeRound(code.slice(0, 20)), null);
-    const future = Buffer.from(JSON.stringify([3, 'premier-league'])).toString('base64url');
+    const future = Buffer.from(JSON.stringify([4, 'premier-league', '2026-27', 'easy', '2026-11-20', 6, [], [[1, 'X']], [0], []])).toString('base64url');
     assert.equal(decodeRound(future), null);
     const outOfRange = Buffer.from(JSON.stringify([1, 'premier-league', '2026-27', 'easy', '2026-11-20', 6, [], [[1]], [3]])).toString('base64url');
     assert.equal(decodeRound(outOfRange), null);
@@ -123,18 +124,27 @@ test('a broken or unknown code gives null', () => {
 });
 
 const scout = { type: 'transfer', window: 'summer', year: 2025, fee: [40, 70], league: 'Ligue 1' };
+const clues = [
+    [{ type: 'position', detail: 'centreForward' }, { type: 'goals', n: 13, league: 'Premier League' }],
+    [{ type: 'playedFor', clubs: ['PSG', 'Monaco'] }],
+];
 
-test('the opening clue travels with the round', () => {
-    const played = createRound({ league: 'premier-league', season: '2026-27', difficulty: 'easy', date: '2026-11-23', max: 6, hints: [], target: kroupi, guesses: [kroupi], clue: scout });
+test('both clues travel with the round', () => {
+    const played = createRound({ league: 'premier-league', season: '2026-27', difficulty: 'easy', date: '2026-11-29', max: 6, hints: ['more'], target: kroupi, guesses: [kroupi], clues });
     const decoded = decodeRound(encodeRound(played));
-    assert.deepEqual(decoded.clue, scout);
+    assert.deepEqual(decoded.clues, clues);
     assert.deepEqual(decoded, played);
+});
+
+test('a link from before the second clue keeps its opening clue', () => {
+    const v2 = [2, 'premier-league', '2026-27', 'easy', '2026-11-23', 6, [], [[7, 'Eli Kroupi']], [0], scout];
+    assert.deepEqual(decodeRound(Buffer.from(JSON.stringify(v2)).toString('base64url')).clues, [[scout]]);
 });
 
 test('links made before the clue existed still open, without a clue', () => {
     const v1 = [1, 'premier-league', '2026-27', 'easy', '2026-11-20', 6, ['team'], [[7, 'Eli Kroupi', 'Bournemouth', 'Forward', 20, 22, 'France', 368030]], [0]];
     const decoded = decodeRound(Buffer.from(JSON.stringify(v1)).toString('base64url'));
-    assert.equal(decoded.clue, null);
+    assert.deepEqual(decoded.clues, []);
     assert.equal(decoded.target.name, 'Eli Kroupi');
     assert.equal(isWon(decoded), true);
 });
@@ -156,9 +166,14 @@ test('an edited clue is dropped, the round still opens', () => {
     const base = [2, 'premier-league', '2026-27', 'easy', '2026-11-23', 6, [], [[7, 'Eli Kroupi']], [0]];
     for (const clue of [{ type: 'script', text: 'x' }, { type: 'caps', caps: { nested: 1 } }, ['transfer'], 'transfer']) {
         const decoded = decodeRound(Buffer.from(JSON.stringify([...base, clue])).toString('base64url'));
-        assert.equal(decoded.clue, null);
+        assert.deepEqual(decoded.clues, []);
         assert.equal(decoded.target.name, 'Eli Kroupi');
     }
+    const v3 = [3, 'premier-league', '2026-27', 'easy', '2026-11-29', 6, [], [[7, 'Eli Kroupi']], [0]];
+    const edited = [clues[0], [{ type: 'playedFor', clubs: ['<img src=x>', 'a', 'b', 'c'] }]]; // too many clubs to be ours
+    assert.deepEqual(decodeRound(Buffer.from(JSON.stringify([...v3, edited])).toString('base64url')).clues, [clues[0]]);
+    const broken = [[{ type: 'script' }], clues[1]]; // a second clue never stands without its first
+    assert.deepEqual(decodeRound(Buffer.from(JSON.stringify([...v3, broken])).toString('base64url')).clues, []);
 });
 
 test('the sum under the points agrees with them', () => {

@@ -8,6 +8,8 @@
     { "difficulty": "easy", "max": 6, "guesses": 2, "hints": 1, "won": true, "points": 40 },
     { "difficulty": "hard", "max": 6, "guesses": 4, "hints": 2, "won": true, "points": 40 },
     { "difficulty": "hard", "max": 6, "guesses": 6, "hints": 2, "won": true, "points": 40 },
+    { "difficulty": "easy", "max": 6, "guesses": 2, "hints": 3, "won": true, "points": 20 },
+    { "difficulty": "medium", "max": 6, "guesses": 5, "hints": 3, "won": true, "points": 20 },
     { "difficulty": "hard", "max": 6, "guesses": 6, "hints": 0, "won": false, "points": 0 },
-    { "difficulty": "easy", "max": 6, "guesses": 6, "hints": 2, "won": false, "points": 0 }
+    { "difficulty": "easy", "max": 6, "guesses": 6, "hints": 3, "won": false, "points": 0 }
 ]
