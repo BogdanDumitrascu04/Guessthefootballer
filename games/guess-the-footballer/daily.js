@@ -52,7 +52,7 @@ const daily = (() => {
     // guest: the round was begun without an account, so no account can have it.
     function decide({ day, userId, row, record }) {
         const mine = record?.day === day ? record : null;
-        if (row?.finished_at) return { state: 'done', code: row.round_code };
+        if (row?.finished_at) return { state: 'done', code: row.round_code, roundId: row.id };
         if (row) {
             if (mine?.roundId !== row.id) return { state: 'elsewhere' };
             if (mine.code) return { state: 'unsaved', code: mine.code, roundId: row.id };
@@ -61,7 +61,7 @@ const daily = (() => {
         if (!mine || (mine.userId && userId)) return { state: 'new' }; // the account has no round today, whoever played here
         if (mine.code) return { state: 'done', code: mine.code, guest: !mine.userId };
         if (mine.userId) return { state: 'signIn' };
-        return { state: 'open', roundId: null, guesses: mine.guesses, hints: mine.hints, guest: true };
+        return { state: 'open', roundId: mine.roundId ?? null, guesses: mine.guesses, hints: mine.hints, guest: true };
     }
 
     async function ask(query) {
@@ -123,6 +123,14 @@ const daily = (() => {
         const playedHere = record?.roundId === round.round_id;
         if (!playedHere) begin({ day: round.day, roundId: round.round_id });
         return { roundId: round.round_id, moved: playedHere || Boolean(round.finished_at) || round.day !== today.day };
+    }
+
+    // A round played on the server: this browser keeps only its ID (a visitor resumes it with get_round()) and, at the
+    // end, the code and the score. Kept as it is when the same round is opened again, so a finished one keeps its score.
+    function track(day, userId, roundId) {
+        const record = readRecord();
+        if (record?.day === day && record.roundId === roundId) return;
+        writeRecord({ day, userId, roundId, guesses: [], hints: [] });
     }
 
     // A page left open over midnight must not write into the round that another tab has begun since.
@@ -195,7 +203,7 @@ const daily = (() => {
         for (const event of ['DOMContentLoaded', 'languagechange', 'accountchange']) document.addEventListener(event, paintCards);
     }
 
-    return { load, start, keep, finish, yesterday, createCountdown, dateOf, pickOfDay, timeLeft, decide, romanianDay, dayBefore, todayScore };
+    return { load, start, track, keep, finish, yesterday, createCountdown, dateOf, pickOfDay, timeLeft, decide, romanianDay, dayBefore, todayScore };
 })();
 
 if (typeof module !== 'undefined') module.exports = daily;

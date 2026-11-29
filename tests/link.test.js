@@ -68,6 +68,23 @@ test('the countdown reaches midnight in Romania, whatever the visitor\'s time zo
     assert.equal(link.timeLeft(3_723_000), '01:02:03');
 });
 
+test('a pair is worth 10 points, 5 more for each clean pair before it in the streak', () => {
+    assert.equal(link.pairPoints(1), 10);
+    assert.equal(link.pairPoints(2), 15);
+    assert.equal(link.pairPoints(4), 25);
+    assert.equal(link.pairPoints(0), 10); // a pair found after a mistake starts a new streak
+});
+
+test('medals come at 5, 7, 10 and 15 pairs, and the next one is the first not reached', () => {
+    assert.equal(link.medalFor(4), null);
+    assert.equal(link.medalFor(5).key, 'bronze');
+    assert.equal(link.medalFor(9).key, 'silver');
+    assert.equal(link.medalFor(30).key, 'legend');
+    assert.equal(link.nextMedal(0).key, 'bronze');
+    assert.equal(link.nextMedal(7).key, 'gold');
+    assert.equal(link.nextMedal(15), null);
+});
+
 test('the Link speaks the same four languages, with the same placeholders', () => {
     const page = { documentElement: {}, addEventListener() {}, querySelectorAll: () => [] };
     const code = ['i18n.js', 'link-i18n.js'].map(file => fs.readFileSync(path.join(GAME, file), 'utf8')).join(';\n');

@@ -301,7 +301,8 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 - [x] interfața, rundele obișnuite (29 nov): `server-round.js`; pornirea, încercările, indiciile și finalul vin de la bază, ceasul de un minut lângă încercări, și vizitatorii joacă pe server; verificat local ca vizitator (o încercare, indiciul 2, minutul expirat, telefon 375 px)
 - [x] live din 29 nov (`c9ceb79`, schema reaplicată): verificat pe site-ul live ca vizitator (ceasul, indiciul 2 din card după o încercare, căsuțele de la bază); plus căsuța „Caută un jucător...” (fără bara de contact de pe iPhone), butonul ✕, indiciile vizibile cât scrii
 - [ ] testul lui Bogdan pe iPhone, cu cont: runda salvată, cardul la victorie, linkul fișei din profil, bara de contact
-- [ ] jucătorul zilei pe același drum (`start_day_round()`)
+- [x] jucătorul zilei pe același drum (`start_day_round()`, 29 nov): `serverRound.startDay()`, browserul ține doar ID-ul rundei (`daily.track()`), reluarea după refresh cu `get_round()`; verificat local ca vizitator (start, o încercare, refresh, indiciul 2, minutul expirat, refresh după final, cardul de pe prima pagină ✗ X/6), fără erori în consolă; 48 de teste JS
+- [ ] testul lui Bogdan pentru jucătorul zilei, cu cont: start, refresh, alt dispozitiv, final, profil și seria
 - [ ] scoatem calea veche: nivelul și indiciile din fișierele publice, `player_id` din `daily_today`, `finish_round()`, `start_daily_round()` și `insert` din browser
 - [ ] aceeași schemă și aceleași loturi pe baza aplicației (`--db GTF_APP_DB_URL`)
 
@@ -310,6 +311,8 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 
 - [x] provocările zilei (`hub.js`), cardul fără cifre, emblema Legăturii, exemplul doar până la prima rundă
 - [x] Legătura: ecran de start pentru zi și pentru „Fără sfârșit”, „‹ Înapoi”, biletul de meci, bilele, „Rezolvat · 1/3”; verificat local la 375, 393 și 430 px
+- [x] ecranul de start refăcut după review-ul UI; lanțul desenat în locul lui 🔗 și „+”
+- [x] „Fără sfârșit”: ceas de 30 s pe pereche, puncte cu serie, medalii simbolice, parcursul de la final; teste noi în `tests/link.test.js`; verificat local la 320 și 390 px și pe desktop
 - [ ] testul lui Bogdan pe iPhone → commit + push (Bogdan)
 
 ## După

@@ -34,7 +34,26 @@ test('a round that ended without reaching the database is sent again', () => {
 test('a finished round comes from the account, whatever the browser remembers', () => {
     const row = { id: 'r1', finished_at: '2026-12-01T10:00:00Z', round_code: 'saved' };
     for (const mine of [null, record(), record({ userId: 'ana', roundId: 'r1', code: 'abc' })]) {
-        assert.deepEqual(decide({ userId: 'ana', row, record: mine }), { state: 'done', code: 'saved' });
+        assert.deepEqual(decide({ userId: 'ana', row, record: mine }), { state: 'done', code: 'saved', roundId: 'r1' });
+    }
+});
+
+test("a visitor's round on the server is resumed by the ID this browser kept", () => {
+    assert.equal(decide({ record: record({ roundId: 'v1' }) }).roundId, 'v1');
+});
+
+test('the same round opened again keeps its code and score', () => {
+    const store = new Map();
+    global.localStorage = { getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) };
+    try {
+        daily.track(DAY, null, 'v1');
+        store.set('gtf-daily', JSON.stringify({ ...JSON.parse(store.get('gtf-daily')), code: 'abc', score: '3/6' }));
+        daily.track(DAY, null, 'v1');
+        assert.equal(JSON.parse(store.get('gtf-daily')).score, '3/6');
+        daily.track(DAY, null, 'v2');
+        assert.deepEqual(JSON.parse(store.get('gtf-daily')), { day: DAY, userId: null, roundId: 'v2', guesses: [], hints: [] });
+    } finally {
+        delete global.localStorage;
     }
 });
 

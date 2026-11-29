@@ -7,8 +7,22 @@ const linkGame = (() => {
     const EASY_START = 3; // an endless run opens with pairs of the day, which have more famous answers
     const MAX_SUGGESTIONS = 30;
     const SHOWN_ANSWERS = 12;
+    const PAIR_SECONDS = 30; // endless only: the day stays the same calm game for everyone
+    const PAIR_POINTS = 10;
+    const STREAK_BONUS = 5;
+    // Symbolic on the site; real prizes need a run verified on the server, which only the app will have.
+    const MEDALS = [
+        { pairs: 5, key: 'bronze' },
+        { pairs: 7, key: 'silver' },
+        { pairs: 10, key: 'gold' },
+        { pairs: 15, key: 'legend' },
+    ];
     const DAY_RECORD = 'gtf-link-daily';
-    const BEST_RECORD = 'gtf-link-best';
+    const BEST_RECORD = 'gtf-link-best'; // pairs found in the best run
+    const BEST_POINTS = 'gtf-link-best-points';
+    const CHAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">'
+        + '<rect x="2" y="8.5" width="12" height="7" rx="3.5" transform="rotate(-45 12 12)"/>'
+        + '<rect x="10" y="8.5" width="12" height="7" rx="3.5" transform="rotate(-45 12 12)"/></svg>';
     const DAY_LENGTH = 86_400_000;
     const SPECIAL_LETTERS = { ø: 'o', æ: 'ae', œ: 'oe', ß: 'ss', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i' };
 
@@ -97,7 +111,23 @@ const linkGame = (() => {
         return [seconds / 3600, (seconds / 60) % 60, seconds % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':');
     }
 
-    const logic = { TRIES, normalize, prepare, pairOfDay, nextPair, isAnswer, suggest, findByName, dayState, shareGrid, romanianClock, timeLeft };
+    // A streak counts the pairs found in a row without a wrong name, a skip or the end of the clock.
+    function pairPoints(streak) {
+        return PAIR_POINTS + STREAK_BONUS * (Math.max(1, streak) - 1);
+    }
+
+    function medalFor(pairs) {
+        return MEDALS.filter(medal => pairs >= medal.pairs).at(-1) ?? null;
+    }
+
+    function nextMedal(pairs) {
+        return MEDALS.find(medal => pairs < medal.pairs) ?? null;
+    }
+
+    const logic = {
+        TRIES, PAIR_SECONDS, MEDALS, normalize, prepare, pairOfDay, nextPair, isAnswer, suggest, findByName, dayState,
+        shareGrid, romanianClock, timeLeft, pairPoints, medalFor, nextMedal,
+    };
     if (typeof document === 'undefined' || !document.getElementById('linkGame')) return logic;
 
     // The page
@@ -109,7 +139,11 @@ const linkGame = (() => {
     let pair = null;
     let guesses = [];
     let highlighted = -1;
-    const run = { score: 0, lives: TRIES, seen: new Set(), solved: false, startBest: 0, newBest: false };
+    const run = {
+        score: 0, points: 0, streak: 0, lives: TRIES, seen: new Set(), solved: false, trail: [],
+        deadline: 0, frozen: PAIR_SECONDS, startBest: 0, newBest: false,
+    };
+    let clock = null;
     let today = null;
 
     // A private window may refuse to store anything: the game still works, it only forgets.
@@ -151,7 +185,7 @@ const linkGame = (() => {
         const joint = document.createElement('span');
         joint.className = 'link-joint';
         joint.setAttribute('aria-hidden', 'true');
-        joint.textContent = '🔗';
+        joint.innerHTML = CHAIN;
         box.replaceChildren(clubCard(pair.clubs[0]), joint, clubCard(pair.clubs[1]));
         box.setAttribute('aria-label', game.clubs[pair.clubs[0]][0] + ' + ' + game.clubs[pair.clubs[1]][0]);
     }
@@ -166,13 +200,16 @@ const linkGame = (() => {
     function drawMeta() {
         const meta = $('linkMeta');
         if (endless) {
-            const best = Math.max(readStored(BEST_RECORD) ?? 0, run.score);
+            const lives = chip(`${'♥'.repeat(run.lives)}${'♡'.repeat(TRIES - run.lives)}`, 'link-lives');
+            lives.setAttribute('aria-label', t('linkLives', { n: run.lives }));
             meta.replaceChildren(
-                chip(t('linkScore', { n: run.score }), 'link-score'),
-                chip(`${'♥'.repeat(run.lives)}${'♡'.repeat(TRIES - run.lives)}`, 'link-lives'),
-                chip(t('linkBest', { n: best })),
+                ...(run.lives > 0 ? [chip('', 'round-clock link-clock')] : []),
+                lives,
+                chip(t('linkPointsChip', { n: run.points }), 'link-points'),
+                ...(run.streak > 1 ? [chip(t('linkStreak', { n: run.streak }), 'link-streak')] : []),
             );
-            meta.lastChild.previousSibling.setAttribute('aria-label', t('linkLives', { n: run.lives }));
+            drawClock();
+            drawGoal();
         } else {
             // The tries as dots; once found, how many it took ("3 tries left" stayed after a win).
             const { left, won } = dayState(pair, guesses);
@@ -186,6 +223,123 @@ const linkGame = (() => {
 
     function dateLabel(day) {
         return new Date(`${day}T12:00:00`).toLocaleDateString(currentLanguage, { day: 'numeric', month: 'long' });
+    }
+
+    function secondsLeft() {
+        return Math.max(0, Math.ceil((run.deadline - Date.now()) / 1000));
+    }
+
+    function drawClock() {
+        const box = document.querySelector('.link-clock');
+        if (!box) return;
+        const seconds = clock ? secondsLeft() : run.frozen;
+        box.textContent = `⏱ ${seconds}`;
+        box.classList.toggle('late', !roundOver() && seconds <= 10);
+        box.setAttribute('aria-label', t('linkClockLabel', { n: seconds }));
+    }
+
+    // Driven by the deadline, not by counting ticks, so a phone that sleeps the tab still ends the pair on time.
+    function startClock() {
+        stopClock();
+        run.deadline = Date.now() + PAIR_SECONDS * 1000;
+        clock = setInterval(() => (secondsLeft() === 0 ? timeUp() : drawClock()), 250);
+    }
+
+    function stopClock() {
+        if (clock) run.frozen = secondsLeft();
+        clearInterval(clock);
+        clock = null;
+    }
+
+    function timeUp() {
+        stopClock();
+        closeSuggestions();
+        input.value = '';
+        loseLife('time');
+        if (run.lives > 0) $('linkFeedback').textContent = t('linkTimeUp');
+    }
+
+    function medalName(medal) {
+        return t(`linkMedal_${medal.key}`);
+    }
+
+    function drawGoal() {
+        const line = $('linkGoal');
+        const next = nextMedal(run.score);
+        line.hidden = roundOver() || !next;
+        if (next) line.textContent = t('linkGoal', { medal: medalName(next), n: next.pairs, done: run.score });
+    }
+
+    // The end of a run: the total, the medals on the way and every pair, so the player sees where it went.
+    function drawSummary() {
+        const box = document.createElement('div');
+        box.className = 'link-summary';
+        const total = document.createElement('p');
+        total.className = 'link-total';
+        const points = document.createElement('strong');
+        points.textContent = run.points;
+        total.append(points, ` ${t('linkTotal', { n: run.score })}`);
+        const ladder = document.createElement('ol');
+        ladder.className = 'link-ladder';
+        ladder.setAttribute('aria-label', t('linkLadder'));
+        for (const medal of MEDALS) {
+            const li = document.createElement('li');
+            li.className = `medal-${medal.key}${run.score >= medal.pairs ? ' reached' : ''}`;
+            const name = document.createElement('strong');
+            name.textContent = medalName(medal);
+            const pairs = document.createElement('small');
+            pairs.textContent = t('linkPairs', { n: medal.pairs });
+            li.append(name, pairs);
+            ladder.append(li);
+        }
+        const won = medalFor(run.score);
+        const next = nextMedal(run.score);
+        const note = document.createElement('p');
+        note.className = 'link-medal-note';
+        note.textContent = won
+            ? t('linkMedalWon', { medal: medalName(won) })
+            : t('linkNoMedal', { medal: medalName(next), n: next.pairs });
+        box.append(total, ladder, note);
+        return box;
+    }
+
+    function drawTrail() {
+        const box = document.createElement('div');
+        box.className = 'link-trail';
+        const title = document.createElement('p');
+        title.textContent = t('linkTrail');
+        const list = document.createElement('ol');
+        for (const step of run.trail) {
+            const li = document.createElement('li');
+            li.className = step.result;
+            const mark = document.createElement('span');
+            mark.className = 'link-mark';
+            mark.setAttribute('aria-hidden', 'true');
+            mark.textContent = { right: '✓', wrong: '✗', skip: '»', time: '⏱' }[step.result];
+            const text = document.createElement('span');
+            text.className = 'link-trail-text';
+            const clubs = document.createElement('small');
+            clubs.textContent = step.clubs.map(id => game.clubs[id][0]).join(' + ');
+            const said = document.createElement('span');
+            said.textContent = step.player
+                ? game.byId.get(step.player)?.name ?? step.player
+                : t(step.result === 'time' ? 'linkTimedOut' : 'linkSkipped');
+            text.append(clubs, said);
+            const points = document.createElement('span');
+            points.className = 'link-trail-points';
+            points.textContent = step.points ? `+${step.points}` : '';
+            li.append(mark, text, points);
+            list.append(li);
+        }
+        box.append(title, list);
+        return box;
+    }
+
+    function pop(text) {
+        const span = document.createElement('span');
+        span.className = 'link-pop';
+        span.textContent = text;
+        return span;
     }
 
     function drawGuesses() {
@@ -286,7 +440,7 @@ const linkGame = (() => {
         const box = $('linkOutcome');
         const feedback = $('linkFeedback');
         const actions = $('linkActions');
-        box.querySelector('.link-answers')?.remove();
+        box.querySelectorAll('.link-answers, .link-summary, .link-trail').forEach(old => old.remove());
         actions.replaceChildren();
         document.body.classList.toggle('round-over', roundOver());
         input.disabled = roundOver();
@@ -297,11 +451,16 @@ const linkGame = (() => {
         const found = guesses.find(id => isAnswer(pair, id));
         if (endless) {
             if (run.solved) {
-                feedback.textContent = t('linkRight', { name: game.byId.get(found).name });
+                const step = run.trail.at(-1);
+                feedback.textContent = `${t('linkRight', { name: game.byId.get(found).name })} `;
+                feedback.append(pop(`+${step.points}`));
                 actions.append(button('linkNext', nextRound));
             } else {
-                feedback.textContent = t(run.newBest ? 'linkNewBest' : 'linkGameOver', { n: run.score });
+                feedback.textContent = t(run.newBest ? 'linkNewBest' : 'linkGameOver');
                 actions.append(button('linkAgain', newRun));
+                actions.before(drawSummary());
+                actions.after(drawAnswers(), drawTrail());
+                return;
             }
         } else {
             feedback.textContent = found ? t('linkRight', { name: game.byId.get(found).name }) : t('linkLost');
@@ -367,13 +526,25 @@ const linkGame = (() => {
         const right = isAnswer(pair, player.id);
         if (endless) {
             if (right) {
+                stopClock();
                 run.solved = true;
                 run.score += 1;
-                if (run.score > (readStored(BEST_RECORD) ?? 0)) store(BEST_RECORD, run.score); // kept even if the tab is closed mid-run
+                run.streak += 1;
+                const points = pairPoints(run.streak);
+                run.points += points;
+                run.trail.push({ clubs: pair.clubs, result: 'right', player: player.id, points });
+                // Kept even if the tab is closed mid-run.
+                if (run.score > (readStored(BEST_RECORD) ?? 0)) store(BEST_RECORD, run.score);
+                if (run.points > (readStored(BEST_POINTS) ?? 0)) store(BEST_POINTS, run.points);
             } else {
+                run.streak = 0;
+                if (run.lives === 1) {
+                    stopClock();
+                    run.trail.push({ clubs: pair.clubs, result: 'wrong', player: player.id, points: 0 });
+                }
                 run.lives -= 1;
+                if (run.lives === 0) endRun();
             }
-            if (run.lives === 0) endRun();
         } else {
             // The score is for the home page, which shows the day's challenges without loading the pairs.
             const { over, won } = dayState(pair, guesses);
@@ -386,11 +557,16 @@ const linkGame = (() => {
     }
 
     function endRun() {
-        run.newBest = run.score > run.startBest;
+        stopClock();
+        run.newBest = run.points > run.startBest;
     }
 
-    function skip() {
+    // A skip or the end of the clock: the pair is lost with a life, and the streak with it.
+    function loseLife(result) {
+        stopClock();
         run.lives -= 1;
+        run.streak = 0;
+        run.trail.push({ clubs: pair.clubs, result, player: null, points: 0 });
         $('linkFeedback').textContent = '';
         if (run.lives === 0) {
             endRun();
@@ -400,18 +576,26 @@ const linkGame = (() => {
         nextRound();
     }
 
+    function skip() {
+        loseLife('skip');
+    }
+
     function nextRound() {
         pair = nextPair(game, run.seen);
         run.seen.add(pair.index);
         run.solved = false;
         guesses = [];
         $('linkFeedback').textContent = '';
+        startClock();
         draw();
         input.focus();
     }
 
     function newRun() {
-        Object.assign(run, { score: 0, lives: TRIES, seen: new Set(), startBest: readStored(BEST_RECORD) ?? 0, newBest: false });
+        Object.assign(run, {
+            score: 0, points: 0, streak: 0, lives: TRIES, seen: new Set(), trail: [],
+            startBest: readStored(BEST_POINTS) ?? 0, newBest: false,
+        });
         nextRound();
     }
 
@@ -428,10 +612,11 @@ const linkGame = (() => {
 
     function showStart(begin) {
         starting = begin;
-        $('linkStartMode').textContent = endless ? t('linkEndless') : `${t('linkDaily')} · ${dateLabel(today.day)}`;
-        $('linkStartInfo').textContent = endless
-            ? `${t('linkEndlessInfo')} · ${t('linkBest', { n: readStored(BEST_RECORD) ?? 0 })}`
-            : t('linkDayInfo');
+        $('linkStartMode').textContent = endless ? t('linkEndless') : t('linkDaily');
+        $('linkStartInfo').textContent = endless ? t('linkEndlessInfo') : t('linkDayInfo');
+        $('linkStartChips').replaceChildren(endless
+            ? chip(t('linkBest', { n: readStored(BEST_POINTS) ?? 0 }), 'link-start-best')
+            : chip(dateLabel(today.day)));
         $('linkStart').hidden = false;
     }
 

@@ -17,6 +17,7 @@ const serverRound = (() => {
     return {
         start: (slug, season, difficulty) =>
             call('start_round', { p_league_id: codeOf(slug), p_season_id: season, p_difficulty: difficulty }),
+        startDay: () => call('start_day_round', {}),
         guess: (roundId, playerId) => call('guess_player', { p_round_id: roundId, p_player_id: playerId }),
         hint: (roundId, key) => call('open_hint', { p_round_id: roundId, p_hint: key }),
         get: roundId => call('get_round', { p_round_id: roundId }),

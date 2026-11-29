@@ -48,7 +48,8 @@
             <h2 data-translate="howToPlay">How to Play</h2>
             <p data-translate="linkRule">Name a player who played for both clubs.</p>
             <p data-translate="linkHowDaily">Link of the day: the same two clubs for everyone, 3 tries.</p>
-            <p data-translate="linkHowEndless">Endless: pairs one after another, 3 lives for the whole run.</p>
+            <p data-translate="linkHowEndless">Endless: pairs one after another, 30 seconds each, 3 lives for the whole run.</p>
+            <p data-translate="linkHowPoints">10 points a pair, 5 more for each pair in a row without a mistake. Medals at 5, 7, 10 and 15 pairs.</p>
             <p data-translate="linkHowCounts">A player counts if he played an official game for both clubs since 2012.</p>
             <p class="link-source" data-translate="linkSource">Data: transfermarkt-datasets (CC0).</p>
         </div>
@@ -70,16 +71,25 @@
         </section>
 
         <!-- Before the game, as in the main game: the mode, the rule and the record -->
-        <section id="linkStart" class="link-start" hidden>
-            <p class="link-start-mode" id="linkStartMode"></p>
-            <p class="link-rule" data-translate="linkRule">Name a player who played for both clubs.</p>
-            <p class="link-start-info" id="linkStartInfo"></p>
-            <button type="button" class="primary-button" id="linkStartButton" data-translate="play">Play</button>
+        <section id="linkStart" class="link-start" aria-labelledby="linkStartMode" hidden>
+            <div class="link-start-art" aria-hidden="true">
+                <span class="link-start-ticket">?</span>
+                <span class="link-start-joint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="2" y="8.5" width="12" height="7" rx="3.5" transform="rotate(-45 12 12)"/><rect x="10" y="8.5" width="12" height="7" rx="3.5" transform="rotate(-45 12 12)"/></svg></span>
+                <span class="link-start-ticket">?</span>
+            </div>
+            <div class="link-start-text">
+                <h2 class="link-start-mode" id="linkStartMode"></h2>
+                <p class="link-rule" data-translate="linkRule">Name a player who played for both clubs.</p>
+                <p class="link-start-info" id="linkStartInfo"></p>
+                <div class="link-start-chips" id="linkStartChips"></div>
+            </div>
+            <button type="button" class="start-button" id="linkStartButton" data-translate="play">Play</button>
         </section>
 
         <div id="linkPlay" hidden>
         <div id="linkClubs" class="link-clubs" role="group"></div>
         <div id="linkMeta" class="game-meta link-meta"></div>
+        <p id="linkGoal" class="link-goal" hidden></p>
 
         <div class="Guess">
             <input type="search" enterkeyhint="search" id="guessInput" placeholder="Search for a player..."

@@ -102,11 +102,12 @@ async function loadToday() {
     return Boolean(today);
 }
 
+// The hidden player stays in the database: the page asks it for the round begun here or elsewhere, and for a finished
+// one whose code never arrived (the connection was lost at the end).
 function openDaily() {
-    const target = players.find(p => p.id === today.playerId);
     const finished = today.code ? decodeRound(today.code) : null;
-    dailyState = target && (finished || !today.code) ? today.state : 'unavailable';
-    if (dailyState === 'open') return resumeDaily(target);
+    dailyState = finished || !today.code ? today.state : 'unavailable';
+    if (['open', 'elsewhere'].includes(dailyState) || (dailyState === 'done' && !finished)) return resumeDaily();
     if (finished && dailyState !== 'unavailable') showFinished(finished);
     else render();
     loadDailyFacts();
@@ -220,13 +221,13 @@ async function timeUp() {
     render();
 }
 
-// The round of the day waits for the database, which fixes the day and allows only one.
+// The round of the day waits for the database, which fixes the day and, with an account, allows only one.
 async function startDaily() {
     kickoffBox.querySelector('.start-button').disabled = true;
     try {
-        const { roundId, moved } = await daily.start(today);
-        if (moved) return location.reload();
-        resumeDaily(players.find(p => p.id === today.playerId), roundId);
+        const first = await serverRound.startDay();
+        if (first.daily_on !== today.day) return location.reload(); // midnight passed while the page was open
+        playDaily(first);
     } catch (error) {
         console.warn('Round of the day not started:', error.message);
         startFailed = true;
@@ -234,8 +235,34 @@ async function startDaily() {
     }
 }
 
-// From the start, or from where a reload has interrupted it.
-function resumeDaily(target, roundId = today.roundId) {
+// A round kept by its ID (a visitor's, or an account's) is asked for directly; otherwise the database gives back the
+// account's round of today.
+async function resumeDaily() {
+    dailyState = 'loading';
+    render();
+    try {
+        const first = today.roundId ? await serverRound.get(today.roundId) : await serverRound.startDay();
+        if (first.daily_on !== today.day) throw new Error(`round of ${first.daily_on}, not ${today.day}`);
+        playDaily(first);
+    } catch (error) {
+        console.warn('Round of the day not resumed:', error.message);
+        // Begun before the site moved to the server (no secret for it): it ends in the browser, as it began.
+        const target = players.find(p => p.id === today.playerId);
+        if (today.state === 'open' && target) return resumeBrowserDaily(target);
+        dailyState = 'unavailable';
+        render();
+    }
+    loadDailyFacts();
+}
+
+function playDaily(first) {
+    daily.track(today.day, today.userId, first.round_id);
+    beginRound({ target: null, clues: [first.clue], start: Promise.resolve(first.round_id) });
+    follow(first);
+    render();
+}
+
+function resumeBrowserDaily(target, roundId = today.roundId) {
     const made = (today.guesses ?? []).map(id => players.find(p => p.id === id)).filter(Boolean);
     beginRound({ target, clues: cluesOf(target), start: Promise.resolve(roundId), made, hints: today.hints ?? [] });
 }
