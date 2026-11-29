@@ -5,7 +5,7 @@ import copy
 import pytest
 
 from scripts.build_season import RAW_DIR, SEASON
-from scripts.load_squads import from_files, squads
+from scripts.load_squads import clue_rows, from_files, squads
 
 
 def player(player_id, name, number, level="medium"):
@@ -93,6 +93,17 @@ def test_the_player_keeps_his_name_and_birth_date_from_the_source():
     assert entries[7]["display_name"] == "Bukayo Saka (Arsenal)"
 
 
+def test_the_nationality_also_gets_the_albums_country_code():
+    _, players, _, _ = load()
+    assert (players[7]["nationality"], players[7]["country"]) == ("France", "FR")
+
+
+def test_only_the_clues_of_the_players_loaded_are_kept():
+    _, _, entries, _ = load()
+    clues = {"PL": {"players": {"7": [["first"], ["second"]], "99": [["not in the game"]]}}, "FL1": {"players": {}}}
+    assert clue_rows(clues, list(entries.values())) == [{"player_id": 7, "clues": [["first"], ["second"]]}]
+
+
 def test_a_club_takes_the_name_the_game_shows_or_else_the_source_name():
     clubs, _, _, _ = load()
     assert (clubs[1076]["short_name"], clubs[511]["short_name"]) == ("Coventry", "Toulouse")
@@ -100,8 +111,9 @@ def test_a_club_takes_the_name_the_game_shows_or_else_the_source_name():
 
 @pytest.mark.skipif(not (RAW_DIR / f"PL_{SEASON}.json").exists(), reason="lipsesc loturile descărcate (data/raw)")
 def test_the_real_files_give_one_row_per_player_of_the_game():
-    clubs, players, entries, _ = from_files()
+    clubs, players, entries, clues, _ = from_files()
     club_ids = {c["id"] for c in clubs}
     assert len(entries) == len(players) == len({e["player_id"] for e in entries})
     assert all(e["club_id"] in club_ids for e in entries)
-    assert all(p["date_of_birth"] for p in players)
+    assert all(p["date_of_birth"] and p["country"] for p in players)
+    assert clues and {c["player_id"] for c in clues} <= {e["player_id"] for e in entries}

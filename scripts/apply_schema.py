@@ -26,6 +26,7 @@ SQL_FILES = [
         "squads.sql",
         "game_results.sql",
         "daily_rounds.sql",
+        "rounds.sql",
         "player_stats.sql",
         "user_cards.sql",
         "delete_account.sql",

@@ -66,7 +66,9 @@ def test_all_tables_are_created(db):
         "game_results",
         "leagues",
         "market_values",
+        "player_clues",
         "players",
+        "round_secrets",
         "seasons",
         "squad_entries",
     ]

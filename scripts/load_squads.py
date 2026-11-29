@@ -1,9 +1,10 @@
-"""Loads the season's squads into the database: the clubs, the players and one row per player and club.
+"""Loads the season's squads into the database: the clubs, the players, one row per player and club, the clues.
 
 The source is the files the site already uses, so the database shows what the game shows:
 - data/seasons/<season>/<league>.json: who is in the game, with number, position, tier, level and the search name;
 - data/raw/<code>_<season>.json (football-data.org): each player's club, by ID, and his date of birth;
-- data/album/: the exact position and the club names the game shows.
+- data/album/: the exact position, the club names the game shows and the country codes (build_album.py);
+- data/seasons/<season>/clues/: the two clues of each player (build_clues.py), read only through a round (rounds.sql).
 A transfer closes the old row and opens a new one: update_squads() in sql/squads.sql.
 
 Run from the project folder, after build_season.py and build_album.py; the site's database unless --db says otherwise:
@@ -22,7 +23,7 @@ from pathlib import Path
 import psycopg
 from dotenv import load_dotenv
 
-from scripts.build_album import SPOTS
+from scripts.build_album import SPOTS, country_code
 from scripts.build_season import LEAGUES, PROJECT_DIR, RAW_DIR, SEASON
 
 ALBUM_DIR = PROJECT_DIR / "data" / "album"
@@ -33,10 +34,17 @@ CLUBS_SQL = """
     on conflict (id) do update set name = excluded.name, short_name = excluded.short_name, tla = excluded.tla
 """
 PLAYERS_SQL = """
-    insert into players (id, name, date_of_birth, nationality)
-    select * from jsonb_to_recordset(%s::jsonb) as p (id integer, name text, date_of_birth date, nationality text)
+    insert into players (id, name, date_of_birth, nationality, country)
+    select * from jsonb_to_recordset(%s::jsonb)
+        as p (id integer, name text, date_of_birth date, nationality text, country text)
     on conflict (id) do update
-    set name = excluded.name, date_of_birth = excluded.date_of_birth, nationality = excluded.nationality
+    set name = excluded.name, date_of_birth = excluded.date_of_birth, nationality = excluded.nationality,
+        country = excluded.country
+"""
+CLUES_SQL = """
+    insert into player_clues (player_id, season_id, clues)
+    select c.player_id, %s::text, c.clues from jsonb_to_recordset(%s::jsonb) as c (player_id integer, clues jsonb)
+    on conflict (player_id, season_id) do update set clues = excluded.clues
 """
 
 
@@ -109,26 +117,37 @@ def squads(raw: dict, season: dict, album: dict, spots: dict) -> tuple[list, lis
             "name": born[player_id]["name"],
             "date_of_birth": (born[player_id].get("dateOfBirth") or "")[:10] or None,
             "nationality": born[player_id].get("nationality"),
+            "country": country_code(born[player_id]["nationality"]),
         }
         for player_id in entries
     ]
     return list(clubs.values()), players, list(entries.values()), notes
 
 
-def from_files() -> tuple[list, list, list, list]:
-    """The files of the season: the game's, football-data.org's (data/raw) and the album's."""
+def clue_rows(clues: dict, entries: list) -> list:
+    """The clues of the players loaded, from the clue file of each league (keyed by football-data code)."""
+    found = {int(player_id): c for data in clues.values() for player_id, c in data["players"].items()}
+    return [{"player_id": e["player_id"], "clues": found[e["player_id"]]} for e in entries if e["player_id"] in found]
+
+
+def from_files() -> tuple[list, list, list, list, list]:
+    """(clubs, players, entries, clues, notes) from the files of the season: the game's, football-data.org's, the album's."""
+    season_dir = PROJECT_DIR / "data" / "seasons" / SEASON
     raw = {code: read(RAW_DIR / f"{code}_{SEASON}.json") for code in LEAGUES}
-    season = {code: read(PROJECT_DIR / "data" / "seasons" / SEASON / f"{name}.json") for code, (name, _) in LEAGUES.items()}
+    season = {code: read(season_dir / f"{name}.json") for code, (name, _) in LEAGUES.items()}
     album = read(ALBUM_DIR / "index.json")
     spots = {card["id"]: card["spot"] for path in (ALBUM_DIR / "clubs").glob("*.json") for card in read(path)["cards"]}
-    return squads(raw, season, album, spots)
+    clubs, players, entries, notes = squads(raw, season, album, spots)
+    clues = clue_rows({code: read(season_dir / "clues" / f"{name}.json") for code, (name, _) in LEAGUES.items()}, entries)
+    return clubs, players, entries, clues, notes
 
 
 def write(conn: psycopg.Connection, season_id: str, clubs: list, players: list, entries: list,
-          day: date | None = None) -> tuple[int, int, int]:
-    """(opened, changed, closed). Clubs and players first: the squad rows point to them. No day: today in Romania."""
+          day: date | None = None, clues: list = ()) -> tuple[int, int, int]:
+    """(opened, changed, closed). Clubs and players first: the other rows point to them. No day: today in Romania."""
     conn.execute(CLUBS_SQL, [json.dumps(clubs)])
     conn.execute(PLAYERS_SQL, [json.dumps(players)])
+    conn.execute(CLUES_SQL, [season_id, json.dumps(list(clues))])
     return conn.execute(
         "select * from update_squads(%s, %s::jsonb, coalesce(%s::date, daily_date()))",
         [season_id, json.dumps(entries), day],
@@ -141,17 +160,17 @@ def main() -> None:
     parser.add_argument("--db", default="SUPABASE_DB_URL", help="numele adresei bazei în .env")
     args = parser.parse_args()
 
-    clubs, players, entries, notes = from_files()
+    clubs, players, entries, clues, notes = from_files()
     load_dotenv(PROJECT_DIR / ".env")
     url = os.environ.get(args.db)
     if not url:
         sys.exit(f"Lipsește {args.db} în .env")
     with psycopg.connect(url) as conn:  # commits on success, rolls back on error: a load is all or nothing
-        opened, changed, closed = write(conn, SEASON, clubs, players, entries)
+        opened, changed, closed = write(conn, SEASON, clubs, players, entries, clues=clues)
 
     for note in notes:
         print(note)
-    print(f"{SEASON}: {len(entries)} jucători, {len(clubs)} cluburi.")
+    print(f"{SEASON}: {len(entries)} jucători, {len(clubs)} cluburi, {len(clues)} cu indicii.")
     print(f"Rânduri noi: {opened} · corectate: {changed} · închise: {closed}")
 
 

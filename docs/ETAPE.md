@@ -283,10 +283,23 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 - [x] `sql/squads.sql` + `scripts/load_squads.py` + teste: `tests/test_squads.py` (pe bază) și `tests/test_load_squads.py` (fără bază); pe fișierele reale: 2.585 de jucători, 96 de cluburi
 - [x] testele trec, schema e aplicată pe baza site-ului, loturile sunt încărcate (29 nov: 2.585 de rânduri noi, 0 corectate, 0 închise); Bogdan a explicat codul și a răspuns corect la cele 2 întrebări (transferul lui Saka, liga lipsă)
 - [x] review cu Gemini și ChatGPT (29 nov): 8 observații verificate pe cod; Bogdan a ales cele 4 schimbări: un club gol, un jucător de două ori și o zi mai veche sunt refuzate, intervalul `[valid_from, valid_to)` e scris în SQL; 6 teste noi
-- [ ] Bogdan rulează din nou testele și schema
-- [ ] commit + push (Bogdan)
+- [x] Bogdan a rulat din nou testele (269 trec), schema și încărcarea (0 · 0 · 0); a explicat de ce verificarea pe club prinde și o ligă lipsă
+- [x] commit + push (Bogdan): `b4c0eea`
 - [ ] aceeași schemă și aceleași loturi pe baza aplicației (`--db GTF_APP_DB_URL`)
 - [ ] runda verificată pe server, peste loturi (cerința din 29 nov)
+
+## Etapa 17 — Runda pe server (29 nov)
+**Scop:** browserul nu mai află jucătorul ascuns până la final: baza îl alege, compară fiecare încercare, închide runda (ghicit, 6 încercări sau un minut) și dă punctele. SQL-ul pe ciclul de învățare; interfața o face Claude, Bogdan testează și aprobă.
+
+- [x] cerința lui Bogdan (29 nov) + ce lipsea: indiciile la cerere, primul indiciu din bază, pool-ul după ligă și nivel, încercările după ID și fără dubluri, ziua și pentru vizitatori
+- [x] decizia lui Bogdan: un minut pe toate rundele (29 nov)
+- [x] `sql/rounds.sql`, schimbările din `game_results.sql` (`verified`, `timed_out`, verificările rescrise) și `squads.sql` (`player_clues`, `players.country`), `load_squads.py` încarcă indiciile; teste în `tests/test_rounds.py`
+- [x] Bogdan a explicat codul și a răspuns la cele 2 întrebări (de ce `round_secrets`, o încercare după minut)
+- [x] review cu alt AI (29 nov): 4 observații, 1 valabilă (jucătorul zilei plecat din cele 5 ligi nu putea fi ghicit), reparată + test
+- [x] Bogdan a rulat testele, schema și încărcarea (29 nov: 317 teste trec, 10 tabele, 2.386 de jucători cu indicii, 0 · 0 · 0)
+- [ ] commit + push (Bogdan)
+- [ ] interfața site-ului pe funcțiile noi (cronometrul de un minut, căsuțele de la bază); apoi scoatem calea veche: nivelul și indiciile din fișierele publice, `player_id` din `daily_today`, `finish_round()`, `start_daily_round()` și `insert` din browser
+- [ ] aceeași schemă și aceleași loturi pe baza aplicației (`--db GTF_APP_DB_URL`)
 
 ## După
 - „joacă același jucător” din pagina de rezultat, share-ul întregului istoric din profil, modul Icons

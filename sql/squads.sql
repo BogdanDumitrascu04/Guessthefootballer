@@ -20,6 +20,22 @@ alter table squad_entries add constraint squad_entries_dates_check check (valid_
 create unique index if not exists squad_entries_one_club_at_a_time on squad_entries (player_id, season_id)
     where valid_to is null;
 
+-- The nationality as the album's country code, so that a round (rounds.sql) counts two spellings of one country
+-- ("Congo DR", "DR Congo") as the same, like countries.js in the browser.
+alter table players add column if not exists country text;
+
+-- The two clues of each player and season (build_clues.py), loaded by scripts/load_squads.py. Read only through
+-- a round: knowing whose clue it is would give the hidden player away.
+create table if not exists player_clues (
+    player_id integer not null references players (id),
+    season_id text    not null references seasons (id),
+    clues     jsonb   not null check (jsonb_typeof(clues) = 'array'), -- [first clue, second clue], each a list of facts
+    primary key (player_id, season_id)
+);
+
+alter table player_clues enable row level security;
+revoke all on player_clues from anon, authenticated;
+
 -- The browser may read the squads, players and clubs (the search needs them, visitors included), never change them.
 -- Only the columns listed: the level stays on the server, since it says who can be hidden.
 drop policy if exists "anyone reads the clubs" on clubs;

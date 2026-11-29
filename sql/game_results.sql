@@ -1,4 +1,5 @@
--- Accounts: one row per round played by a logged-in player. Runs after schema.sql and reference_data.sql.
+-- One row per round: a logged-in player's, or a visitor's round played on the server (rounds.sql).
+-- Runs after schema.sql and reference_data.sql.
 -- Safe to run again.
 
 -- A round is saved when it starts, so leaving the page cannot hide a loss: a round never finished counts as lost.
@@ -24,17 +25,11 @@ create table if not exists game_results (
             * greatest(1, max_guesses + 1 - guesses - hints_used)
         else 0 end
     ) stored,
-    check (guesses between 1 and max_guesses),
-    check (won or guesses = max_guesses), -- a round is lost only after the last guess
     check (finished_at >= started_at),
     -- Only what encodeRound() writes (letters, digits, - and _), because the profile puts it in links.
     -- Real codes stay under 1,500 characters.
-    check (round_code ~ '^[A-Za-z0-9_-]+$' and length(round_code) <= 4000),
-    -- In progress: no result yet. Finished: the whole result.
-    check (
-        (finished_at is null and num_nonnulls(guesses, hints_used, won, target_player_id, round_code) = 0)
-        or (finished_at is not null and num_nulls(guesses, hints_used, won, round_code) = 0)
-    )
+    check (round_code ~ '^[A-Za-z0-9_-]+$' and length(round_code) <= 4000)
+    -- The checks on the guesses and the result come below: they changed with the round played on the server.
 );
 
 -- The second clue became a third hint on 29 Nov 2026 (HINTS in engine.js). A table made before that keeps its old
@@ -48,6 +43,41 @@ alter table game_results alter column max_guesses set default 6;
 
 -- The day, for a round of the day (daily_players.sql); null for every other round.
 alter table game_results add column if not exists daily_on date references daily_players (day);
+
+-- A round played on the server (rounds.sql): the database chose the hidden player and checked every guess, and it
+-- ends the round when the minute runs out. A visitor's round there has no owner.
+alter table game_results add column if not exists verified boolean not null default false;
+alter table game_results add column if not exists timed_out boolean not null default false;
+alter table game_results alter column user_id drop not null;
+
+-- The checks on the guesses and the result, written again on every run. The first ones had no names, so they are
+-- found by what they check: every check that mentions the guesses.
+do $$
+declare
+    c record;
+begin
+    for c in
+        select conname
+        from pg_constraint
+        where conrelid = 'game_results'::regclass and contype = 'c' and pg_get_constraintdef(oid) ~ '\mguesses\M'
+    loop
+        execute format('alter table game_results drop constraint %I', c.conname);
+    end loop;
+end
+$$;
+
+-- No guess at all only when the minute ran out first.
+alter table game_results add constraint game_results_guesses_check
+    check (guesses between 0 and max_guesses and (guesses > 0 or timed_out));
+-- Lost after the last guess, or when the minute ran out.
+alter table game_results add constraint game_results_lost_check check (won or guesses = max_guesses or timed_out);
+-- In progress: no result yet. Finished: the whole result; a round finished by the browser also brings its code.
+alter table game_results add constraint game_results_state_check check (
+    (finished_at is null and not timed_out and num_nonnulls(guesses, hints_used, won, target_player_id, round_code) = 0)
+    or (finished_at is not null and num_nulls(guesses, hints_used, won) = 0 and (verified or round_code is not null))
+);
+alter table game_results drop constraint if exists game_results_timed_out_check;
+alter table game_results add constraint game_results_timed_out_check check (not timed_out or (verified and not won));
 
 -- One round of the day per player, whatever the page does. Other rounds are not limited: their day is null,
 -- and two nulls never count as equal.
@@ -81,6 +111,7 @@ begin
      where id = p_round_id
        and user_id = auth.uid()
        and finished_at is null
+       and not verified -- the server ends its own rounds; the browser cannot write their result
        and (daily_on is null or daily_round_open(daily_on))
     returning points into earned;
 
