@@ -299,10 +299,18 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 - [x] Bogdan a rulat testele, schema și încărcarea (29 nov: 317 teste trec, 10 tabele, 2.386 de jucători cu indicii, 0 · 0 · 0)
 - [ ] commit + push (Bogdan)
 - [x] interfața, rundele obișnuite (29 nov): `server-round.js`; pornirea, încercările, indiciile și finalul vin de la bază, ceasul de un minut lângă încercări, și vizitatorii joacă pe server; verificat local ca vizitator (o încercare, indiciul 2, minutul expirat, telefon 375 px)
-- [ ] testul lui Bogdan cu cont: runda salvată, cardul la victorie, linkul fișei din profil
+- [x] live din 29 nov (`c9ceb79`, schema reaplicată): verificat pe site-ul live ca vizitator (ceasul, indiciul 2 din card după o încercare, căsuțele de la bază); plus căsuța „Caută un jucător...” (fără bara de contact de pe iPhone), butonul ✕, indiciile vizibile cât scrii
+- [ ] testul lui Bogdan pe iPhone, cu cont: runda salvată, cardul la victorie, linkul fișei din profil, bara de contact
 - [ ] jucătorul zilei pe același drum (`start_day_round()`)
 - [ ] scoatem calea veche: nivelul și indiciile din fișierele publice, `player_id` din `daily_today`, `finish_round()`, `start_daily_round()` și `insert` din browser
 - [ ] aceeași schemă și aceleași loturi pe baza aplicației (`--db GTF_APP_DB_URL`)
+
+## Etapa 18 — Prima pagină și Legătura (29 nov)
+**Scop:** prima pagină mai scurtă, cu provocările zilei într-un singur card; Legătura cu ecran de start și un singur bilet de meci. Interfață: o face Claude, Bogdan testează și aprobă.
+
+- [x] provocările zilei (`hub.js`), cardul fără cifre, emblema Legăturii, exemplul doar până la prima rundă
+- [x] Legătura: ecran de start pentru zi și pentru „Fără sfârșit”, „‹ Înapoi”, biletul de meci, bilele, „Rezolvat · 1/3”; verificat local la 375, 393 și 430 px
+- [ ] testul lui Bogdan pe iPhone → commit + push (Bogdan)
 
 ## După
 - „joacă același jucător” din pagina de rezultat, share-ul întregului istoric din profil, modul Icons

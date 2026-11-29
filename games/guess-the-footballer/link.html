@@ -65,14 +65,19 @@
 
     <main class="content" id="linkGame">
         <section class="link-head">
+            <a class="link-back" href="../../index.html"><span aria-hidden="true">‹</span> <span data-translate="linkBack">Back</span></a>
             <h1 data-translate="linkTitle">The Link</h1>
-            <nav class="link-tabs">
-                <a id="tabDaily" href="link.html" data-translate="linkDaily">Link of the day</a>
-                <a id="tabEndless" href="link.html?endless" data-translate="linkEndless">Endless</a>
-            </nav>
         </section>
 
-        <p class="link-rule" data-translate="linkRule">Name a player who played for both clubs.</p>
+        <!-- Before the game, as in the main game: the mode, the rule and the record -->
+        <section id="linkStart" class="link-start" hidden>
+            <p class="link-start-mode" id="linkStartMode"></p>
+            <p class="link-rule" data-translate="linkRule">Name a player who played for both clubs.</p>
+            <p class="link-start-info" id="linkStartInfo"></p>
+            <button type="button" class="primary-button" id="linkStartButton" data-translate="play">Play</button>
+        </section>
+
+        <div id="linkPlay" hidden>
         <div id="linkClubs" class="link-clubs" role="group"></div>
         <div id="linkMeta" class="game-meta link-meta"></div>
 
@@ -88,6 +93,7 @@
             <div id="linkActions" class="link-actions"></div>
         </div>
         <ul id="linkGuesses" class="link-guesses"></ul>
+        </div>
     </main>
 
     <script defer src="i18n.js"></script>

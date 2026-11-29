@@ -97,11 +97,3 @@ test('every country in the data has a code, and one country with two names is st
     assert.equal(isMatch({ nationality: 'Congo' }, { nationality: 'DR Congo' }, 'nationality'), false);
 });
 
-test('the numbers on the home page are those of the data', () => {
-    const { leagues, defaultSeason } = JSON.parse(read('data/manifest.json'));
-    const data = leagues.map(league => JSON.parse(read(`data/seasons/${defaultSeason}/${league.id}.json`)));
-    const shown = key => Number(read('index.html').match(new RegExp(`<strong>(\\d+)</strong> <span data-translate="${key}">`))[1]);
-    assert.equal(shown('statLeagues'), leagues.length);
-    assert.equal(shown('statClubs'), data.reduce((n, league) => n + Object.keys(league.teams).length, 0));
-    assert.equal(shown('statPlayers'), data.reduce((n, league) => n + league.players.length, 0));
-});

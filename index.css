@@ -493,3 +493,10 @@ h2 {
         transform: none;
     }
 }
+
+/* The demo shows how a guess reads; after the first round it only pushes the games down (hub.js). */
+.returning .demo,
+.returning .demo-caption {
+    display: none;
+}
+

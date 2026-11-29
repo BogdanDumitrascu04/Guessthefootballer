@@ -417,3 +417,14 @@ Punct de plecare: propunerile lui Gemini, verificate pe pagina reală, plus idei
 | Cât scrii (29 nov) | Indiciile rămân pe ecran, mai mici; cele două indicii stau unul sub altul; căsuța e cât cardul indiciului (44 px); nivelul se ascunde, ca titlul să aibă loc lângă ceas | Bogdan: butoanele de indiciu dispăreau cât scria, iar al doilea indiciu stătea strâmb lângă primul |
 | Butonul ✕ și antetul îngust (29 nov) | Un ✕ în căsuță, vizibil doar când e ceva scris, golește căsuța dintr-o atingere (tastatura rămâne deschisă); cât scrii, bara îngustă de sus nu mai are publicul și reflectoarele ligii | Review Gemini pe capturile lui Bogdan, ales de Bogdan: cu un minut pe rundă, ștersul literă cu literă costă secunde |
 
+## 29 nov 2026 — prima pagină și Legătura (Etapa 18)
+
+| Decizie | Ce am ales | De ce |
+|---|---|---|
+| Provocările zilei | Un singur card pe prima pagină: Jucătorul zilei și Legătura zilei, fiecare cu starea lui („Joacă” sau „✓ 1/6”), un ceas până la miezul nopții (România); `hub.js`, fără cereri la bază | Bogdan: cardul jucătorului zilei era prea mare; ideea lui: cele două provocări ale zilei în același meniu |
+| Legătura | Cardul de pe prima pagină deschide doar „Fără sfârșit”; Legătura zilei se deschide numai din provocările zilei; ambele cu ecran de start; în joc „‹ Înapoi”, un singur bilet de meci (club 🔗 club), încercările ca bile, „Rezolvat · 1/3” după victorie, numele ghicit doar în lista răspunsurilor | Bogdan: nu-i plăceau butonul dublu din colț și cele două carduri mari; review Gemini pentru „3 tries left” și bara verde dublă |
+| Cardul Guess the Footballer | Fără cifrele de ligi, cluburi, jucători și limbi; testul lor din `site.test.js` scos | Cerut de Bogdan |
+| Exemplul cu Mbappé | Doar până la prima rundă jucată (`gtf-played` în browser) | Review Gemini: împingea jocurile în jos pentru cine a mai jucat |
+| Emblema Legăturii | Două bilete cu „?”, legate (🔗), în locul celor două căsuțe goale; pe ecrane sub 400 px rămâne ascunsă, ca înainte | Bogdan: căsuțele goale arătau urât |
+| Roata zilnică | Nu pe site: recompensa zilnică rămâne calendarul de 28 de zile din aplicație | Decis la quiz; premiile țin de economia aplicației, care nu intră în repo-ul public |
+

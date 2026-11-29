@@ -17,28 +17,6 @@
     text-transform: uppercase;
 }
 
-.link-tabs {
-    display: flex;
-    padding: 3px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-}
-
-.link-tabs a {
-    padding: 6px 14px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--muted);
-    text-decoration: none;
-    border-radius: 999px;
-}
-
-.link-tabs a[aria-current="page"] {
-    color: var(--on-accent);
-    background: var(--accent);
-}
-
 .link-rule {
     margin: 4px 0 14px;
     color: var(--muted);
@@ -352,3 +330,105 @@
         display: none;
     }
 }
+
+/* The way back, over the title */
+.link-head {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+}
+
+.link-back {
+    font-weight: 700;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.link-back:hover {
+    color: var(--text);
+}
+
+/* The start screen: the mode, the rule, the record, then the game (link.js) */
+.link-start {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+    padding: 16px;
+    margin-top: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.link-start[hidden] {
+    display: none;
+}
+
+.link-start-mode {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.1;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+.link-start .link-rule {
+    margin: 0;
+}
+
+.link-start-info {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* One match ticket instead of two big cards (Bogdan, 29 Nov): the two clubs side by side, a link between them. */
+.link-clubs {
+    min-height: 0;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.link-clubs .link-club {
+    padding: 10px 6px 8px;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.link-clubs .link-club-name {
+    font-size: 1.15rem;
+}
+
+.link-clubs .link-joint {
+    font-size: 1.15rem;
+    background: none;
+}
+
+.link-tries {
+    letter-spacing: 0.15em;
+    color: var(--accent);
+}
+
+.link-solved {
+    color: var(--success);
+    border-color: var(--success);
+}
+
+/* The way in from the home page: two tickets with a question mark, linked */
+.link-card-icon span {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.link-card-icon b {
+    font-size: 1rem;
+}
+

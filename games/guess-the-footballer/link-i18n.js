@@ -31,6 +31,11 @@ Object.assign(translations.en, {
     linkPlayEndless: 'Play endless',
     linkUnavailable: 'The Link could not load. Please refresh the page.',
     linkHubDesc: 'Two clubs, one name: find a player who played for both.',
+    linkHubEndless: 'Endless: two clubs, one name, 3 lives.',
+    linkDayInfo: 'The same two clubs for everyone · 3 tries',
+    linkEndlessInfo: 'Pairs one after another · 3 lives',
+    linkSolved: 'Solved · {n}/3',
+    linkBack: 'Back',
     linkSource: 'Data: transfermarkt-datasets (CC0), July 2012 to June 2026, plus the 2026-27 squads.',
 });
 
@@ -65,6 +70,11 @@ Object.assign(translations.es, {
     linkPlayEndless: 'Jugar sin fin',
     linkUnavailable: 'La Conexión no se pudo cargar. Recarga la página.',
     linkHubDesc: 'Dos clubes, un nombre: encuentra a un jugador que jugó en los dos.',
+    linkHubEndless: 'Sin fin: dos clubes, un nombre, 3 vidas.',
+    linkDayInfo: 'Los mismos dos clubes para todos · 3 intentos',
+    linkEndlessInfo: 'Parejas una tras otra · 3 vidas',
+    linkSolved: 'Resuelto · {n}/3',
+    linkBack: 'Volver',
     linkSource: 'Datos: transfermarkt-datasets (CC0), de julio de 2012 a junio de 2026, más las plantillas 2026-27.',
 });
 
@@ -99,6 +109,11 @@ Object.assign(translations.fr, {
     linkPlayEndless: 'Jouer sans fin',
     linkUnavailable: 'Le Lien n’a pas pu se charger. Recharge la page.',
     linkHubDesc: 'Deux clubs, un nom : trouve un joueur qui a joué dans les deux.',
+    linkHubEndless: 'Sans fin : deux clubs, un nom, 3 vies.',
+    linkDayInfo: 'Les deux mêmes clubs pour tous · 3 essais',
+    linkEndlessInfo: 'Des paires à la suite · 3 vies',
+    linkSolved: 'Résolu · {n}/3',
+    linkBack: 'Retour',
     linkSource: 'Données : transfermarkt-datasets (CC0), de juillet 2012 à juin 2026, plus les effectifs 2026-27.',
 });
 
@@ -133,5 +148,10 @@ Object.assign(translations.ro, {
     linkPlayEndless: 'Joacă fără sfârșit',
     linkUnavailable: 'Legătura nu s-a putut încărca. Reîncarcă pagina.',
     linkHubDesc: 'Două cluburi, un nume: găsește un jucător care a jucat la amândouă.',
+    linkHubEndless: 'Fără sfârșit: două cluburi, un nume, 3 vieți.',
+    linkDayInfo: 'Aceleași două cluburi pentru toți · 3 încercări',
+    linkEndlessInfo: 'Perechi una după alta · 3 vieți',
+    linkSolved: 'Rezolvat · {n}/3',
+    linkBack: 'Înapoi',
     linkSource: 'Date: transfermarkt-datasets (CC0), din iulie 2012 până în iunie 2026, plus loturile 2026-27.',
 });

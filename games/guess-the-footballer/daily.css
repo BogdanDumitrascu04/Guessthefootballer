@@ -204,3 +204,93 @@
         transform: none;
     }
 }
+
+/* The day's challenges in one card on the home page (hub.js): each with its state, one clock for both. */
+.today-card {
+    padding: 12px 14px 14px;
+    margin: 0 0 16px;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+}
+
+.today-head {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.today-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.today-clock {
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.today-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.today-tile {
+    display: grid;
+    gap: 2px;
+    justify-items: center;
+    padding: 10px 8px;
+    color: var(--on-accent);
+    text-align: center;
+    text-decoration: none;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    transition: transform 0.15s ease;
+}
+
+.today-tile:hover {
+    transform: translateY(-2px);
+}
+
+.today-tile:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+}
+
+.today-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.today-state {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+/* Played today: the result, no longer a call to play */
+.today-tile.done {
+    color: var(--text);
+    background: var(--surface-raised);
+    border-color: var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .today-tile {
+        transition: none;
+    }
+
+    .today-tile:hover {
+        transform: none;
+    }
+}
+

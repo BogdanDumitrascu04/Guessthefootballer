@@ -172,12 +172,17 @@ const daily = (() => {
         return box;
     }
 
-    // The way in from the home page and the picker, with the date on its stub. It asks nothing from the database.
-    function paintCards() {
-        const day = romanianDay();
+    // Today's score as this browser kept it ("3/6", "X/6"); null if not played here, or played by another account.
+    function todayScore() {
         const record = readRecord();
         const ownRecord = !record?.userId || !currentUser || record.userId === currentUser.id;
-        const score = record?.day === day && ownRecord ? record.score : null;
+        return record?.day === romanianDay() && ownRecord ? record.score : null;
+    }
+
+    // The way in from the picker, with the date on its stub. It asks nothing from the database.
+    function paintCards() {
+        const day = romanianDay();
+        const score = todayScore();
         for (const card of document.querySelectorAll('.daily-card')) {
             card.querySelector('.daily-day').textContent = dateOf(day).getDate();
             card.querySelector('.daily-month').textContent = dateOf(day).toLocaleDateString(currentLanguage, { month: 'short' });
@@ -190,7 +195,7 @@ const daily = (() => {
         for (const event of ['DOMContentLoaded', 'languagechange', 'accountchange']) document.addEventListener(event, paintCards);
     }
 
-    return { load, start, keep, finish, yesterday, createCountdown, dateOf, pickOfDay, timeLeft, decide, romanianDay, dayBefore };
+    return { load, start, keep, finish, yesterday, createCountdown, dateOf, pickOfDay, timeLeft, decide, romanianDay, dayBefore, todayScore };
 })();
 
 if (typeof module !== 'undefined') module.exports = daily;

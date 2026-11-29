@@ -91,20 +91,28 @@
             <p class="demo-caption" data-translate="demoCaption">Every guess tells you how close you are.</p>
         </section>
 
-        <a class="daily-card" href="games/guess-the-footballer/game.html?daily">
-            <span class="daily-date" aria-hidden="true"><strong class="daily-day"></strong><span class="daily-month"></span></span>
-            <span class="daily-text">
-                <strong class="daily-title" data-translate="daily">Player of the day</strong>
-                <span class="daily-line"></span>
-            </span>
-            <span class="daily-go"></span>
-        </a>
+        <section class="today-card" aria-labelledby="todayTitle">
+            <div class="today-head">
+                <h2 id="todayTitle" data-translate="todayTitle">Daily challenges</h2>
+                <span class="today-clock" id="todayClock"></span>
+            </div>
+            <div class="today-tiles">
+                <a class="today-tile" id="todayPlayer" href="games/guess-the-footballer/game.html?daily">
+                    <span class="today-name" data-translate="daily">Player of the day</span>
+                    <strong class="today-state"></strong>
+                </a>
+                <a class="today-tile" id="todayLink" href="games/guess-the-footballer/link.html">
+                    <span class="today-name" data-translate="linkDaily">Link of the day</span>
+                    <strong class="today-state"></strong>
+                </a>
+            </div>
+        </section>
 
-        <a class="link-card" href="games/guess-the-footballer/link.html">
-            <span class="link-card-icon" aria-hidden="true"><span></span><b>+</b><span></span></span>
+        <a class="link-card" href="games/guess-the-footballer/link.html?endless">
+            <span class="link-card-icon" aria-hidden="true"><span>?</span><b>🔗</b><span>?</span></span>
             <span class="link-card-text">
                 <strong class="link-card-title" data-translate="linkTitle">The Link</strong>
-                <span class="link-card-line" data-translate="linkHubDesc">Two clubs, one name: find a player who played for both.</span>
+                <span class="link-card-line" data-translate="linkHubEndless">Endless: two clubs, one name, 3 lives.</span>
             </span>
             <span class="link-card-go" data-translate="play">Play</span>
         </a>
@@ -120,15 +128,6 @@
                     <p data-translate="hubGameDesc">Pick a league and a difficulty, then find the hidden player in 6 guesses using attribute clues.</p>
                 </div>
                 <a class="play-button" href="games/guess-the-footballer/index.html" data-translate="play">Play</a>
-            </div>
-
-            <div class="featured-bar">
-                <ul class="stats">
-                    <li><strong>5</strong> <span data-translate="statLeagues">leagues</span></li>
-                    <li><strong>96</strong> <span data-translate="statClubs">clubs</span></li>
-                    <li><strong>2586</strong> <span data-translate="statPlayers">players</span></li>
-                    <li><strong>4</strong> <span data-translate="statLanguages">languages</span></li>
-                </ul>
             </div>
 
             <p class="leagues-label" data-translate="jumpToLeague">Or jump straight into a league</p>
@@ -180,6 +179,7 @@
     <script defer src="games/guess-the-footballer/auth.js"></script>
     <script defer src="games/guess-the-footballer/league-marks.js"></script>
     <script defer src="games/guess-the-footballer/daily.js"></script>
+    <script defer src="games/guess-the-footballer/hub.js"></script>
     <script defer src="pwa.js"></script>
 </body>
 </html>

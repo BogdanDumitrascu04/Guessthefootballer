@@ -1,6 +1,7 @@
 // The Link: two clubs, name a player who played for both. The pairs and every valid answer come from
 // data/links/links.json (scripts/build_links.py); the page judges a name only against that list.
-// link.html is the pair of the day, the same for everyone; link.html?endless is the endless run.
+// link.html is the pair of the day, the same for everyone (opened from the day's challenges on the home page);
+// link.html?endless is the endless run. Both begin with a start screen.
 const linkGame = (() => {
     const TRIES = 3; // a day's tries, and the lives of an endless run
     const EASY_START = 3; // an endless run opens with pairs of the day, which have more famous answers
@@ -150,7 +151,7 @@ const linkGame = (() => {
         const joint = document.createElement('span');
         joint.className = 'link-joint';
         joint.setAttribute('aria-hidden', 'true');
-        joint.textContent = '+';
+        joint.textContent = '🔗';
         box.replaceChildren(clubCard(pair.clubs[0]), joint, clubCard(pair.clubs[1]));
         box.setAttribute('aria-label', game.clubs[pair.clubs[0]][0] + ' + ' + game.clubs[pair.clubs[1]][0]);
     }
@@ -173,8 +174,13 @@ const linkGame = (() => {
             );
             meta.lastChild.previousSibling.setAttribute('aria-label', t('linkLives', { n: run.lives }));
         } else {
-            const { left } = dayState(pair, guesses);
-            meta.replaceChildren(chip(dateLabel(today.day)), chip(t(left === 1 ? 'linkTriesOne' : 'linkTries', { n: left })));
+            // The tries as dots; once found, how many it took ("3 tries left" stayed after a win).
+            const { left, won } = dayState(pair, guesses);
+            const status = won
+                ? chip(t('linkSolved', { n: guesses.length }), 'link-solved')
+                : chip(`${'●'.repeat(left)}${'○'.repeat(TRIES - left)}`, 'link-tries');
+            if (!won) status.setAttribute('aria-label', t(left === 1 ? 'linkTriesOne' : 'linkTries', { n: left }));
+            meta.replaceChildren(chip(dateLabel(today.day)), status);
         }
     }
 
@@ -184,7 +190,8 @@ const linkGame = (() => {
 
     function drawGuesses() {
         const list = $('linkGuesses');
-        list.replaceChildren(...guesses.slice().reverse().map(id => {
+        const shown = roundOver() ? guesses.filter(id => !isAnswer(pair, id)) : guesses; // the right one is in the answers
+        list.replaceChildren(...shown.slice().reverse().map(id => {
             const li = document.createElement('li');
             const right = isAnswer(pair, id);
             li.className = right ? 'right' : 'wrong';
@@ -368,7 +375,10 @@ const linkGame = (() => {
             }
             if (run.lives === 0) endRun();
         } else {
-            store(DAY_RECORD, { day: today.day, pair: pair.clubs.join('-'), guesses });
+            // The score is for the home page, which shows the day's challenges without loading the pairs.
+            const { over, won } = dayState(pair, guesses);
+            const score = over ? `${won ? guesses.length : 'X'}/${TRIES}` : null;
+            store(DAY_RECORD, { day: today.day, pair: pair.clubs.join('-'), guesses, score });
         }
         feedback.textContent = right ? '' : t('linkWrong', { name: player.name });
         draw();
@@ -414,6 +424,25 @@ const linkGame = (() => {
         draw();
     }
 
+    let starting = null; // what the start button begins, while the start screen is shown
+
+    function showStart(begin) {
+        starting = begin;
+        $('linkStartMode').textContent = endless ? t('linkEndless') : `${t('linkDaily')} · ${dateLabel(today.day)}`;
+        $('linkStartInfo').textContent = endless
+            ? `${t('linkEndlessInfo')} · ${t('linkBest', { n: readStored(BEST_RECORD) ?? 0 })}`
+            : t('linkDayInfo');
+        $('linkStart').hidden = false;
+    }
+
+    function play(begin) {
+        starting = null;
+        $('linkStart').hidden = true;
+        $('linkPlay').hidden = false;
+        begin();
+    }
+
+    $('linkStartButton').addEventListener('click', () => play(starting));
     input.addEventListener('input', showSuggestions);
     resultsBox.addEventListener('mousedown', event => event.preventDefault()); // a tap on a name keeps the keyboard open
     resultsBox.addEventListener('click', event => {
@@ -436,22 +465,28 @@ const linkGame = (() => {
         }
     });
     input.addEventListener('blur', closeSuggestions);
-    document.addEventListener('languagechange', () => game && pair && draw());
+    document.addEventListener('languagechange', () => {
+        if (starting) showStart(starting);
+        else if (game && pair) draw();
+    });
 
     document.addEventListener('DOMContentLoaded', async () => {
-        $(endless ? 'tabEndless' : 'tabDaily').setAttribute('aria-current', 'page');
         try {
             const response = await fetch('../../data/links/links.json');
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             game = prepare(await response.json());
         } catch (error) {
             console.error('Link game not loaded:', error);
+            $('linkPlay').hidden = false;
             $('linkFeedback').textContent = t('linkUnavailable');
             input.disabled = true;
             return;
         }
-        if (endless) newRun();
-        else startDay();
+        if (endless) return showStart(newRun);
+        today = romanianClock();
+        const record = readStored(DAY_RECORD);
+        if (record?.day === today.day && record.guesses?.length) return play(startDay); // a day already begun goes on
+        showStart(startDay);
     });
 
     return logic;

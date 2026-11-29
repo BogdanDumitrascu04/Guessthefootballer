@@ -473,6 +473,11 @@ function localDate() {
 
 function endRound() {
     roundOver = true;
+    try {
+        localStorage.setItem('gtf-played', '1'); // the home page shows its demo only until the first round (hub.js)
+    } catch {
+        // a private window keeps nothing: the demo simply stays
+    }
     lastRound = createRound({
         league: league.info.id,
         season: league.seasonUsed,
