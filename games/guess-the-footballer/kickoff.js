@@ -42,7 +42,7 @@ const kickoff = (() => {
         return card;
     }
 
-    function create({ difficulty, attempts, onDifficulty, onStart }) {
+    function create({ difficulty, attempts, failed, onDifficulty, onStart }) {
         const text = el('div', 'kickoff-text');
         text.append(
             el('h2', '', t('kickoffTitle')),
@@ -50,8 +50,9 @@ const kickoff = (() => {
             createOptions(difficulty, attempts, onDifficulty),
             el('p', 'kickoff-level', t(`${difficulty}Desc`)),
             button('start-button', t('startRound'), onStart),
-            createAccountNote(),
         );
+        if (failed) text.append(el('p', 'kickoff-note daily-failed', t('roundFailed')));
+        text.append(createAccountNote());
         return [createCard(), text];
     }
 

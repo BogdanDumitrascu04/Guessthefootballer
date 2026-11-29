@@ -43,6 +43,7 @@ as $$
         'seconds_left', case when r.finished_at is null
             then greatest(0, ceil(extract(epoch from s.ends_at - now())))::integer else 0 end,
         'clue', coalesce(c.clues -> 0, '[]'),
+        'clue_count', coalesce(jsonb_array_length(c.clues), 0), -- whether a second clue exists, not what it says
         'attempts', s.attempts,
         'hints', '{}'::jsonb
             || case when 'more' = any(s.hints) then jsonb_build_object('more', coalesce(c.clues -> 1, '[]')) else '{}' end
@@ -54,7 +55,8 @@ as $$
         'won', r.won,
         'timed_out', r.timed_out,
         'player_id', r.target_player_id, -- written only when the round ends
-        'points', case when r.finished_at is not null then r.points end
+        'points', case when r.finished_at is not null then r.points end,
+        'clues', case when r.finished_at is not null then coalesce(c.clues, '[]') end -- both, for the result page
     )
     from game_results r
     join round_secrets s on s.round_id = r.id

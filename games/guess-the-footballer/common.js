@@ -84,7 +84,8 @@ function createReveal(player, { season, win, lost = false, compact = false }) {
 }
 
 // hidden: the result page keeps the answer's name back until the viewer asks for it.
-function createAttempt(player, number, { target, fresh = false, hidden = false }) {
+// tiles: the database's verdicts in a round played on the server (sql/rounds.sql); without them they come from target.
+function createAttempt(player, number, { target, tiles, fresh = false, hidden = false }) {
     const row = document.createElement('div');
     row.className = fresh ? 'attempt fresh' : 'attempt';
 
@@ -99,7 +100,7 @@ function createAttempt(player, number, { target, fresh = false, hidden = false }
     row.appendChild(who);
 
     ATTRIBUTES.forEach((attribute, i) => {
-        const tile = createTile(player, attribute, target, hidden);
+        const tile = createTile(player, attribute, target, hidden, tiles?.[attribute.key]);
         tile.style.setProperty('--i', i);
         row.appendChild(tile);
     });
@@ -126,8 +127,16 @@ function shownValue(key, value) {
     return text[0].toUpperCase() + text.slice(1);
 }
 
+// What a guess says about one attribute: match; for the numbers, up or down towards the hidden value; otherwise miss.
+function verdictOf(player, target, key, numeric) {
+    if (isMatch(player, target, key)) return 'match';
+    if (numeric && target[key] != null) return player[key] < target[key] ? 'up' : 'down';
+    return 'miss';
+}
+
 // hidden: the winning row's values (club, age, number...) would give the name away, so only the ticks show.
-function createTile(player, { key, numeric }, target, hidden = false) {
+// verdict: given by the database in a round played on the server; null when the guessed value is unknown.
+function createTile(player, { key, numeric }, target, hidden = false, verdict = verdictOf(player, target, key, numeric)) {
     const tile = document.createElement('div');
     tile.className = `tile tile-${key}`;
     const label = document.createElement('span');
@@ -140,17 +149,16 @@ function createTile(player, { key, numeric }, target, hidden = false) {
     const value = document.createElement('span');
     value.className = 'tile-value';
     const guessed = player[key];
-    const wanted = target[key];
-    if (guessed == null) {
+    if (guessed == null || verdict == null) {
         value.textContent = '—';
     } else if (hidden) {
         tile.classList.add('match');
         value.textContent = '✓';
-    } else if (isMatch(player, target, key)) {
+    } else if (verdict === 'match') {
         tile.classList.add('match');
         value.textContent = `${shownValue(key, guessed)} ✓`;
-    } else if (numeric && wanted != null) {
-        value.textContent = `${guessed} ${guessed < wanted ? '↑' : '↓'}`;
+    } else if (verdict === 'up' || verdict === 'down') {
+        value.textContent = `${guessed} ${verdict === 'up' ? '↑' : '↓'}`;
     } else {
         value.textContent = shownValue(key, guessed);
     }

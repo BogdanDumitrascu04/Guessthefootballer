@@ -39,6 +39,10 @@ let startFailed = false;
 let streak = 0; // days guessed in a row, known only with an account
 let cardNote = null; // where the player's card stands after a saved round: { albumUrl } or { missing: true }
 let yesterday = null; // the player of the day before
+let view = null; // the round as the database last described it (server-round.js); null in a round of the day
+let deadline = 0; // when the round's minute ends, on this browser's clock
+let ticking = null; // redraws the seconds left
+let waiting = false; // a call to the database is on its way: one guess or hint at a time
 
 const kickoffBox = document.getElementById('kickoff');
 const roundBox = document.getElementById('round');
@@ -55,6 +59,7 @@ const revealBox = document.getElementById('reveal');
 const attemptCounter = document.getElementById('attemptCounter');
 const dayChip = document.getElementById('dayChip');
 const nextBox = document.getElementById('dailyNext');
+const clockBox = document.getElementById('roundClock');
 
 async function loadLeague() {
     const manifest = await getJson('data/manifest.json');
@@ -150,19 +155,69 @@ function setDifficulty(level) {
     kickoffBox.querySelector('[aria-pressed="true"]').focus(); // drawing the screen again lost it
 }
 
-// The hidden player needs every clue; some players have no known number or age.
-function pickTarget() {
-    const complete = players.filter(p => p.number != null && p.age != null);
-    const suited = complete.filter(p => p.level === difficulty);
-    const pool = suited.length ? suited : complete;
-    return pool[Math.floor(Math.random() * pool.length)];
+// The database picks the hidden player and starts the minute; the page learns who it was only at the end.
+async function startRound() {
+    if (waiting) return;
+    waiting = true;
+    startFailed = false;
+    try {
+        const first = await serverRound.start(league.info.id, league.seasonUsed, difficulty);
+        beginRound({ target: null, clues: [first.clue], start: Promise.resolve(first.round_id) });
+        follow(first);
+        render();
+    } catch (error) {
+        console.warn('Round not started:', error.message);
+        startFailed = true;
+        if (!started) render();
+        else {
+            message = { kind: 'error', key: 'roundFailed' }; // "Play again" at the end of a round
+            renderMessage();
+        }
+    } finally {
+        waiting = false;
+    }
 }
 
-function startRound() {
-    const target = pickTarget();
-    // Saved as soon as it starts, so leaving the page counts as a loss instead of erasing it.
-    const start = saveRoundStart({ league: league.info.id, season: league.seasonUsed, difficulty });
-    beginRound({ target, clues: cluesOf(target), start });
+// The database's word on the round: the guesses and their tiles, the hints open, the time left, and at the end who it was.
+function follow(next) {
+    view = next;
+    guesses = next.attempts.map(attempt => players.find(p => p.id === attempt.player_id)).filter(Boolean);
+    revealedHints.clear();
+    for (const key of Object.keys(next.hints)) revealedHints.add(key);
+    currentClues = next.clues ?? [next.clue, ...(next.hints.more ? [next.hints.more] : [])];
+    deadline = Date.now() + next.seconds_left * 1000;
+    if (!next.finished) return startTicking();
+    clearInterval(ticking);
+    targetPlayer = players.find(p => p.id === next.player_id);
+    endRound();
+}
+
+// The round's minute, counted from the seconds the database gave; at zero the database says how the round ended.
+function startTicking() {
+    clearInterval(ticking);
+    const draw = () => {
+        const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        clockBox.textContent = `⏱ 0:${String(left).padStart(2, '0')}`;
+        clockBox.classList.toggle('late', left <= 10);
+        if (left > 0 || roundOver) return;
+        clearInterval(ticking);
+        timeUp();
+    };
+    draw();
+    ticking = setInterval(draw, 250);
+}
+
+async function timeUp() {
+    const asked = view;
+    try {
+        const next = await serverRound.get(asked.round_id);
+        if (view !== asked || roundOver) return;
+        follow(next);
+    } catch (error) {
+        console.warn('Round not checked:', error.message);
+        message = { kind: 'error', key: 'roundFailed' };
+    }
+    render();
 }
 
 // The round of the day waits for the database, which fixes the day and allows only one.
@@ -187,6 +242,8 @@ function resumeDaily(target, roundId = today.roundId) {
 
 function beginRound({ target, clues, start, made = [], hints = [] }) {
     started = true;
+    view = null;
+    clearInterval(ticking);
     guesses = [...made];
     lastRound = null;
     revealedHints.clear();
@@ -292,7 +349,8 @@ function highlight(index, scroll = true) {
 
 inputBox.addEventListener('input', showSuggestions);
 
-// With the keyboard open a phone hides the header, the hints and the legend, so the field and the guesses stay in sight.
+// With the keyboard open a phone hides the header and the legend and draws the clue and the hints smaller, so the field and
+// the guesses stay in sight.
 function setTyping(on) {
     document.body.classList.toggle('typing', on);
     renderClue();
@@ -321,6 +379,15 @@ resultsBox.addEventListener('click', event => {
     if (!li) return;
     inputBox.value = li.dataset.name;
     checkGuess();
+});
+
+// One tap empties the field: with a minute per round, holding the delete key costs seconds.
+const clearButton = document.getElementById('guessClear');
+clearButton.addEventListener('mousedown', event => event.preventDefault()); // the keyboard stays open
+clearButton.addEventListener('click', () => {
+    inputBox.value = '';
+    closeSuggestions();
+    inputBox.focus();
 });
 
 inputBox.addEventListener('keydown', event => {
@@ -358,16 +425,42 @@ function checkGuess() {
         return;
     }
 
+    inputBox.value = '';
+    if (view) return guessOnServer(guessedPlayer);
     guesses.push(guessedPlayer);
     animateLast = true;
-    inputBox.value = '';
     keepProgress();
     if (guessedPlayer === targetPlayer || guesses.length >= MAX_ATTEMPTS) {
         endRound();
     } else {
-        const left = MAX_ATTEMPTS - guesses.length;
-        message = left === 1 ? { kind: 'error', key: 'incorrectLast' } : { kind: 'error', key: 'incorrect', params: { n: left } };
+        message = attemptsLeft();
         focusInput();
+    }
+    render();
+}
+
+function attemptsLeft() {
+    const left = MAX_ATTEMPTS - guesses.length;
+    return left === 1 ? { kind: 'error', key: 'incorrectLast' } : { kind: 'error', key: 'incorrect', params: { n: left } };
+}
+
+async function guessOnServer(player) {
+    waiting = true;
+    const asked = view;
+    try {
+        const next = await serverRound.guess(asked.round_id, player.id);
+        if (view !== asked) return; // the minute ran out meanwhile, or another round began
+        animateLast = next.attempts.length > guesses.length;
+        follow(next);
+        if (!roundOver) {
+            message = attemptsLeft();
+            focusInput();
+        }
+    } catch (error) {
+        console.warn('Guess not sent:', error.message);
+        message = { kind: 'error', key: 'roundFailed' };
+    } finally {
+        waiting = false;
     }
     render();
 }
@@ -392,7 +485,7 @@ function endRound() {
         clues: currentClues,
     });
     if (today) daily.finish(lastRound);
-    revealAfter(saveRound(roundStart, lastRound), lastRound);
+    revealAfter(view ? saveServerRound(lastRound) : saveRound(roundStart, lastRound), lastRound);
     showEnd();
 }
 
@@ -498,6 +591,26 @@ async function saveRound(start, round) {
     }
 }
 
+// The database has the result already; the page adds the code the profile opens, then turns the card over.
+async function saveServerRound(round) {
+    const roundId = view.round_id;
+    if (view.points !== roundPoints(round)) console.warn(`Points differ: database ${view.points}, game ${roundPoints(round)}`);
+    saveState = currentUser ? 'saved' : 'signedOut'; // a visitor's round counts for nothing
+    renderMessage();
+    if (!currentUser) return;
+    try {
+        await serverRound.saveCode(roundId, encodeRound(round));
+    } catch (error) {
+        console.warn('Round code not saved:', error.message); // the result stays; only the profile link is missing
+    }
+    loadCardNote(round);
+    if (isWon(round) && round.target.id) {
+        await import('./album/round-win.js')
+            .then(album => album.showRoundCard(round, roundId, () => lastRound === round))
+            .catch(error => console.warn('Card not shown:', error.message));
+    }
+}
+
 // An extra under the result: without it the round is still whole.
 async function loadCardNote(round) {
     try {
@@ -517,7 +630,8 @@ async function loadCardNote(round) {
 // Colours only, never names, so the text does not spoil the answer; the link opens the full round.
 function shareText() {
     const won = isWon(lastRound);
-    const rows = guesses.map(p => ATTRIBUTES.map(({ key }) => (isMatch(p, targetPlayer, key) ? '🟩' : '⬜')).join(''));
+    const matched = (p, i, key) => (view ? view.attempts[i][key] === 'match' : isMatch(p, targetPlayer, key));
+    const rows = guesses.map((p, i) => ATTRIBUTES.map(({ key }) => (matched(p, i, key) ? '🟩' : '⬜')).join(''));
     const hints = lastRound.hints.length ? ` · 💡${lastRound.hints.length}` : '';
     const score = `${won ? guesses.length : 'X'}/${MAX_ATTEMPTS}${hints}`;
     // Everyone guesses the same player today, so this link leads to the round, not to a page with the answer in it.
@@ -573,7 +687,9 @@ function dailyFacts() {
 }
 
 function createKickoff() {
-    if (!dailyMode) return kickoff.create({ difficulty, attempts: MAX_ATTEMPTS, onDifficulty: setDifficulty, onStart: startRound });
+    if (!dailyMode) {
+        return kickoff.create({ difficulty, attempts: MAX_ATTEMPTS, failed: startFailed, onDifficulty: setDifficulty, onStart: startRound });
+    }
     return kickoff.createDaily({
         state: dailyState,
         league: today && league?.info?.name,
@@ -600,6 +716,8 @@ function render() {
     renderHead();
     kickoffBox.hidden = started;
     roundBox.hidden = attemptCounter.hidden = !started;
+    clockBox.hidden = !started || !view || roundOver;
+    clockBox.setAttribute('aria-label', t('timeLeft'));
     if (!started) {
         kickoffBox.replaceChildren(...createKickoff());
         return;
@@ -617,6 +735,7 @@ function render() {
 function renderClue() {
     const card = createClueCard(currentClues, difficulty, { more: revealedHints.has('more') });
     document.getElementById('clue').replaceChildren(...(card ? [card] : []));
+    if (card) addClueUnlock(card);
     const text = card?.querySelector('.clue-text');
     if (!text || !document.body.classList.contains('typing') || text.scrollHeight <= text.clientHeight + 2) return;
     const more = document.createElement('button');
@@ -645,7 +764,7 @@ function renderMessage() {
         return;
     }
     const won = isWon(lastRound);
-    addLine('end-title', won ? t('foundIn', { n: guesses.length }) : t('notFoundTitle'));
+    addLine('end-title', won ? t('foundIn', { n: guesses.length }) : t(view?.timed_out ? 'timeUpTitle' : 'notFoundTitle'));
     addLine('end-name', targetPlayer.name);
     if (won) {
         addLine('points-earned', t('pointsLine', { n: roundPoints(lastRound) }));
@@ -698,9 +817,42 @@ function renderHints() {
     hintsBox.innerHTML = '';
     if (roundOver) return;
     for (const { key, after } of HINTS) {
-        if (key === 'more' && currentClues.length < 2) continue; // a player the data knows little about has one clue
-        hintsBox.appendChild(createHint(key, after));
+        if (key !== 'more') hintsBox.appendChild(createHint(key, after)); // the second clue opens from its card
     }
+}
+
+// The second clue opens at the bottom of the scouting report, where it will appear (Bogdan, 29 Nov).
+// A player the data knows little about has one clue; in a round on the server only the database knows how many.
+function addClueUnlock(card) {
+    const count = view ? view.clue_count : currentClues.length;
+    if (roundOver || revealedHints.has('more') || !(count >= 2)) return;
+    const { after } = HINTS.find(hint => hint.key === 'more');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'clue-unlock';
+    if (guesses.length < after) {
+        button.disabled = true;
+        button.textContent = `🔒 ${t('hintMore')} · ${after === 1 ? t('hintAfterOne') : t('hintAfter', { n: after })}`;
+    } else {
+        const cost = hintCost();
+        button.textContent = `💡 ${t('showClue2')}${cost ? ` · ${t('hintCost', { n: cost })}` : ''}`;
+        button.addEventListener('mousedown', event => event.preventDefault()); // the keyboard stays open
+        button.addEventListener('click', () => openHint('more', cost, button.offsetLeft + button.offsetWidth / 2));
+    }
+    card.append(button);
+}
+
+// Opens a hint, then shows what it cost where it was opened.
+async function openHint(key, cost, over) {
+    if (view) {
+        if (waiting || !(await openOnServer(key))) return;
+    } else {
+        revealedHints.add(key);
+        keepProgress();
+    }
+    renderHints();
+    renderClue();
+    showPointsLost(cost, over, key === 'more' ? document.querySelector('#clue .clue-card') : hintsBox);
 }
 
 // What the next guess would bring if it found the player, with this many hints open (the rule of roundPoints()).
@@ -720,29 +872,22 @@ function createHint(key, after) {
     label.className = 'hint-label';
     const value = document.createElement('span');
     value.className = 'hint-value';
-    const name = key === 'more' ? t('hintMore') : t(key);
+    const name = t(key);
     if (revealedHints.has(key)) {
         chip.className = 'hint-chip revealed';
         chip.disabled = true;
         label.textContent = name;
-        if (key === 'more') value.textContent = t('hintShown');
-        else {
-            if (key === 'team') value.appendChild(createTeamLogo(targetPlayer.team, 'hint-logo'));
-            value.append(String(targetPlayer[key]));
-        }
+        const shown = !view ? targetPlayer[key] : key === 'team' ? view.hints.team.club : view.hints.age;
+        if (key === 'team') value.appendChild(createTeamLogo(shown, 'hint-logo'));
+        value.append(String(shown));
     } else if (guesses.length >= after) {
         const cost = hintCost();
         chip.className = 'hint-chip ready';
         label.textContent = `💡 ${name}`;
         value.textContent = cost ? `${t('hintShow')} · ${t('hintCost', { n: cost })}` : t('hintShow');
-        chip.addEventListener('click', () => {
-            const over = chip.offsetLeft + chip.offsetWidth / 2; // the chip is drawn again, so its place is kept first
-            revealedHints.add(key);
-            keepProgress();
-            renderHints();
-            if (key === 'more') renderClue();
-            showPointsLost(cost, over);
-        });
+        chip.addEventListener('mousedown', event => event.preventDefault()); // the keyboard stays open
+        // The chip is drawn again, so its place is kept first.
+        chip.addEventListener('click', () => openHint(key, cost, chip.offsetLeft + chip.offsetWidth / 2));
     } else {
         chip.className = 'hint-chip locked';
         chip.disabled = true;
@@ -753,8 +898,29 @@ function createHint(key, after) {
     return chip;
 }
 
+// False when the hint did not open: no connection, or the minute ran out meanwhile (the round is then drawn as it ended).
+async function openOnServer(key) {
+    waiting = true;
+    const asked = view;
+    try {
+        const next = await serverRound.hint(asked.round_id, key);
+        if (view !== asked) return false;
+        follow(next);
+    } catch (error) {
+        console.warn('Hint not opened:', error.message);
+        message = { kind: 'error', key: 'roundFailed' };
+        renderMessage();
+        return false;
+    } finally {
+        waiting = false;
+    }
+    if (!roundOver) return true;
+    render();
+    return false;
+}
+
 // The points a hint costs, shown for a moment where it was opened (Bogdan, 25 Nov); a win keeps one step, so it can cost nothing.
-function showPointsLost(cost, over) {
+function showPointsLost(cost, over, box = hintsBox) {
     const pop = document.createElement('div');
     pop.className = 'points-pop';
     pop.style.left = `${over}px`;
@@ -764,7 +930,7 @@ function showPointsLost(cost, over) {
     const now = document.createElement('span');
     now.textContent = t('worthNow', { n: pointsIfFoundNext(revealedHints.size) });
     pop.append(lost, now);
-    hintsBox.append(pop);
+    box.append(pop);
     setTimeout(() => pop.remove(), POP_TIME);
 }
 
@@ -774,7 +940,7 @@ function renderAttempts() {
     playerInfo.innerHTML = '';
     for (let i = guesses.length - 1; i >= 0; i--) {
         const isNew = fresh && i === guesses.length - 1;
-        playerInfo.appendChild(createAttempt(guesses[i], i + 1, { target: targetPlayer, fresh: isNew }));
+        playerInfo.appendChild(createAttempt(guesses[i], i + 1, { target: targetPlayer, tiles: view?.attempts[i], fresh: isNew }));
     }
 }
 

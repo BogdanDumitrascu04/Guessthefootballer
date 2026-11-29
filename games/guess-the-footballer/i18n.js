@@ -5,7 +5,7 @@ const translations = {
         selectLeague: '1. Select a league and a difficulty.',
         guessFootballer: '2. Guess the footballer based on the clues provided.',
         enjoyGame: '3. Enjoy the game!',
-        typePlayerName: 'Type player name...',
+        typePlayerName: 'Search for a player...',
         incorrect: 'Incorrect! You have {n} attempts left.',
         incorrectLast: 'Incorrect! This is your last attempt.',
         notFound: 'Player not found. Please try again.',
@@ -305,7 +305,12 @@ const translations = {
         statDaysWon: "Days guessed",
         roundInProgress: "In progress",
         kickoffTitle: "Who is the hidden player?",
-        kickoffText: "You have {n} guesses. Each one shows what matches and how close you are.",
+        kickoffText: "You have {n} guesses and one minute. Each guess shows what matches and how close you are.",
+        timeUpTitle: "Time's up",
+        showClue2: "Show clue 2",
+        clearSearch: "Clear",
+        timeLeft: "Time left",
+        roundFailed: "No connection to the game. Please try again.",
         startRound: "Start the round",
         upToPoints: "up to {n} points",
         kickoffCounts: "A started round counts: leaving it is a loss.",
@@ -321,7 +326,7 @@ const translations = {
         selectLeague: '1. Selecciona una liga y una dificultad.',
         guessFootballer: '2. Adivina el futbolista basado en las pistas proporcionadas.',
         enjoyGame: '3. ¡Disfruta del juego!',
-        typePlayerName: 'Escribe el nombre del jugador...',
+        typePlayerName: 'Busca un jugador...',
         incorrect: '¡Incorrecto! Te quedan {n} intentos.',
         incorrectLast: '¡Incorrecto! Te queda un último intento.',
         notFound: 'Jugador no encontrado. Por favor, inténtalo de nuevo.',
@@ -621,7 +626,12 @@ const translations = {
         statDaysWon: "Días acertados",
         roundInProgress: "En curso",
         kickoffTitle: "¿Quién es el jugador oculto?",
-        kickoffText: "Tienes {n} intentos. Cada uno te muestra qué coincide y lo cerca que estás.",
+        kickoffText: "Tienes {n} intentos y un minuto. Cada intento te muestra qué coincide y lo cerca que estás.",
+        timeUpTitle: "Se acabó el tiempo",
+        showClue2: "Ver la pista 2",
+        clearSearch: "Borrar",
+        timeLeft: "Tiempo restante",
+        roundFailed: "Sin conexión con el juego. Inténtalo de nuevo.",
         startRound: "Empezar la ronda",
         upToPoints: "hasta {n} puntos",
         kickoffCounts: "Una ronda empezada cuenta: si la abandonas, se pierde.",
@@ -637,7 +647,7 @@ const translations = {
         selectLeague: '1. Sélectionnez une ligue et une difficulté.',
         guessFootballer: '2. Devinez le footballeur en fonction des indices fournis.',
         enjoyGame: '3. Profitez du jeu!',
-        typePlayerName: 'Tapez le nom du joueur...',
+        typePlayerName: 'Cherchez un joueur...',
         incorrect: 'Incorrect ! Il vous reste {n} tentatives.',
         incorrectLast: 'Incorrect ! Il vous reste une dernière tentative.',
         notFound: 'Joueur non trouvé. Veuillez réessayer.',
@@ -937,7 +947,12 @@ const translations = {
         statDaysWon: "Jours trouvés",
         roundInProgress: "En cours",
         kickoffTitle: "Qui est le joueur caché ?",
-        kickoffText: "Vous avez {n} essais. Chacun montre ce qui correspond et si vous êtes proche.",
+        kickoffText: "Vous avez {n} essais et une minute. Chaque essai montre ce qui correspond et si vous êtes proche.",
+        timeUpTitle: "Temps écoulé",
+        showClue2: "Voir l'indice 2",
+        clearSearch: "Effacer",
+        timeLeft: "Temps restant",
+        roundFailed: "Pas de connexion au jeu. Réessayez.",
         startRound: "Commencer la partie",
         upToPoints: "jusqu'à {n} points",
         kickoffCounts: "Une partie commencée compte : l'abandonner, c'est la perdre.",
@@ -953,7 +968,7 @@ const translations = {
         selectLeague: '1. Selectează o ligă și o dificultate.',
         guessFootballer: '2. Ghicește fotbalistul pe baza indiciilor oferite.',
         enjoyGame: '3. Bucură-te de joc!',
-        typePlayerName: 'Introdu numele jucătorului...',
+        typePlayerName: 'Caută un jucător...',
         incorrect: 'Incorect! Mai ai {n} încercări.',
         incorrectLast: 'Incorect! Mai ai o singură încercare.',
         notFound: 'Jucătorul nu s-a găsit. Mai încearcă.',
@@ -1253,7 +1268,12 @@ const translations = {
         statDaysWon: "Zile ghicite",
         roundInProgress: "În curs",
         kickoffTitle: "Cine e jucătorul ascuns?",
-        kickoffText: "Ai {n} încercări. Fiecare îți arată ce se potrivește și cât de aproape ești.",
+        kickoffText: "Ai {n} încercări și un minut. Fiecare încercare îți arată ce se potrivește și cât de aproape ești.",
+        timeUpTitle: "A expirat minutul",
+        showClue2: "Arată indiciul 2",
+        clearSearch: "Șterge",
+        timeLeft: "Timp rămas",
+        roundFailed: "Nu am legătură cu jocul. Încearcă din nou.",
         startRound: "Începe runda",
         upToPoints: "până la {n} de puncte",
         kickoffCounts: "O rundă începută contează: dacă o părăsești, e pierdută.",
@@ -1281,8 +1301,16 @@ function translatePage() {
     document.querySelectorAll('[data-translate]').forEach(el => {
         el.innerHTML = t(el.getAttribute('data-translate'));
     });
+    // Buttons drawn as a sign (✕) still need words for screen readers.
+    document.querySelectorAll('[data-translate-label]').forEach(el => {
+        el.setAttribute('aria-label', t(el.getAttribute('data-translate-label')));
+    });
+    // No "name" in any language: Safari would take the box for a contact form and offer the owner's own name.
     const guessInput = document.getElementById('guessInput');
-    if (guessInput) guessInput.placeholder = t('typePlayerName');
+    if (guessInput) {
+        guessInput.placeholder = t('typePlayerName');
+        guessInput.setAttribute('aria-label', t('typePlayerName'));
+    }
     const code = document.querySelector('.language-code'); // phones show "RO" instead of the language's name
     if (code) code.textContent = currentLanguage.toUpperCase();
 }

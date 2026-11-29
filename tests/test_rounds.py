@@ -112,6 +112,7 @@ def test_a_round_hides_a_player_of_its_league_and_level(world, user):
     view = start(world)
     assert (view["finished"], view["player_id"], view["attempts"], view["hints"]) == (False, None, [], {})
     assert view["clue"] == [{"type": "first", "of": SAKA}]  # the first clue is the hidden player's, nothing more
+    assert (view["clue_count"], view["clues"]) == (2, None)  # that a second one exists, not what it says
     assert secret(world, view["round_id"]) == (SAKA, ARSENAL)
 
 
@@ -170,6 +171,7 @@ def test_the_right_guess_wins_and_shows_the_player_and_the_points(world):
     guess(world, round_id, PALMER)
     view = guess(world, round_id, SAKA)
     assert (view["finished"], view["won"], view["player_id"], view["points"]) == (True, True, SAKA, 50)
+    assert view["clues"] == [[{"type": "first", "of": SAKA}], [{"type": "second", "of": SAKA}]]  # for the result page
     row = world.execute("select guesses, hints_used, won, target_player_id from game_results where id = %s",
                         [round_id]).fetchone()
     assert row == (2, 0, True, SAKA)

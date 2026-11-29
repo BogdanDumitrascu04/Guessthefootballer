@@ -160,6 +160,16 @@ button {
     border: 1px solid var(--border);
 }
 
+/* The round's minute (sql/rounds.sql): the last ten seconds stand out. */
+.round-clock {
+    font-variant-numeric: tabular-nums;
+}
+
+.round-clock.late {
+    color: var(--error);
+    border-color: var(--error);
+}
+
 .game-meta > * {
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.45);
 }
@@ -377,9 +387,36 @@ button {
     border-radius: 10px;
 }
 
-/* The field is a search box so phones offer no contacts; its clear button is left out. */
+/* The field is a search box so phones offer no contacts; the browser's own clear button is left out for ours. */
 .Guess input::-webkit-search-cancel-button {
     -webkit-appearance: none;
+}
+
+.Guess input {
+    padding-right: 44px;
+}
+
+/* Shown only while there is something to clear */
+.guess-clear {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 44px;
+    font-size: 1rem;
+    color: var(--muted);
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.guess-clear:hover {
+    color: var(--text);
+}
+
+.Guess input:placeholder-shown ~ .guess-clear,
+.Guess input:disabled ~ .guess-clear {
+    display: none;
 }
 
 .Guess input::placeholder {
@@ -944,8 +981,9 @@ button {
     color: var(--accent);
 }
 
-/* Opening clue */
+/* Opening clue; the points the second one costs appear over it */
 .clue-card {
+    position: relative;
     margin-bottom: 14px;
     padding: 10px 14px;
     background: var(--surface);
@@ -974,6 +1012,33 @@ button {
     padding-top: 6px;
     margin-top: 6px;
     border-top: 1px dashed var(--border);
+}
+
+/* Its button, at the bottom of the card, where the clue will appear */
+.clue-unlock {
+    display: block;
+    width: 100%;
+    padding: 8px 0 0;
+    margin-top: 8px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-align: left;
+    cursor: pointer;
+    background: none;
+    border: none;
+    border-top: 1px dashed var(--border);
+}
+
+.clue-unlock:not(:disabled):hover {
+    color: var(--accent-hover);
+}
+
+.clue-unlock:disabled {
+    font-weight: 400;
+    color: var(--muted);
+    cursor: default;
 }
 
 .result-summary .clue-card {
@@ -1569,9 +1634,10 @@ button {
         margin-top: 12px;
     }
 
+    /* The level waits: with the round's clock the title would shrink to a word. */
     .typing .header,
     .typing #leagueMark,
-    .typing #hints,
+    .typing #difficultyChip,
     .typing .clue-title {
         display: none;
     }
@@ -1602,10 +1668,59 @@ button {
         flex-wrap: nowrap;
     }
 
+    /* The clues one under the other, the button to open the whole text beside the first */
     .typing .clue-card {
-        display: flex;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
         margin-bottom: 6px;
-        padding: 5px 10px;
+        padding: 6px 10px;
+    }
+
+    .typing .clue-card > * {
+        grid-column: 1;
+    }
+
+    .typing .clue-second,
+    .typing .clue-unlock {
+        padding-top: 4px;
+        margin-top: 4px;
+    }
+
+    .typing .clue-unlock {
+        font-size: 0.8rem;
+    }
+
+    /* The field no taller than the clue, and the hints still in sight while typing (Bogdan, 29 Nov) */
+    .typing .Guess input {
+        padding: 9px 44px 9px 12px;
+    }
+
+    /* The thin bar keeps only the title, the guesses and the clock: no crowd, no floodlights. */
+    .typing .game-head::before,
+    .typing .game-head::after {
+        display: none;
+    }
+
+    .typing .hint-row {
+        gap: 6px;
+        margin-top: 6px;
+    }
+
+    .typing .hint-chip {
+        min-height: 0;
+        padding: 4px 8px;
+    }
+
+    .typing .hint-label {
+        font-size: 0.62rem;
+    }
+
+    .typing .hint-value {
+        font-size: 0.8rem;
+    }
+
+    .typing .hint-logo {
+        width: 28px;
     }
 
     .typing .clue-text {
@@ -1624,9 +1739,10 @@ button {
 
     .typing .clue-more {
         display: block;
-        flex: none;
+        grid-row: 1 / span 2;
+        grid-column: 2;
         width: 44px;
-        margin: -5px -10px -5px 0;
+        margin: -6px -10px 0 0;
         color: var(--accent);
         background: none;
         border: none;

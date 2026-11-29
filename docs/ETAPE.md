@@ -298,7 +298,10 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 - [x] review cu alt AI (29 nov): 4 observații, 1 valabilă (jucătorul zilei plecat din cele 5 ligi nu putea fi ghicit), reparată + test
 - [x] Bogdan a rulat testele, schema și încărcarea (29 nov: 317 teste trec, 10 tabele, 2.386 de jucători cu indicii, 0 · 0 · 0)
 - [ ] commit + push (Bogdan)
-- [ ] interfața site-ului pe funcțiile noi (cronometrul de un minut, căsuțele de la bază); apoi scoatem calea veche: nivelul și indiciile din fișierele publice, `player_id` din `daily_today`, `finish_round()`, `start_daily_round()` și `insert` din browser
+- [x] interfața, rundele obișnuite (29 nov): `server-round.js`; pornirea, încercările, indiciile și finalul vin de la bază, ceasul de un minut lângă încercări, și vizitatorii joacă pe server; verificat local ca vizitator (o încercare, indiciul 2, minutul expirat, telefon 375 px)
+- [ ] testul lui Bogdan cu cont: runda salvată, cardul la victorie, linkul fișei din profil
+- [ ] jucătorul zilei pe același drum (`start_day_round()`)
+- [ ] scoatem calea veche: nivelul și indiciile din fișierele publice, `player_id` din `daily_today`, `finish_round()`, `start_daily_round()` și `insert` din browser
 - [ ] aceeași schemă și aceleași loturi pe baza aplicației (`--db GTF_APP_DB_URL`)
 
 ## După
