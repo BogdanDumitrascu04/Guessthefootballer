@@ -322,7 +322,8 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 - [x] Bogdan a explicat codul (nivelul după loc; locul din sursă, din cauza departajărilor și depunctărilor) și a făcut review cu alt AI
 - [x] review: observațiile 3 și 4 reparate (omonimii au o singură intrare, fără cifre; scriptul nu mai suprascrie `links.json` cu o listă goală); observația 2 era greșită
 - [x] primul test al lui Bogdan (29 nov): parcursul prea greu → nivelul perechii = clubul mai puțin cunoscut, perechi cunoscute până la runda 10, fără același club în ultimele două perechi; la final nu se mai repetă lista greșelilor; 54 de teste JS și 61 Python trec, 3.000 de jocuri simulate
-- [ ] Bogdan testează din nou; commit + push
+- [x] Bogdan a testat din nou (29 nov): merge
+- [ ] commit + push (Bogdan)
 - Regula (decis de Bogdan, 29 nov): nivelul unui club = locul din clasamentul final 2025-26 (1–3 ușor, 4–6 puțin mai greu, 7–10 mediu, restul și cluburile din afara primei ligi greu); rundele 1–3 ușor, 4–6, 7–10, 11+ greu; un club din nivelul rundei ajunge, de la runda 14 ambele. Trebuie tabelul de meciuri (`games.csv.gz`, 5 MB) din același set public
 
 ## După
