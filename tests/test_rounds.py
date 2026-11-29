@@ -116,14 +116,14 @@ def test_a_round_hides_a_player_of_its_league_and_level(world, user):
     assert secret(world, view["round_id"]) == (SAKA, ARSENAL)
 
 
-def test_the_round_lasts_one_minute_on_the_database_clock(world):
+def test_the_round_lasts_90_seconds_on_the_database_clock(world):
     as_player(world, BOGDAN)
     view = start(world)
-    assert view["seconds_left"] == 60
+    assert view["seconds_left"] == 90
     as_owner(world)
     query = ("select s.ends_at - r.started_at from round_secrets s join game_results r on r.id = s.round_id"
              " where r.id = %s")
-    assert str(world.execute(query, [view["round_id"]]).fetchone()[0]) == "0:01:00"
+    assert str(world.execute(query, [view["round_id"]]).fetchone()[0]) == "0:01:30"
 
 
 def test_a_level_without_players_cannot_start(world):
@@ -201,10 +201,10 @@ def test_a_repeated_or_unknown_player_is_refused(world, player):
     refused(world, errors.RaiseException, lambda: guess(world, round_id, player))
 
 
-# The minute.
+# The clock.
 
 
-def test_when_the_minute_is_over_the_round_is_lost_and_the_guess_does_not_count(world):
+def test_when_the_time_is_over_the_round_is_lost_and_the_guess_does_not_count(world):
     as_player(world, BOGDAN)
     round_id = start(world)["round_id"]
     guess(world, round_id, PALMER)
@@ -223,7 +223,7 @@ def test_a_round_left_without_a_guess_is_lost_on_the_next_look(world):
     view = call(world, "get_round", round_id)
     assert (view["finished"], view["timed_out"], view["attempts"]) == (True, True, [])
     as_owner(world)
-    row = world.execute("select guesses, finished_at = started_at + interval '1 minute' from game_results"
+    row = world.execute("select guesses, finished_at = started_at + interval '90 seconds' from game_results"
                         " where id = %s", [round_id]).fetchone()
     assert row == (0, True)  # closed when the time ran out, not when somebody looked
 

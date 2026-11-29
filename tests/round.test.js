@@ -87,11 +87,11 @@ test('points follow the table: difficulty times the steps left', () => {
     assert.equal(roundPoints(played(4, 'hard')), 120);
 });
 
-test('each hint costs one step, but a win keeps at least one', () => {
-    assert.equal(roundPoints(played(2, 'easy', ['team'])), 40);
-    assert.equal(roundPoints(played(4, 'hard', ['team', 'age'])), 40);
+test('each hint costs half a step, but a win keeps at least one', () => {
+    assert.equal(roundPoints(played(2, 'easy', ['team'])), 45);
+    assert.equal(roundPoints(played(4, 'hard', ['team', 'age'])), 80); // Bogdan's round on 29 Nov: 40 under the old rule
     assert.equal(roundPoints(played(6, 'hard', ['team', 'age'])), 40);
-    assert.equal(roundPoints(played(2, 'medium', ['more', 'team', 'age'])), 40); // the second clue is the third hint
+    assert.equal(roundPoints(played(2, 'medium', ['more', 'team', 'age'])), 70); // the second clue is the third hint
 });
 
 test('a lost round or an unknown difficulty gives nothing', () => {
@@ -159,7 +159,7 @@ test('a link to a 2024-25 round still opens, without its photos', () => {
     assert.equal(decoded.target.id, null); // that season never had IDs
     assert.deepEqual(decoded.guesses.map(p => p.photo), [null, null, null]);
     assert.equal(isWon(decoded), true);
-    assert.equal(roundPoints(decoded), 30);
+    assert.equal(roundPoints(decoded), 35); // 3 guesses and a hint on Easy: 30 under the rule before 29 Nov
 });
 
 test('an edited clue is dropped, the round still opens', () => {
@@ -177,8 +177,10 @@ test('an edited clue is dropped, the round still opens', () => {
 });
 
 test('the sum under the points agrees with them', () => {
-    assert.equal(pointsSum(round([diakite, kroupi], kroupi, ['team'])), '60 − 2 × 10');
-    assert.equal(roundPoints(round([diakite, kroupi], kroupi, ['team'])), 40);
+    assert.equal(pointsSum(round([diakite, kroupi], kroupi, ['team'])), '60 − 1 × 10 − 1 × 5');
+    assert.equal(roundPoints(round([diakite, kroupi], kroupi, ['team'])), 45);
+    assert.equal(pointsSum(round([kroupi], kroupi, ['team'])), '60 − 1 × 5');
+    assert.equal(pointsSum(round([diakite, kroupi], kroupi)), '60 − 1 × 10');
     assert.equal(pointsSum(round([kroupi])), null);
     assert.equal(pointsSum(round([diakite])), null);
     const others = [diakite, odegaard, { ...diakite, id: 9 }, { ...diakite, id: 10 }, { ...diakite, id: 11 }];

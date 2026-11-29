@@ -20,9 +20,9 @@ create table if not exists game_results (
     round_code       text,       -- encodeRound(), opened by result.html?r=
     -- The rule of roundPoints() in round.js; tests/points_cases.json keeps the two in step.
     points           integer     generated always as (
-        case when won then 10
+        case when won then 5
             * case difficulty when 'easy' then 1 when 'medium' then 2 when 'hard' then 4 end
-            * greatest(1, max_guesses + 1 - guesses - hints_used)
+            * greatest(2, 2 * (max_guesses + 1 - guesses) - hints_used)
         else 0 end
     ) stored,
     check (finished_at >= started_at),
@@ -36,6 +36,16 @@ create table if not exists game_results (
 -- limit of two, because "create table if not exists" does not touch it: the check is replaced on every run.
 alter table game_results drop constraint if exists game_results_hints_used_check;
 alter table game_results add constraint game_results_hints_used_check check (hints_used between 0 and 3);
+
+-- A hint costs half a step since 29 Nov 2026 (it cost a whole one before). A table made earlier keeps its old formula,
+-- because "create table if not exists" does not touch it, so the formula is set on every run; Postgres then works out
+-- the points of every saved round again, old ones included (Bogdan's choice). Needs Postgres 17.
+alter table game_results alter column points set expression as (
+    case when won then 5
+        * case difficulty when 'easy' then 1 when 'medium' then 2 when 'hard' then 4 end
+        * greatest(2, 2 * (max_guesses + 1 - guesses) - hints_used)
+    else 0 end
+);
 
 -- The game's attempt limit (MAX_ATTEMPTS in engine.js), set by the database, not by the browser.
 -- Applied on every run: changing it here changes new rounds only; old ones keep the limit they were played with.

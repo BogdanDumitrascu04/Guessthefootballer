@@ -13,7 +13,7 @@ create table if not exists round_secrets (
     age          smallint,
     shirt_number smallint,
     country      text,
-    ends_at      timestamptz not null,           -- one minute after the start (decided 29 Nov 2026), on the database's clock
+    ends_at      timestamptz not null,           -- 90 seconds after the start (one minute until Bogdan's iPhone test, 29 Nov 2026), on the database's clock
     attempts     jsonb       not null default '[]', -- one object per guess: the player and his tiles
     hints        text[]      not null default '{}'  -- the hints opened, in order
 );
@@ -64,7 +64,7 @@ as $$
     where r.id = p_round_id;
 $$;
 
--- A round whose minute is over is lost, closed at the moment the time ran out, by whichever call comes first.
+-- A round whose time is over is lost, closed at the moment the time ran out, by whichever call comes first.
 create or replace function close_if_late(p_round_id uuid) returns void
 language sql
 as $$
@@ -86,7 +86,7 @@ language sql
 as $$
     insert into round_secrets (round_id, player_id, club_id, position, age, shirt_number, country, ends_at)
     select p_round_id, e.player_id, e.club_id, e.position, extract(year from age(daily_date(), p.date_of_birth)),
-           e.shirt_number, p.country, now() + interval '1 minute'
+           e.shirt_number, p.country, now() + interval '90 seconds'
     from squad_entries e
     join players p on p.id = e.player_id
     where e.player_id = p_player_id and e.season_id = p_season_id
@@ -165,7 +165,7 @@ end;
 $$;
 
 -- A guess, by the player's ID: the answer is only the tiles. The 6th wrong guess, or the right one, ends the round.
--- A guess after the end (the minute ran out) does not count: the round comes back as it ended.
+-- A guess after the end (the time ran out) does not count: the round comes back as it ended.
 create or replace function guess_player(p_round_id uuid, p_player_id integer) returns jsonb
 language plpgsql
 security definer
@@ -240,7 +240,7 @@ begin
 end;
 $$;
 
--- Opens a hint once its guesses are made. Each hint costs one step of the points (hints_used); opening it again
+-- Opens a hint once its guesses are made. Each hint costs half a step of the points (hints_used); opening it again
 -- costs nothing more.
 create or replace function open_hint(p_round_id uuid, p_hint text) returns jsonb
 language plpgsql

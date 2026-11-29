@@ -40,7 +40,7 @@ let streak = 0; // days guessed in a row, known only with an account
 let cardNote = null; // where the player's card stands after a saved round: { albumUrl } or { missing: true }
 let yesterday = null; // the player of the day before
 let view = null; // the round as the database last described it (server-round.js); null in a round of the day
-let deadline = 0; // when the round's minute ends, on this browser's clock
+let deadline = 0; // when the round's time ends, on this browser's clock
 let ticking = null; // redraws the seconds left
 let waiting = false; // a call to the database is on its way: one guess or hint at a time
 
@@ -156,7 +156,7 @@ function setDifficulty(level) {
     kickoffBox.querySelector('[aria-pressed="true"]').focus(); // drawing the screen again lost it
 }
 
-// The database picks the hidden player and starts the minute; the page learns who it was only at the end.
+// The database picks the hidden player and starts the clock; the page learns who it was only at the end.
 async function startRound() {
     if (waiting) return;
     waiting = true;
@@ -193,12 +193,12 @@ function follow(next) {
     endRound();
 }
 
-// The round's minute, counted from the seconds the database gave; at zero the database says how the round ended.
+// The round's time, counted from the seconds the database gave; at zero the database says how the round ended.
 function startTicking() {
     clearInterval(ticking);
     const draw = () => {
         const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-        clockBox.textContent = `⏱ 0:${String(left).padStart(2, '0')}`;
+        clockBox.textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
         clockBox.classList.toggle('late', left <= 10);
         if (left > 0 || roundOver) return;
         clearInterval(ticking);
@@ -408,7 +408,7 @@ resultsBox.addEventListener('click', event => {
     checkGuess();
 });
 
-// One tap empties the field: with a minute per round, holding the delete key costs seconds.
+// One tap empties the field: with 90 seconds per round, holding the delete key costs seconds.
 const clearButton = document.getElementById('guessClear');
 clearButton.addEventListener('mousedown', event => event.preventDefault()); // the keyboard stays open
 clearButton.addEventListener('click', () => {
@@ -476,7 +476,7 @@ async function guessOnServer(player) {
     const asked = view;
     try {
         const next = await serverRound.guess(asked.round_id, player.id);
-        if (view !== asked) return; // the minute ran out meanwhile, or another round began
+        if (view !== asked) return; // the time ran out meanwhile, or another round began
         animateLast = next.attempts.length > guesses.length;
         follow(next);
         if (!roundOver) {
@@ -889,8 +889,8 @@ async function openHint(key, cost, over) {
 
 // What the next guess would bring if it found the player, with this many hints open (the rule of roundPoints()).
 function pointsIfFoundNext(hintsOpen) {
-    const steps = Math.max(1, MAX_ATTEMPTS + 1 - (guesses.length + 1) - hintsOpen);
-    return POINT_STEP * DIFFICULTY_MULTIPLIER[difficulty] * steps;
+    const halfSteps = Math.max(2, 2 * (MAX_ATTEMPTS - guesses.length) - hintsOpen);
+    return POINT_STEP / 2 * DIFFICULTY_MULTIPLIER[difficulty] * halfSteps;
 }
 
 function hintCost() {
@@ -930,7 +930,7 @@ function createHint(key, after) {
     return chip;
 }
 
-// False when the hint did not open: no connection, or the minute ran out meanwhile (the round is then drawn as it ended).
+// False when the hint did not open: no connection, or the time ran out meanwhile (the round is then drawn as it ended).
 async function openOnServer(key) {
     waiting = true;
     const asked = view;

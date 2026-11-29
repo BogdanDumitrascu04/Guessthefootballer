@@ -48,22 +48,30 @@ function isWon(round) {
 const POINT_STEP = 10;
 const DIFFICULTY_MULTIPLIER = { easy: 1, medium: 2, hard: 4 };
 
-// Points come from the round, never from the browser's word: every extra guess or hint costs one step,
-// and a win is worth at least one step. Easy at the 1st guess (60) equals Medium at the 4th.
+// Points come from the round, never from the browser's word: every extra guess costs one step, every hint
+// half a step (Bogdan, 29 Nov: a full step made a hard round won with hints worth too little), and a win is
+// worth at least one step. Counted in half steps, so the database does the same sum in whole numbers.
+function halfSteps(round) {
+    return 2 * (round.max + 1 - round.guesses.length) - round.hints.length;
+}
+
 function roundPoints(round) {
     const multiplier = DIFFICULTY_MULTIPLIER[round.difficulty];
     if (!isWon(round) || !multiplier) return 0;
-    const steps = Math.max(1, round.max + 1 - round.guesses.length - round.hints.length);
-    return POINT_STEP * multiplier * steps;
+    return POINT_STEP / 2 * multiplier * Math.max(2, halfSteps(round));
 }
 
-// "60 − 3 × 10", so the points explain themselves; nothing when none were lost or the minimum applied.
+// "120 − 1 × 40 − 2 × 20", so the points explain themselves; nothing when none were lost or the minimum applied.
 function pointsSum(round) {
     const multiplier = DIFFICULTY_MULTIPLIER[round.difficulty];
-    const lost = round.guesses.length - 1 + round.hints.length;
-    if (!isWon(round) || !multiplier || !lost || lost >= round.max) return null;
+    const guesses = round.guesses.length - 1;
+    const hints = round.hints.length;
+    if (!isWon(round) || !multiplier || !(guesses + hints) || halfSteps(round) <= 2) return null;
     const step = POINT_STEP * multiplier;
-    return `${step * round.max} − ${lost} × ${step}`;
+    const parts = [`${step * round.max}`];
+    if (guesses) parts.push(`${guesses} × ${step}`);
+    if (hints) parts.push(`${hints} × ${step / 2}`);
+    return parts.join(' − ');
 }
 
 function packPlayer(player) {

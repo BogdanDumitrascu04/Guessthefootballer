@@ -297,12 +297,14 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 - [x] Bogdan a explicat codul și a răspuns la cele 2 întrebări (de ce `round_secrets`, o încercare după minut)
 - [x] review cu alt AI (29 nov): 4 observații, 1 valabilă (jucătorul zilei plecat din cele 5 ligi nu putea fi ghicit), reparată + test
 - [x] Bogdan a rulat testele, schema și încărcarea (29 nov: 317 teste trec, 10 tabele, 2.386 de jucători cu indicii, 0 · 0 · 0)
-- [ ] commit + push (Bogdan)
+- [x] commit + push (Bogdan): `c9ceb79`
 - [x] interfața, rundele obișnuite (29 nov): `server-round.js`; pornirea, încercările, indiciile și finalul vin de la bază, ceasul de un minut lângă încercări, și vizitatorii joacă pe server; verificat local ca vizitator (o încercare, indiciul 2, minutul expirat, telefon 375 px)
 - [x] live din 29 nov (`c9ceb79`, schema reaplicată): verificat pe site-ul live ca vizitator (ceasul, indiciul 2 din card după o încercare, căsuțele de la bază); plus căsuța „Caută un jucător...” (fără bara de contact de pe iPhone), butonul ✕, indiciile vizibile cât scrii
-- [ ] testul lui Bogdan pe iPhone, cu cont: runda salvată, cardul la victorie, linkul fișei din profil, bara de contact
+- [x] testul lui Bogdan pe iPhone, cu cont (29 nov): runda salvată, cardul la victorie, linkul fișei din profil; bara de contact a dispărut, rămâne bara Safari ↑ ↓ ✓ (a browserului, nu se poate scoate pe web)
 - [x] jucătorul zilei pe același drum (`start_day_round()`, 29 nov): `serverRound.startDay()`, browserul ține doar ID-ul rundei (`daily.track()`), reluarea după refresh cu `get_round()`; verificat local ca vizitator (start, o încercare, refresh, indiciul 2, minutul expirat, refresh după final, cardul de pe prima pagină ✗ X/6), fără erori în consolă; 48 de teste JS
-- [ ] testul lui Bogdan pentru jucătorul zilei, cu cont: start, refresh, alt dispozitiv, final, profil și seria
+- [x] testul lui Bogdan pentru jucătorul zilei, cu cont (29 nov): start, refresh, alt dispozitiv, final, profil și seria
+- [x] după testul pe iPhone (29 nov, decis de Bogdan): runda de 90 de secunde (`rounds.sql`, ceasul arată 1:30) și indiciul la o jumătate de treaptă (varianta A: `roundPoints()`, `game_results.sql` cu `set expression`, care recalculează și rundele vechi; `points_cases.json`); 50 de teste JS trec
+- [ ] Bogdan: `apply_schema.py`, apoi testele pe bază (`test_game_results.py`, `test_rounds.py`), explicația în 2–3 propoziții, apoi commit + push. Schema se aplică ÎNAINTE de push
 - [ ] scoatem calea veche: nivelul și indiciile din fișierele publice, `player_id` din `daily_today`, `finish_round()`, `start_daily_round()` și `insert` din browser
 - [ ] aceeași schemă și aceleași loturi pe baza aplicației (`--db GTF_APP_DB_URL`)
 
@@ -313,7 +315,8 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 - [x] Legătura: ecran de start pentru zi și pentru „Fără sfârșit”, „‹ Înapoi”, biletul de meci, bilele, „Rezolvat · 1/3”; verificat local la 375, 393 și 430 px
 - [x] ecranul de start refăcut după review-ul UI; lanțul desenat în locul lui 🔗 și „+”
 - [x] „Fără sfârșit”: ceas de 30 s pe pereche, puncte cu serie, medalii simbolice, parcursul de la final; teste noi în `tests/link.test.js`; verificat local la 320 și 390 px și pe desktop
-- [ ] testul lui Bogdan pe iPhone → commit + push (Bogdan)
+- [x] testul lui Bogdan pe iPhone (29 nov) + commit + push (`5676f88`)
+- [ ] Legătura din ce în ce mai grea (decis de Bogdan, 29 nov): nivelul unui club = locul din clasamentul final 2025-26 (1–3 ușor, 4–6 puțin mai greu, 7–10 mediu, restul și cluburile din afara primei ligi greu); rundele 1–3 ușor, 4–6, 7–10, 11+ greu; un club din nivelul rundei ajunge, de la runda 14 ambele. Trebuie tabelul de meciuri (`games.csv.gz`, 5 MB) din același set public
 
 ## După
 - „joacă același jucător” din pagina de rezultat, share-ul întregului istoric din profil, modul Icons

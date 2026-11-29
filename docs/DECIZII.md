@@ -436,3 +436,12 @@ Punct de plecare: propunerile lui Gemini, verificate pe pagina reală, plus idei
 | Punctele | 10 pe pereche, plus 5 pentru fiecare pereche dinainte din serie (10, 15, 20…); seria se rupe la un nume greșit, un salt sau timpul expirat. Recordul e acum în puncte (`gtf-link-best-points`); `gtf-link-best` ține în continuare perechile | Ales de Bogdan („10 + bonus de serie”), fără bonus pentru timp |
 | Medaliile și parcursul | Bronz la 5 perechi, Argint la 7, Aur la 10, Legendă la 15, doar simbolice pe site; la final: totalul, scara medaliilor, răspunsurile perechii pierdute, apoi toate perechile (✓ nume +puncte, ✗, ⏱, sărită) | Ales de Bogdan. Premiile reale pe trepte (monede, pachete) și viața în plus pentru o reclamă sunt doar în aplicație, după ce Legătura trece pe server: acum răspunsurile sunt în `links.json`, deci oricine le poate citi |
 
+## 29 nov 2026 — aplicația devine proiectul principal
+
+| Decizie | Ce am ales | De ce |
+|---|---|---|
+| Direcția | Aplicația de telefon (`gtf-app`) e obiectivul principal: acolo se monetizează și acolo intră toate jocurile noi, inclusiv cele în care utilizatorii joacă între ei. Site-ul rămâne pentru CV: reparații, regulile comune cu aplicația, apoi înghețat | Decizia lui Bogdan, după testul pe iPhone |
+| Bugetul | Site: 0 €, ca până acum. Aplicația: până la 300–400 $ în total (conturile din magazine, găzduire, domeniu, promovare) | Decizia lui Bogdan |
+| Ceasul rundei | 90 de secunde în loc de un minut, pe toate rundele | Bogdan, după testul pe iPhone |
+| Punctele | Varianta A: o încercare în plus costă o treaptă, un indiciu o jumătate de treaptă, minimum o treaptă. În bază, socotit în jumătăți de treaptă (numere întregi). Rundele vechi se recalculează | Bogdan: o rundă Hard ghicită cu 2 indicii dădea 40, acum 80; varianta B (−15% pe indiciu) respinsă |
+| Nivelurile Legăturii | Clasamentul final 2025-26: locurile 1–3, 4–6, 7–10, restul; rundele 1–3, 4–6, 7–10, 11+; un club din nivelul rundei, de la runda 14 ambele | Bogdan: perechile erau prea grele de la început |
