@@ -9,12 +9,19 @@ Youth and reserve sides have club IDs of their own and are not in the top 5 leag
 Any such player is a valid answer. A pair of clubs is only played when at least MIN_KNOWN of them are known
 (KNOWN_MINUTES at each club and a peak value of KNOWN_PEAK), so that every pair can be solved.
 
+Players who share a name are one entry in the search box, and the name is right if any of them is an answer:
+no list could tell two of them apart without a birth year or a club, which would give a hint.
+
+Each club also gets a level, from its place in the final TABLE_SEASON table (games) unless LEVEL_BY_HAND
+names it: the endless game asks about better-known clubs first.
+
 Run from the project folder (after build_season.py), as a module because it reuses build_season.py:
     .venv\\Scripts\\python.exe -m scripts.build_links
 """
 
 import json
 import random
+import unicodedata
 from collections import Counter, defaultdict
 from itertools import combinations
 
@@ -29,6 +36,18 @@ KNOWN_MINUTES = 270  # three full games: a few minutes off the bench do not make
 KNOWN_PEAK = 15_000_000
 MIN_KNOWN = 3
 MIN_KNOWN_DAILY = 5  # the day's pair is the same for everyone, so it must not be a hard one
+TABLE_SEASON = "2025"  # 2025-26, as the games table writes it
+LEVEL_PLACES = (3, 6, 10)  # last place of levels 1, 2 and 3; level 4 is everyone else
+# Bogdan's choice (29 Nov 2026): one season's table does not say how well a club is known.
+LEVEL_BY_HAND = {
+    "31": 1, "13": 1, "506": 1, "5": 1, "631": 1,  # Liverpool, Atlético Madrid, Juventus, AC Milan, Chelsea
+    "148": 2, "762": 2, "379": 2, "29": 2, "368": 2,  # Tottenham, Newcastle, West Ham, Everton, Sevilla
+    "826": 3, "1082": 3, "1050": 3,  # Lens, Lille, Villarreal
+    # Strasbourg, Toulouse, Lorient, Getafe, Rayo Vallecano, Frankfurt, Mainz, Freiburg, Augsburg
+    "667": 4, "415": 4, "1158": 4, "3709": 4, "367": 4, "24": 4, "39": 4, "60": 4, "167": 4,
+}
+SPECIAL_LETTERS = str.maketrans({"ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "ł": "l", "đ": "d", "ð": "d", "þ": "th",
+                                 "ı": "i"})
 SEED = 2026  # a fixed order of days: a rebuild with the same data gives the same calendar
 # The short names of the transfers table, except where they are cut too short to read or say the city twice.
 CLUB_NAMES = {"13": "Atlético Madrid", "40": "Bordeaux", "667": "Strasbourg", "703": "Nottingham Forest",
@@ -41,6 +60,39 @@ def top5_clubs(rows) -> dict[str, dict]:
     """Transfermarkt club ID -> {"name", "league"} for the clubs of the top 5 leagues (relegated ones included)."""
     return {r["club_id"]: {"name": r["name"], "league": TOP5[r["domestic_competition_id"]]}
             for r in rows if r["domestic_competition_id"] in TOP5}
+
+
+def final_places(rows) -> dict[str, int]:
+    """Club ID -> its place after its last league game of TABLE_SEASON.
+
+    The place comes from the source, which already applies each league's tie-break rules and point deductions.
+    """
+    last = {}
+    for r in rows:
+        if r["competition_id"] not in TOP5 or r["season"] != TABLE_SEASON:
+            continue
+        for side in ("home", "away"):
+            club, place = r[f"{side}_club_id"], r[f"{side}_club_position"]
+            if place and (club not in last or r["date"] > last[club][0]):
+                last[club] = (r["date"], int(place))
+    # A half-downloaded season would silently put clubs in the wrong level.
+    places = Counter(place for _, place in last.values())
+    if places[1] != len(TOP5):
+        raise ValueError(f"expected {len(TOP5)} league winners in {TABLE_SEASON}, found {places[1]}")
+    return {club: place for club, (_, place) in last.items()}
+
+
+def club_level(place: int | None) -> int:
+    """1 (top of the table) to 4; a club that was not in a top 5 league that season has no place and gets 4."""
+    if place is not None:
+        for level, last_place in enumerate(LEVEL_PLACES, start=1):
+            if place <= last_place:
+                return level
+    return len(LEVEL_PLACES) + 1
+
+
+def level_of(club: str, places: dict[str, int]) -> int:
+    return LEVEL_BY_HAND.get(club) or club_level(places.get(club))
 
 
 def minutes_at_clubs(rows, clubs: dict) -> Counter:
@@ -109,11 +161,19 @@ def daily_order(pairs: list[dict]) -> list[int]:
     return easy
 
 
-def shown_names(players: dict[str, dict]) -> dict[str, str]:
-    """Player ID -> the name in the search box; two players with one name get their birth year after it."""
-    count = Counter(p["name"] for p in players.values())
-    return {pid: f"{p['name']} ({p['born'][:4]})" if count[p["name"]] > 1 and p["born"] else p["name"]
-            for pid, p in players.items()}
+def search_key(name: str) -> str:
+    """A name as the search box compares it: the same rules as normalize() in link.js."""
+    plain = "".join(c for c in unicodedata.normalize("NFD", name.lower()) if not unicodedata.combining(c))
+    plain = plain.translate(SPECIAL_LETTERS)
+    return plain.translate(str.maketrans("-", " ", "'’.")).strip()
+
+
+def merge_namesakes(players: dict[str, dict]) -> dict[str, str]:
+    """Player ID -> the ID that stands for his name: the most valuable of those who share it."""
+    first = {}
+    for pid in sorted(players, key=lambda p: (-players[p]["peak"], int(p))):
+        first.setdefault(search_key(players[pid]["name"]), pid)
+    return {pid: first[search_key(p["name"])] for pid, p in players.items()}
 
 
 def club_name(club: str, short_names: dict, clubs: dict) -> str:
@@ -134,13 +194,15 @@ def build(sources: dict) -> dict:
             known[player].add(club)
     pairs = build_pairs(played, known, peak)
     used = sorted({c for pair in pairs for c in pair["clubs"]}, key=int)
-    names = shown_names({pid: sources["players"][pid] for pid in played})
+    entry = merge_namesakes({pid: sources["players"][pid] for pid in played})
+    listed = sorted(set(entry.values()), key=lambda p: (-peak[p], int(p)))
     return {
-        "clubs": {c: [club_name(c, sources["short_names"], clubs), clubs[c]["league"]] for c in used},
+        "clubs": {c: [club_name(c, sources["short_names"], clubs), clubs[c]["league"],
+                      level_of(c, sources["places"])] for c in used},
         # every player with a top-5 club, not only the answers: the search box must not tell who has two clubs.
         # The most valuable first, so the search box offers the famous one of two similar names first.
-        "players": [[pid, name] for pid, name in sorted(names.items(), key=lambda item: (-peak[item[0]], int(item[0])))],
-        "pairs": [[*pair["clubs"], pair["answers"]] for pair in pairs],
+        "players": [[pid, sources["players"][pid]["name"]] for pid in listed],
+        "pairs": [[*pair["clubs"], list(dict.fromkeys(entry[p] for p in pair["answers"]))] for pair in pairs],
         "daily": daily_order(pairs),
     }
 
@@ -160,8 +222,7 @@ def load_sources() -> dict:
         by_id[r["player_id"]] = r
         if r["date_of_birth"]:
             by_birth[r["date_of_birth"][:10]].append(r)
-        players[r["player_id"]] = {"name": r["name"], "born": r["date_of_birth"][:10],
-                                   "peak": float(r["highest_market_value_in_eur"] or 0)}
+        players[r["player_id"]] = {"name": r["name"], "peak": float(r["highest_market_value_in_eur"] or 0)}
     manual = load_manual_tm()
     moves, short_names = stints_from_moves(tm_rows("transfers"), clubs)
     return {
@@ -170,12 +231,15 @@ def load_sources() -> dict:
         "minutes": minutes_at_clubs(tm_rows("appearances"), clubs),
         "moves": moves,
         "short_names": short_names,
+        "places": final_places(tm_rows("games")),
         "squads": squad_stints(load_squads(), lambda p: tm_player(p, by_birth, by_id, manual), clubs),
     }
 
 
 def main() -> None:
     data = build(load_sources())
+    if not data["pairs"]:
+        raise SystemExit("No pair of clubs came out of the data: links.json was left as it was.")
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     answers = [len(pair[2]) for pair in data["pairs"]]

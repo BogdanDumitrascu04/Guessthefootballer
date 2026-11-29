@@ -52,7 +52,7 @@ Proiect public pe GitHub (`dcaribou/transfermarkt-datasets`), construit din date
 | `player_valuations` | 7,2 | valorile de piață în timp → jocul 2 (peste 650.000 de rânduri) |
 | `transfers` | 5,8 | cariera → jocul 3 (peste 175.000 de rânduri) |
 | `clubs`, `competitions` | 0,05 | numele cluburilor și ligilor |
-| `appearances` + `games` | 45 + 5 | minutele pe sezon → sugestia „titular” |
+| `appearances` + `games` | 45 + 5 | minutele pe sezon → sugestia „titular”; `games` (descărcat pe 29 nov): locul final din 2025-26 → nivelul cluburilor în Legătura |
 | `game_lineups` | 126 | probabil numărul pe tricou la fiecare meci (de verificat) |
 
 Tot setul: zip de 241 MB sau un fișier DuckDB de 211 MB.

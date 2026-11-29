@@ -8,7 +8,7 @@ const link = require('../games/guess-the-footballer/link.js');
 
 const GAME = path.join(__dirname, '..', 'games', 'guess-the-footballer');
 const DATA = {
-    clubs: { 1: ['Real Madrid', 'la-liga'], 2: ['PSG', 'ligue-1'], 3: ['Juventus', 'serie-a'] },
+    clubs: { 1: ['Real Madrid', 'la-liga', 1], 2: ['PSG', 'ligue-1', 1], 3: ['Juventus', 'serie-a', 2] },
     players: [['10', 'Kylian Mbappé'], ['11', 'Sergio Ramos'], ['12', 'Ángel Di María'], ['13', 'Danilo (1991)'], ['14', 'Danilo (2001)']],
     pairs: [['1', '2', ['10', '11', '12']], ['1', '3', ['13', '12']], ['2', '3', ['14', '12']]],
     daily: [2, 0],
@@ -46,18 +46,52 @@ test('a day ends at the first right name or after three wrong ones', () => {
     assert.equal(link.shareGrid(pair, ['13', '11']), '❌✅');
 });
 
-test('an endless run starts with easy pairs and never repeats one while others are left', () => {
+test('an endless run never repeats a pair while others are left', () => {
     const seen = new Set();
-    const first = link.nextPair(game, seen, () => 0.99);
-    assert.ok(DATA.daily.includes(first.index));
-    const order = [];
     for (let i = 0; i < 3; i++) {
         const pair = link.nextPair(game, seen, Math.random);
+        assert.ok(!seen.has(pair.index));
         seen.add(pair.index);
-        order.push(pair.index);
     }
-    assert.deepEqual([...order].sort(), [0, 1, 2]);
     assert.ok(link.nextPair(game, seen)); // all seen: it starts over instead of stopping
+});
+
+test('the level of a round: three rounds, three, four, then the hardest', () => {
+    assert.deepEqual([1, 3, 4, 6, 7, 10, 11, 14, 30].map(link.roundLevel), [1, 1, 2, 2, 3, 3, 4, 4, 4]);
+});
+
+// Clubs 11, 12 are of level 1, and so on up to 41, 42 of level 4.
+const LEVELS = link.prepare({
+    clubs: Object.fromEntries([1, 2, 3, 4].flatMap(l => [1, 2].map(n => [`${l}${n}`, [`Club ${l}${n}`, 'la-liga', l]]))),
+    players: [],
+    pairs: [['11', '41', []], ['11', '12', []], ['21', '12', []], ['31', '22', []], ['41', '42', []], ['21', '22', []]],
+    daily: [5],
+});
+
+test('a pair is as hard as its lesser-known club, and from round 14 both clubs are of the last level', () => {
+    const fits = round => LEVELS.pairs.filter(pair => link.fitsRound(LEVELS, pair, round)).map(pair => pair.index);
+    assert.deepEqual(fits(1), [1]); // never a big club with a lesser-known one
+    assert.deepEqual(fits(4), [2, 5]);
+    assert.deepEqual(fits(7), [3]);
+    assert.deepEqual(fits(11), [0, 4]);
+    assert.deepEqual(fits(14), [4]);
+});
+
+test('before the last level a run takes a famous pair first, then any of the level', () => {
+    assert.equal(link.nextPair(LEVELS, new Set([0, 1, 4]), () => 0).index, 5); // round 4: the famous one
+    assert.equal(link.nextPair(LEVELS, new Set([0, 1, 5]), () => 0).index, 2); // no famous one left
+    assert.equal(link.nextPair(LEVELS, new Set([1, 2, 5]), () => 0).index, 0); // its level ran out: any unseen one
+});
+
+test('a club just shown does not come back while another pair can be played', () => {
+    const game = link.prepare({
+        clubs: Object.fromEntries([1, 2, 3, 4].map(n => [`${n}`, [`Club ${n}`, 'la-liga', 1]])),
+        players: [],
+        pairs: [['1', '2', []], ['1', '3', []], ['3', '4', []]],
+        daily: [],
+    });
+    assert.equal(link.nextPair(game, new Set([0]), () => 0).index, 2);
+    assert.equal(link.nextPair(game, new Set([0, 2]), () => 0).index, 1); // only a repeat is left
 });
 
 test('the countdown reaches midnight in Romania, whatever the visitor\'s time zone', () => {

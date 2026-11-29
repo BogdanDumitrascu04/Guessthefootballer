@@ -2,13 +2,20 @@
 
 from collections import Counter
 
+import pytest
+
+from scripts import build_links
 from scripts.build_links import (
     KNOWN_PEAK,
     build,
     build_pairs,
+    club_level,
     daily_order,
+    final_places,
+    level_of,
+    merge_namesakes,
     minutes_at_clubs,
-    shown_names,
+    search_key,
     squad_stints,
     stints_from_moves,
     top5_clubs,
@@ -76,15 +83,44 @@ def test_the_days_take_only_easy_pairs_and_always_in_the_same_order():
     assert daily_order(pairs) == order
 
 
-def test_two_players_with_one_name_get_their_birth_year():
-    names = shown_names({"1": {"name": "Danilo", "born": "1991-07-15"}, "2": {"name": "Danilo", "born": "2001-04-29"},
-                         "3": {"name": "Pedri", "born": "2002-11-25"}})
-    assert names == {"1": "Danilo (1991)", "2": "Danilo (2001)", "3": "Pedri"}
+def test_a_name_is_compared_without_accents_dots_or_hyphens():
+    assert search_key("Álex López") == search_key("alex lopez")
+    assert search_key("Pierre-Emile Højbjerg") == "pierre emile hojbjerg"
+    assert search_key("N'Golo Kanté Jr.") == "ngolo kante jr"
+
+
+def test_players_with_one_name_are_one_entry_the_most_valuable_one():
+    players = {"1": {"name": "Vitinha", "peak": 5}, "2": {"name": "Vitinha", "peak": 90},
+               "3": {"name": "Pedri", "peak": 80}, "4": {"name": "Álex López", "peak": 3},
+               "5": {"name": "Alex Lopez", "peak": 3}}
+    assert merge_namesakes(players) == {"1": "2", "2": "2", "3": "3", "4": "4", "5": "4"}
+
+
+def test_a_namesake_makes_the_name_right_without_a_second_entry():
+    players = {str(i): {"name": f"Player {i}", "peak": STAR} for i in range(1, 4)}
+    players["4"] = {"name": "Player 3", "peak": 1}  # only he played for club 3
+    minutes = Counter({(str(i), c): 900 for i in range(1, 4) for c in ("1", "2")})
+    data = build({"clubs": CLUBS, "players": players, "minutes": minutes, "moves": {("4", "1"), ("4", "2")},
+                  "squads": set(), "short_names": {}, "places": {}})
+    assert data["pairs"] == [["1", "2", ["1", "2", "3"]]]
+    assert data["players"] == [["1", "Player 1"], ["2", "Player 2"], ["3", "Player 3"]]
+
+
+def test_no_pairs_leaves_the_old_file_as_it_was(tmp_path, monkeypatch):
+    old = tmp_path / "links.json"
+    old.write_text("the good file", encoding="utf-8")
+    empty = {"clubs": CLUBS, "players": {}, "minutes": Counter(), "moves": set(), "squads": set(),
+             "short_names": {}, "places": {}}
+    monkeypatch.setattr(build_links, "OUT_FILE", old)
+    monkeypatch.setattr(build_links, "load_sources", lambda: empty)
+    with pytest.raises(SystemExit):
+        build_links.main()
+    assert old.read_text(encoding="utf-8") == "the good file"
 
 
 def test_build_end_to_end():
-    players = {str(i): {"name": f"Player {i}", "born": "1995-01-01", "peak": STAR} for i in range(1, 6)}
-    players["6"] = {"name": "Unknown", "born": "", "peak": 1_000_000}
+    players = {str(i): {"name": f"Player {i}", "peak": STAR} for i in range(1, 6)}
+    players["6"] = {"name": "Unknown", "peak": 1_000_000}
     minutes = Counter({(str(i), c): 900 for i in range(1, 4) for c in ("1", "2")})
     minutes[("7", "1")] = 900  # not in the players table: left out
     data = build({
@@ -92,9 +128,47 @@ def test_build_end_to_end():
         "moves": {("6", "1"), ("6", "2"), ("4", "3")},  # a loan with no games still makes 6 an answer
         "squads": {("5", "3")},
         "short_names": {"2": "PSG"},
+        "places": {"1": 2},  # club 2 was not in the table
     })
-    assert data["clubs"] == {"1": ["Real Madrid Club de Fútbol", "la-liga"], "2": ["PSG", "ligue-1"]}
+    assert data["clubs"] == {"1": ["Real Madrid Club de Fútbol", "la-liga", 1], "2": ["PSG", "ligue-1", 4]}
     assert data["pairs"] == [["1", "2", ["1", "2", "3", "6"]]]
     assert [pid for pid, _ in data["players"]] == ["1", "2", "3", "4", "5", "6"]  # 4 and 5 have one club, but can be typed
     assert data["players"][0] == ["1", "Player 1"]
     assert data["daily"] == []  # three known players are enough for the endless game, not for a day
+
+
+def match(competition, day, home, home_place, away, away_place, season="2025"):
+    return {"competition_id": competition, "season": season, "date": day, "home_club_id": home,
+            "home_club_position": str(home_place), "away_club_id": away, "away_club_position": str(away_place)}
+
+
+def test_the_final_place_is_the_one_after_the_last_league_game_of_the_season():
+    winners = [match(code, "2026-05-20", code, 1, f"{code}-last", 2) for code in ("GB1", "ES1", "L1", "IT1", "FR1")]
+    rows = [
+        match("GB1", "2025-09-01", "GB1", 9, "GB1-last", 1),  # an early table, listed first
+        *winners,
+        match("GB1", "2026-05-01", "GB1", 4, "GB1-last", 3),  # earlier than the last game, listed after it
+        match("CL", "2026-05-30", "GB1", 7, "ES1", 8),  # not a league game
+        match("GB1", "2027-05-20", "GB1", 18, "GB1-last", 19, season="2026"),
+    ]
+    places = final_places(rows)
+    assert (places["GB1"], places["GB1-last"]) == (1, 2)
+    assert len(places) == 10
+
+
+def test_a_season_with_a_league_missing_stops_the_script():
+    with pytest.raises(ValueError):
+        final_places([match("GB1", "2026-05-20", "1", 1, "2", 2)])
+
+
+@pytest.mark.parametrize("place, level", [(1, 1), (3, 1), (4, 2), (6, 2), (7, 3), (10, 3), (11, 4), (20, 4), (None, 4)])
+def test_the_level_of_a_club_follows_its_place(place, level):
+    assert club_level(place) == level
+
+
+def test_a_level_chosen_by_hand_wins_over_the_table():
+    places = {"631": 10, "1050": 3, "11": 1}
+    assert level_of("631", places) == 1  # Chelsea, moved up
+    assert level_of("1050", places) == 3  # Villarreal, moved down
+    assert level_of("11", places) == 1  # Arsenal: not chosen by hand, the table decides
+    assert level_of("148", {}) == 2  # Tottenham, chosen by hand even without a place

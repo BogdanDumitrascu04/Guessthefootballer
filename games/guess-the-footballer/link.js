@@ -4,7 +4,9 @@
 // link.html?endless is the endless run. Both begin with a start screen.
 const linkGame = (() => {
     const TRIES = 3; // a day's tries, and the lives of an endless run
-    const EASY_START = 3; // an endless run opens with pairs of the day, which have more famous answers
+    // An endless run gets harder: the round each club level (build_links.py) starts, then both clubs of the last level.
+    const LEVEL_FROM_ROUND = [1, 4, 7, 11];
+    const BOTH_FROM_ROUND = 14;
     const MAX_SUGGESTIONS = 30;
     const SHOWN_ANSWERS = 12;
     const PAIR_SECONDS = 30; // endless only: the day stays the same calm game for everyone
@@ -51,11 +53,30 @@ const linkGame = (() => {
         return game.pairs[list[Math.floor(Date.parse(day) / DAY_LENGTH) % list.length]];
     }
 
-    // The next pair of an endless run, never one already seen while others are left.
+    function roundLevel(round) {
+        return LEVEL_FROM_ROUND.filter(from => round >= from).length;
+    }
+
+    // A pair is as hard as its lesser-known club: with a free partner, early rounds were too hard (Bogdan, 29 Nov).
+    function fitsRound(game, pair, round) {
+        const level = roundLevel(round);
+        const levels = pair.clubs.map(id => game.clubs[id][2]);
+        return round >= BOTH_FROM_ROUND ? levels.every(l => l === level) : Math.max(...levels) === level;
+    }
+
+    // The next pair of an endless run, never one already seen while others are left. Before the last level it
+    // takes pairs of the day, which have more famous answers, and it avoids the clubs just shown.
     function nextPair(game, seen, random = Math.random) {
-        const easy = game.daily.filter(i => !seen.has(i));
-        const rest = game.pairs.map(pair => pair.index).filter(i => !seen.has(i));
-        const pool = seen.size < EASY_START && easy.length ? easy : rest.length ? rest : game.pairs.map(pair => pair.index);
+        const round = seen.size + 1;
+        const all = game.pairs.map(pair => pair.index);
+        const rest = all.filter(i => !seen.has(i));
+        const fitting = rest.filter(i => fitsRound(game, game.pairs[i], round));
+        const last = roundLevel(round) === LEVEL_FROM_ROUND.length;
+        const famous = last ? [] : fitting.filter(i => game.daily.includes(i));
+        const choice = [famous, fitting, rest, all].find(list => list.length);
+        const recent = [...seen].slice(-2).flatMap(i => game.pairs[i].clubs);
+        const varied = choice.filter(i => !game.pairs[i].clubs.some(club => recent.includes(club)));
+        const pool = varied.length ? varied : choice;
         return game.pairs[pool[Math.floor(random() * pool.length)]];
     }
 
@@ -125,8 +146,8 @@ const linkGame = (() => {
     }
 
     const logic = {
-        TRIES, PAIR_SECONDS, MEDALS, normalize, prepare, pairOfDay, nextPair, isAnswer, suggest, findByName, dayState,
-        shareGrid, romanianClock, timeLeft, pairPoints, medalFor, nextMedal,
+        TRIES, PAIR_SECONDS, MEDALS, normalize, prepare, pairOfDay, roundLevel, fitsRound, nextPair, isAnswer, suggest,
+        findByName, dayState, shareGrid, romanianClock, timeLeft, pairPoints, medalFor, nextMedal,
     };
     if (typeof document === 'undefined' || !document.getElementById('linkGame')) return logic;
 
@@ -344,7 +365,9 @@ const linkGame = (() => {
 
     function drawGuesses() {
         const list = $('linkGuesses');
-        const shown = roundOver() ? guesses.filter(id => !isAnswer(pair, id)) : guesses; // the right one is in the answers
+        // The right one is in the answers; at the end of a run the trail already shows the wrong ones.
+        const over = roundOver();
+        const shown = endless && run.lives === 0 ? [] : over ? guesses.filter(id => !isAnswer(pair, id)) : guesses;
         list.replaceChildren(...shown.slice().reverse().map(id => {
             const li = document.createElement('li');
             const right = isAnswer(pair, id);
