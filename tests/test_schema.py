@@ -87,9 +87,9 @@ def test_same_player_twice_in_same_squad_is_refused(db):
     refused(db, errors.UniqueViolation, lambda: add_entry(db))
 
 
-def test_same_player_in_two_clubs_same_season_is_accepted(db):
-    add_entry(db, club=86)
-    add_entry(db, club=524)  # a transfer during the season
+def test_a_transfer_during_the_season_is_accepted(db):
+    add_entry(db, club=86, valid_from="2026-07-01", valid_to="2027-01-20")
+    add_entry(db, club=524, valid_from="2027-01-20")  # the old row is closed on the day of the move (sql/squads.sql)
 
 
 def test_entry_for_unknown_player_is_refused(db):

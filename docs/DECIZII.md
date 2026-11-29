@@ -374,3 +374,21 @@ Punct de plecare: propunerile lui Gemini, verificate pe pagina reală, plus idei
 | Testul de indicii vagi | După ambele indicii rămân cel mult 4 (Ușor), 8 (Mediu), 10 (Greu) jucători de pe același nivel al ligii; o statistică 0 e respinsă (`tests/test_build_clues.py`) | Cerința: „un test respinge indiciile care nu restrâng destul”. |
 | Trofeele | Liga Campionilor din setul Transfermarkt (a jucat în campania câștigată și era la club la final); finala din 2026 (PSG), loturile campioane mondiale (2018, 2022, 2026) și Balonul de Aur (2018, 2024–2026), verificate online pe 26–27 nov | Setul nu are finala din 2026 și nici echipele naționale. |
 | Fișa rundei | Versiunea 3 păstrează ambele indicii; linkurile de versiunea 1 și 2 se deschid în continuare | Prietenul vede ce ai văzut. |
+
+## 29 nov 2026 — jucătorii și loturile în bază (Etapa 16)
+
+| Decizie | Ce am ales | De ce |
+|---|---|---|
+| Ce stă unde | `players` = ce nu se schimbă (ID-ul football-data, numele, data nașterii, naționalitatea); `squad_entries` = un rând pe jucător, club și sezon (numărul, postul, postul exact, tier-ul, nivelul, numele din căutare) | Cerința lui Bogdan (29 nov) și regula „poza aparține jucătorului, nu sezonului” |
+| Transferurile | Un transfer închide rândul vechi (`valid_to` = ziua încărcării, prima zi în care nu mai e la club: intervalul e `[valid_from, valid_to)`) și deschide unul nou (`valid_from`); un jucător plecat din cele 5 ligi e doar închis; o schimbare la același club (număr, post, nivel) corectează rândul | Cerința spunea „modificăm rândul”; păstrăm și istoricul, ca o rundă să se verifice pe loturile zilei ei |
+| Un club odată | Baza refuză două rânduri deschise pentru același jucător și sezon (index unic parțial) | „Unde joacă?” are un singur răspuns |
+| Înapoi la un club în același sezon | Rândul vechi se redeschide de la ziua întoarcerii | Cheia permite un rând pe jucător, club și sezon; cazul e rar (împrumuturile se întorc vara, în alt sezon) |
+| Vârsta | Din data nașterii, pe calendarul României (`daily_date()`) | Nu se învechește, ca vârsta scrisă o dată în JSON |
+| O încărcare | Toate cele 5 ligi deodată. Refuzată înainte să schimbe ceva (după review): un club fără niciun jucător (acoperă și o ligă lipsă sau o încărcare goală), un jucător de două ori, o zi mai veche decât ultima schimbare din sezon | Un club nu se golește într-o zi: altfel s-ar închide din greșeală un lot întreg; același jucător de două ori la același club lua un număr la întâmplare; istoricul merge doar înainte. O mutare între ligi rămâne transfer |
+| Sursa | Fișierele site-ului: sezonul (cine e în joc, cu corecturile lui Bogdan deja aplicate), football-data (clubul după ID, data nașterii), albumul (postul exact, numele cluburilor din joc) | Baza arată ce arată jocul; legăturile se fac doar după ID |
+| Un jucător în două loturi | Rămâne unde are număr de tricou, ca în album (Yann Gboho: Coventry, nu Toulouse); două numere sau niciunul → încărcarea se oprește | Numărul arată lotul de acum; fără el nu ghicim |
+| Ce vede browserul | Loturile de azi (`current_squads`), jucătorii și cluburile, pentru căutare, și vizitatorii; nivelul și tier-ul nu; nimic nu se scrie din browser | Nivelul spune cine poate fi ascuns: cu runda pe server îl știe doar baza |
+| Cele două baze | Aceeași schemă și același script pentru site (`SUPABASE_DB_URL`) și aplicație (`--db GTF_APP_DB_URL`) | Aceleași date în ambele, corectate într-un singur loc |
+| Ce rămâne pe mai târziu | `tm_id` și `api_football_id` goale; cheile străine din `game_results` și `daily_players` spre `players` odată cu runda pe server | Legătura cu Transfermarkt contează abia la jocul 2 (valorile de piață) |
+| `players` | Doar `load_squads.py` scrie în `players` (numele, data nașterii, naționalitatea, din football-data) | Review ChatGPT (29 nov): două scripturi n-ar ști cine are dreptate |
+| Review respins (29 nov) | View `security definer` în loc de `security_invoker` (testele pentru vizitator și jucător trec; toate view-urile proiectului sunt `security_invoker`); un prag de 20–30% pe ligă (vara, în același sezon, un club schimbă normal mulți jucători); conflict pe cheie la un transfer în aceeași zi (nu apare: test nou) | Gemini + ChatGPT, 8 observații verificate pe cod: 3 valabile, 2 pe jumătate, 3 nu |

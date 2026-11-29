@@ -276,5 +276,17 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 - [ ] testul lui Bogdan pe telefon
 - [ ] `build_version.py`, apoi commit + push (Bogdan), înaintea înghețării din ianuarie
 
+## Etapa 16 — Jucătorii și loturile în bază (29 nov)
+**Scop:** datele jocului trec din JSON în bază, ca runda verificată pe server să aleagă și să compare jucătorii acolo. Pe ciclul de învățare.
+
+- [x] cerința lui Bogdan (29 nov): toate atributele, un script de actualizare, transferul schimbă rândul; ce lipsea: istoricul, postul exact, nivelul separat de tier, numele unic în ligă, vârsta din data nașterii, ambele baze
+- [x] `sql/squads.sql` + `scripts/load_squads.py` + teste: `tests/test_squads.py` (pe bază) și `tests/test_load_squads.py` (fără bază); pe fișierele reale: 2.585 de jucători, 96 de cluburi
+- [x] testele trec, schema e aplicată pe baza site-ului, loturile sunt încărcate (29 nov: 2.585 de rânduri noi, 0 corectate, 0 închise); Bogdan a explicat codul și a răspuns corect la cele 2 întrebări (transferul lui Saka, liga lipsă)
+- [x] review cu Gemini și ChatGPT (29 nov): 8 observații verificate pe cod; Bogdan a ales cele 4 schimbări: un club gol, un jucător de două ori și o zi mai veche sunt refuzate, intervalul `[valid_from, valid_to)` e scris în SQL; 6 teste noi
+- [ ] Bogdan rulează din nou testele și schema
+- [ ] commit + push (Bogdan)
+- [ ] aceeași schemă și aceleași loturi pe baza aplicației (`--db GTF_APP_DB_URL`)
+- [ ] runda verificată pe server, peste loturi (cerința din 29 nov)
+
 ## După
 - „joacă același jucător” din pagina de rezultat, share-ul întregului istoric din profil, modul Icons
