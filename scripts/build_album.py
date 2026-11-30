@@ -17,7 +17,7 @@ from scripts.build_clues import COUNTRIES
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = PROJECT_DIR / "data" / "raw"
 SEASON = "2026-27"
-SEASON_DIR = PROJECT_DIR / "data" / "seasons" / SEASON
+SEASON_DIR = PROJECT_DIR / "data" / "private" / SEASON  # the clues live there (build_clues.py)
 OUT_DIR = PROJECT_DIR / "data" / "album"
 
 LEAGUES = {"PL": "premier-league", "PD": "la-liga", "BL1": "bundesliga", "SA": "serie-a", "FL1": "ligue-1"}

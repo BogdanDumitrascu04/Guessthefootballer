@@ -11,5 +11,8 @@ __pycache__/
 
 # Downloaded data, can be regenerated from the sources
 data/raw/
+
+# Levels and clues: they say who can be hidden, so only the scripts and the database see them
+data/private/
 *.db
 *.sqlite

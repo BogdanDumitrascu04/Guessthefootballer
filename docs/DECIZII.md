@@ -436,11 +436,22 @@ Punct de plecare: propunerile lui Gemini, verificate pe pagina reală, plus idei
 | Punctele | 10 pe pereche, plus 5 pentru fiecare pereche dinainte din serie (10, 15, 20…); seria se rupe la un nume greșit, un salt sau timpul expirat. Recordul e acum în puncte (`gtf-link-best-points`); `gtf-link-best` ține în continuare perechile | Ales de Bogdan („10 + bonus de serie”), fără bonus pentru timp |
 | Medaliile și parcursul | Bronz la 5 perechi, Argint la 7, Aur la 10, Legendă la 15, doar simbolice pe site; la final: totalul, scara medaliilor, răspunsurile perechii pierdute, apoi toate perechile (✓ nume +puncte, ✗, ⏱, sărită) | Ales de Bogdan. Premiile reale pe trepte (monede, pachete) și viața în plus pentru o reclamă sunt doar în aplicație, după ce Legătura trece pe server: acum răspunsurile sunt în `links.json`, deci oricine le poate citi |
 
+## 29 nov 2026 — calea veche scoasă
+
+| Decizie | Ce am ales | De ce |
+|---|---|---|
+| Ușa veche | `finish_round()`, `start_daily_round()`, `daily_round_open()` șterse cu `drop`; nicio politică și niciun drept de `insert` pe `game_results` | Cu cheia publică, oricine cu cont își putea scrie orice rezultat, deci orice punctaj |
+| Calendarul | Browserul citește doar zilele trecute (`day < daily_date()`); `daily_today` dă ziua, liga și ceasul, fără jucător, cu drepturile proprietarului | Jucătorul de azi stă ascuns până la finalul rundei, și pentru vizitatori |
+| Nivelul și indiciile | În `data/private/<sezon>/` (ignorat de git), scrise de `build_season.py` și `build_clues.py`; fișierele publice nu mai au `level`, iar `clues/` a ieșit | Spun cine poate fi ascuns. Istoricul git le păstrează pe cele vechi; din `fame.csv` (public) nivelul se poate încă deduce |
+| Rundele vechi | Rămân, cu `verified = false`, în profil, serii și album | Cerința lui Bogdan: nimeni nu pierde progresul |
+| Ordinea | Întâi push-ul site-ului, apoi schema | Site-ul vechi citește `player_id` din `daily_today`; invers, jucătorul zilei s-ar strica între cele două |
+
 ## 29 nov 2026 — aplicația devine proiectul principal
 
 | Decizie | Ce am ales | De ce |
 |---|---|---|
 | Direcția | Aplicația de telefon (`gtf-app`) e obiectivul principal: acolo se monetizează și acolo intră toate jocurile noi, inclusiv cele în care utilizatorii joacă între ei. Site-ul rămâne pentru CV: reparații, regulile comune cu aplicația, apoi înghețat | Decizia lui Bogdan, după testul pe iPhone |
+| Cardurile și punctele (aplicația) | După o rundă câștigată primești un **pachet** (3–5 jucători, raritatea după dificultate: Greu → platină), nu cardul jucătorului ghicit (azi toți cei care ghiceau jucătorul zilei primeau Mbappé). **Punctele sunt unul singur, cumulat din toate jocurile** (Guess the Footballer, jucătorul zilei, Legătura), și se cheltuiesc în magazin pe pachete | Decizia lui Bogdan. Se fac doar în aplicație: au nevoie ca fiecare joc să ruleze pe server (Legătura încă nu) și țin de monetizare. Site-ul rămâne cum e până la îngheț |
 | Bugetul | Site: 0 €, ca până acum. Aplicația: până la 300–400 $ în total (conturile din magazine, găzduire, domeniu, promovare) | Decizia lui Bogdan |
 | Ceasul rundei | 90 de secunde în loc de un minut, pe toate rundele | Bogdan, după testul pe iPhone |
 | Punctele | Varianta A: o încercare în plus costă o treaptă, un indiciu o jumătate de treaptă, minimum o treaptă. În bază, socotit în jumătăți de treaptă (numere întregi). Rundele vechi se recalculează | Bogdan: o rundă Hard ghicită cu 2 indicii dădea 40, acum 80; varianta B (−15% pe indiciu) respinsă |

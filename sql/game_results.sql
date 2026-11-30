@@ -11,7 +11,7 @@ create table if not exists game_results (
     difficulty       text        not null check (difficulty in ('easy', 'medium', 'hard')),
     max_guesses      smallint    not null check (max_guesses between 1 and 10),
     started_at       timestamptz not null default now(),
-    -- Written once, by finish_round().
+    -- Written once, by the round played on the server (rounds.sql).
     finished_at      timestamptz,
     guesses          smallint,
     hints_used       smallint    check (hints_used between 0 and 3), -- three hints: the second clue, the team, the age
@@ -95,44 +95,14 @@ create unique index if not exists game_results_one_round_a_day on game_results (
 
 create index if not exists game_results_user_started on game_results (user_id, started_at); -- the profile reads one player's rounds in order
 
--- The only way to change a round: once, by its own player, while it is still in progress.
--- Security definer: it runs with the owner's rights, because the browser has no update right on the table.
--- It keeps the search path it was created with, so a look-alike table elsewhere cannot take its place.
-create or replace function finish_round(
-    p_round_id uuid, p_guesses integer, p_hints_used integer, p_won boolean, p_target_player_id integer, p_round_code text
-) returns integer
-language plpgsql
-security definer
-set search_path from current
-as $$
-declare
-    earned integer;
-begin
-    update game_results
-       set finished_at      = now(),
-           guesses          = p_guesses,
-           hints_used       = p_hints_used,
-           won              = p_won,
-           -- For a round of the day the calendar says who the player was, not the browser.
-           target_player_id = coalesce(
-               (select d.player_id from daily_players d where d.day = game_results.daily_on), p_target_player_id
-           ),
-           round_code       = p_round_code
-     where id = p_round_id
-       and user_id = auth.uid()
-       and finished_at is null
-       and not verified -- the server ends its own rounds; the browser cannot write their result
-       and (daily_on is null or daily_round_open(daily_on))
-    returning points into earned;
+-- The browser's own door is closed (29 Nov 2026): it could write any result, so any number of points. Rounds now start
+-- and end only through the functions of rounds.sql. A function removed from this file would stay in the database,
+-- so it is dropped here; its rounds stay in the history, marked as not verified.
+drop function if exists finish_round(uuid, integer, integer, boolean, integer, text);
+drop function if exists daily_round_open(date, timestamptz);
 
-    if not found then
-        raise exception 'No round in progress with this id for this player';
-    end if;
-    return earned;
-end;
-$$;
-
--- Rows: each player sees and starts only their own rounds. No update or delete policy: the history cannot be rewritten.
+-- Rows: each player sees only their own rounds. No insert, update or delete policy: the history cannot be written or
+-- rewritten from a browser.
 alter table game_results enable row level security;
 
 drop policy if exists "read own rounds" on game_results;
@@ -140,14 +110,7 @@ create policy "read own rounds" on game_results for select to authenticated
     using (user_id = (select auth.uid())); -- in a sub-select it is worked out once per query, not once per row
 
 drop policy if exists "start own rounds" on game_results;
-create policy "start own rounds" on game_results for insert to authenticated
-    with check (user_id = (select auth.uid()));
 
--- Columns: Supabase gives the browser roles every right by default; here they keep only what the game needs.
--- A round starts with these three columns; the owner, the limit, the time and the result come from the database.
+-- Supabase gives the browser roles every right by default; reading is all they keep.
 revoke all on game_results from anon, authenticated;
 grant select on game_results to authenticated;
-grant insert (league_id, season_id, difficulty) on game_results to authenticated;
-
-revoke all on function finish_round from public, anon;
-grant execute on function finish_round to authenticated;

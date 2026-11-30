@@ -1,4 +1,4 @@
-"""Builds data/seasons/2026-27/clues/<league>.json: the two clues of every player in the game.
+"""Builds data/private/2026-27/clues/<league>.json: the two clues of every player in the game.
 
 Clue 1 opens the round for free; clue 2 is a paid hint, like the team and the age. A clue is a list of facts
 (a type plus values), never a sentence: the game writes it in the player's language (CLUE_TEXT in common.js).
@@ -25,7 +25,8 @@ from itertools import pairwise
 from scripts.build_season import LEAGUES, PROJECT_DIR, RAW_DIR, load_manual_tm, tm_player, tm_rows
 
 SEASON, LAST_SEASON = "2026-27", "2025-26"
-SEASON_DIR = PROJECT_DIR / "data" / "seasons" / SEASON
+# Private (build_season.py): the clues and the levels they are chosen for never reach the site, only the database.
+SEASON_DIR = PROJECT_DIR / "data" / "private" / SEASON
 OUT_DIR = SEASON_DIR / "clues"
 MANIFEST = PROJECT_DIR / "data" / "manifest.json"
 CHOICES = PROJECT_DIR / "data" / "clue_choices.json"
@@ -819,7 +820,7 @@ def choose(p: dict, pool: list, level: str) -> list:
         if f is main or f == main or repeats(f, clue1) or (f["kind"] == "value" and level == "medium"):
             continue
         c = count(pool, clue1 + [f])
-        if c >= c1 and c1 > 1:
+        if c >= c1 > 1:
             continue
         score = (second_band(level, c), f["kind"] == main["kind"], order2.index(f["kind"]), c)
         if best is None or score < best[0]:

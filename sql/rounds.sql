@@ -1,7 +1,7 @@
 -- The round played on the server: the database picks the hidden player, checks every guess and ends the round, so the
 -- browser learns who it was only at the end. Visitors play the same way, for nothing: their rounds have no owner and
 -- are deleted a day later. Runs after daily_rounds.sql and squads.sql. Safe to run again.
--- The browser's own rounds (insert + finish_round(), start_daily_round()) stay until the site moves to these functions.
+-- Since 29 Nov 2026 they are the only door: the browser can no longer write a round itself (game_results.sql).
 
 -- What only the database knows during a round: the hidden player as he was when it started (a transfer loaded meanwhile
 -- does not change the answer), and what was tried. No policy and no rights: the functions below are the only door.

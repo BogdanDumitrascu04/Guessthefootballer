@@ -22,7 +22,7 @@ def candidates(season: str) -> list[dict]:
     """The players an Easy round can hide: like in a round, a player needs a number and an age to be guessed."""
     found = []
     for code, (league_id, _) in LEAGUES.items():
-        path = PROJECT_DIR / "data" / "seasons" / season / f"{league_id}.json"
+        path = PROJECT_DIR / "data" / "private" / season / f"{league_id}.json"  # with the levels (build_season.py)
         for p in json.loads(path.read_text(encoding="utf-8"))["players"]:
             if p["level"] == EASY and p["number"] is not None and p["age"] is not None:
                 found.append({"league_id": code, "player_id": p["id"]})

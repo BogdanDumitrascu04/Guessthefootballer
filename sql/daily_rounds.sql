@@ -1,29 +1,7 @@
--- The round of the day in the player's account: starting it, and the streak. Runs after game_results.sql; safe to run again.
+-- The streak of days in the player's account. Runs after game_results.sql; safe to run again.
 
--- Starts today's round, or gives back the one already started: a second tab, a reload or a second press get the same row.
--- Security definer, because the browser has no right to write daily_on. No parameters: a player who could choose the
--- day could go back and repair a broken streak.
-create or replace function start_daily_round()
-returns table (round_id uuid, day date, season_id text, league_id text, player_id integer, finished_at timestamptz)
-language sql
-security definer
-set search_path from current
-as $$
-    insert into game_results (user_id, daily_on, season_id, league_id, difficulty)
-    select auth.uid(), day, season_id, league_id, 'easy'
-    from daily_players
-    where day = daily_date()
-    on conflict (user_id, daily_on) do nothing;
-
-    select r.id, d.day, d.season_id, d.league_id, d.player_id, r.finished_at
-    from daily_players d
-    join game_results r on r.daily_on = d.day
-    where d.day = daily_date()
-        and r.user_id = auth.uid();
-$$;
-
-revoke all on function start_daily_round from public, anon;
-grant execute on function start_daily_round to authenticated;
+-- The browser's own start of the day's round gave it the hidden player; start_day_round() (rounds.sql) replaced it.
+drop function if exists start_daily_round();
 
 -- The streak of days: won days in a row. A day lost, skipped or left unfinished breaks it.
 -- One row per player who has played a round of the day; the page shows zeros for anyone else.

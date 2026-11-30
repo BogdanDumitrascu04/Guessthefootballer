@@ -34,8 +34,7 @@
    "number": 1,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30394.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 8390,
@@ -46,8 +45,7 @@
    "number": 16,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/22221.png",
-   "tier": 2,
-   "level": "easy"
+   "tier": 2
   },
   {
    "id": 251128,
@@ -58,8 +56,7 @@
    "number": 96,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/386298.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 1753,
@@ -70,8 +67,7 @@
    "number": 46,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/56473.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 11528,
@@ -82,8 +78,7 @@
    "number": 23,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/19209.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 32642,
@@ -94,8 +89,7 @@
    "number": 2,
    "nationality": "Ecuador",
    "photo": "https://media.api-sports.io/football/players/46731.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 112969,
@@ -106,8 +100,7 @@
    "number": 31,
    "nationality": "Serbia",
    "photo": "https://media.api-sports.io/football/players/45826.png",
-   "tier": 1,
-   "level": "medium"
+   "tier": 1
   },
   {
    "id": 144950,
@@ -118,8 +111,7 @@
    "number": 42,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/264472.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 153556,
@@ -130,8 +122,7 @@
    "number": 5,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/162141.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 180139,
@@ -142,8 +133,7 @@
    "number": 34,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/162952.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 215616,
@@ -154,8 +144,7 @@
    "number": 33,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/374359.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 43,
@@ -166,8 +155,7 @@
    "number": 14,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/754.png",
-   "tier": 3,
-   "level": "easy"
+   "tier": 3
   },
   {
    "id": 3368,
@@ -178,8 +166,7 @@
    "number": 12,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/272.png",
-   "tier": 2,
-   "level": "easy"
+   "tier": 2
   },
   {
    "id": 8159,
@@ -190,8 +177,7 @@
    "number": 8,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/2292.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 8858,
@@ -202,8 +188,7 @@
    "number": 56,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/1417.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 144909,
@@ -214,8 +199,7 @@
    "number": 30,
    "nationality": "Switzerland",
    "photo": "https://media.api-sports.io/football/players/264705.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 150669,
@@ -226,8 +210,7 @@
    "number": 80,
    "nationality": "USA",
    "photo": "https://media.api-sports.io/football/players/162106.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 156527,
@@ -238,8 +221,7 @@
    "number": null,
    "nationality": "France",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 182192,
@@ -250,8 +232,7 @@
    "number": 22,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/335056.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 192142,
@@ -262,8 +243,7 @@
    "number": 70,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/359100.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 275197,
@@ -274,8 +254,7 @@
    "number": 28,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/452330.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 145,
@@ -286,8 +265,7 @@
    "number": 11,
    "nationality": "USA",
    "photo": "https://media.api-sports.io/football/players/17.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 33124,
@@ -298,8 +276,7 @@
    "number": 21,
    "nationality": "Nigeria",
    "photo": "https://media.api-sports.io/football/players/1696.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 101431,
@@ -310,8 +287,7 @@
    "number": 9,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/41585.png",
-   "tier": 2,
-   "level": "easy"
+   "tier": 2
   },
   {
    "id": 177477,
@@ -322,8 +298,7 @@
    "number": 20,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/284428.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 242550,
@@ -334,8 +309,7 @@
    "number": 73,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/436260.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 302644,
@@ -346,8 +320,7 @@
    "number": 48,
    "nationality": "Senegal",
    "photo": "https://media.api-sports.io/football/players/606813.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 302643,
@@ -358,8 +331,7 @@
    "number": 49,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/647613.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 302642,
@@ -370,8 +342,7 @@
    "number": 47,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/626721.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2786,
@@ -382,8 +353,7 @@
    "number": 19,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31352.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 3188,
@@ -394,8 +364,7 @@
    "number": 43,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/882.png",
-   "tier": 3,
-   "level": "easy"
+   "tier": 3
   },
   {
    "id": 24293,
@@ -406,8 +375,7 @@
    "number": 53,
    "nationality": "Denmark",
    "photo": "https://media.api-sports.io/football/players/15843.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 1778,
@@ -418,8 +386,7 @@
    "number": 6,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31642.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 15110,
@@ -430,8 +397,7 @@
    "number": 5,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/1084.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 16474,
@@ -442,8 +408,7 @@
    "number": 2,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/41144.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 82126,
@@ -454,8 +419,7 @@
    "number": 17,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/41734.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 129801,
@@ -466,8 +430,7 @@
    "number": 65,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/136087.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 140432,
@@ -478,8 +441,7 @@
    "number": 3,
    "nationality": "Romania",
    "photo": "https://media.api-sports.io/football/players/162498.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 211602,
@@ -490,8 +452,7 @@
    "number": 33,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/424277.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 227048,
@@ -502,8 +463,7 @@
    "number": 20,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/330437.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 2129,
@@ -514,8 +474,7 @@
    "number": null,
    "nationality": "Czech Republic",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 97879,
@@ -526,8 +485,7 @@
    "number": 44,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/876.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 99858,
@@ -538,8 +496,7 @@
    "number": 4,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/1639.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 190552,
@@ -550,8 +507,7 @@
    "number": 14,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/347644.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 192307,
@@ -562,8 +518,7 @@
    "number": 27,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/311083.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 269161,
@@ -574,8 +529,7 @@
    "number": 42,
    "nationality": "Ivory Coast",
    "photo": "https://media.api-sports.io/football/players/474591.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 1792,
@@ -586,8 +540,7 @@
    "number": null,
    "nationality": "Italy",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 92050,
@@ -598,8 +551,7 @@
    "number": null,
    "nationality": "Portugal",
    "photo": null,
-   "tier": 2,
-   "level": null
+   "tier": 2
   },
   {
    "id": 125044,
@@ -610,8 +562,7 @@
    "number": 23,
    "nationality": "Guinea-Bissau",
    "photo": "https://media.api-sports.io/football/players/125743.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 157538,
@@ -622,8 +573,7 @@
    "number": 32,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/292172.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 180813,
@@ -634,8 +584,7 @@
    "number": 29,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/162128.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 246508,
@@ -646,8 +595,7 @@
    "number": 25,
    "nationality": "Sweden",
    "photo": "https://media.api-sports.io/football/players/383006.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 250304,
@@ -658,8 +606,7 @@
    "number": 30,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/449249.png",
-   "tier": 1,
-   "level": "medium"
+   "tier": 1
   },
   {
    "id": 302757,
@@ -670,8 +617,7 @@
    "number": 75,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/675863.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 1829,
@@ -682,8 +628,7 @@
    "number": 95,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30418.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 16735,
@@ -694,8 +639,7 @@
    "number": 99,
    "nationality": "Serbia",
    "photo": "https://media.api-sports.io/football/players/556.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 191127,
@@ -706,8 +650,7 @@
    "number": 32,
    "nationality": "Colombia",
    "photo": "https://media.api-sports.io/football/players/81012.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 273759,
@@ -718,8 +661,7 @@
    "number": 70,
    "nationality": "USA",
    "photo": "https://media.api-sports.io/football/players/483676.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 526,
@@ -730,8 +672,7 @@
    "number": 5,
    "nationality": "Ivory Coast",
    "photo": "https://media.api-sports.io/football/players/1807.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 1837,
@@ -742,8 +683,7 @@
    "number": 23,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30425.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 32703,
@@ -754,8 +694,7 @@
    "number": 22,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/2669.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 46452,
@@ -766,8 +705,7 @@
    "number": 20,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/6503.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 82020,
@@ -778,8 +716,7 @@
    "number": 26,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/6.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 137693,
@@ -790,8 +727,7 @@
    "number": 5,
    "nationality": "Morocco",
    "photo": "https://media.api-sports.io/football/players/162451.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 149173,
@@ -802,8 +738,7 @@
    "number": 2,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/162452.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 177590,
@@ -814,8 +749,7 @@
    "number": 3,
    "nationality": "Greece",
    "photo": "https://media.api-sports.io/football/players/162409.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 179164,
@@ -826,8 +760,7 @@
    "number": 43,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/349001.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 191705,
@@ -838,8 +771,7 @@
    "number": 87,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/342019.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 290391,
@@ -850,8 +782,7 @@
    "number": 77,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/598615.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 1819,
@@ -862,8 +793,7 @@
    "number": 7,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/782.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 1844,
@@ -874,8 +804,7 @@
    "number": 4,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/778.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 1848,
@@ -886,8 +815,7 @@
    "number": 15,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/30432.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 102395,
@@ -898,8 +826,7 @@
    "number": 17,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/22147.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 192382,
@@ -910,8 +837,7 @@
    "number": 61,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/356888.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 261273,
@@ -922,8 +848,7 @@
    "number": 86,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/404097.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 2046,
@@ -934,8 +859,7 @@
    "number": 21,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/875.png",
-   "tier": 3,
-   "level": "easy"
+   "tier": 3
   },
   {
    "id": 7457,
@@ -946,8 +870,7 @@
    "number": 14,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/249.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 170891,
@@ -958,8 +881,7 @@
    "number": 9,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/311067.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 171121,
@@ -970,8 +892,7 @@
    "number": 18,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/323936.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 1767,
@@ -982,8 +903,7 @@
    "number": 57,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31069.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 102220,
@@ -994,8 +914,7 @@
    "number": 29,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30417.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 285073,
@@ -1006,8 +925,7 @@
    "number": 22,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/558758.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 302201,
@@ -1018,8 +936,7 @@
    "number": 51,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/568271.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 7786,
@@ -1030,8 +947,7 @@
    "number": 23,
    "nationality": "Bosnia-Herzegovina",
    "photo": "https://media.api-sports.io/football/players/1442.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 151299,
@@ -1042,8 +958,7 @@
    "number": 31,
    "nationality": "Denmark",
    "photo": "https://media.api-sports.io/football/players/281495.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 153990,
@@ -1054,8 +969,7 @@
    "number": 42,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/289761.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 167031,
@@ -1066,8 +980,7 @@
    "number": 4,
    "nationality": "Sweden",
    "photo": "https://media.api-sports.io/football/players/137976.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 167098,
@@ -1078,8 +991,7 @@
    "number": 3,
    "nationality": "Ivory Coast",
    "photo": "https://media.api-sports.io/football/players/48119.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 1689,
@@ -1090,8 +1002,7 @@
    "number": 13,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/10097.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 1747,
@@ -1102,8 +1013,7 @@
    "number": 19,
    "nationality": "Ivory Coast",
    "photo": "https://media.api-sports.io/football/players/1642.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 1748,
@@ -1114,8 +1024,7 @@
    "number": 16,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/91422.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 3553,
@@ -1126,8 +1035,7 @@
    "number": 8,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/2763.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 7807,
@@ -1138,8 +1046,7 @@
    "number": 77,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/2286.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 30629,
@@ -1150,8 +1057,7 @@
    "number": 99,
    "nationality": "North Macedonia",
    "photo": "https://media.api-sports.io/football/players/1358.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 102211,
@@ -1162,8 +1068,7 @@
    "number": 70,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/325.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 129947,
@@ -1174,8 +1079,7 @@
    "number": 17,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/147859.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 130420,
@@ -1186,8 +1090,7 @@
    "number": 10,
    "nationality": "Serbia",
    "photo": "https://media.api-sports.io/football/players/178749.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 151933,
@@ -1198,8 +1101,7 @@
    "number": 47,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/264857.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 152528,
@@ -1210,8 +1112,7 @@
    "number": 59,
    "nationality": "Poland",
    "photo": "https://media.api-sports.io/football/players/203474.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 2681,
@@ -1222,8 +1123,7 @@
    "number": 9,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30544.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 114117,
@@ -1234,8 +1134,7 @@
    "number": 18,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30543.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 120679,
@@ -1246,8 +1145,7 @@
    "number": 90,
    "nationality": "Montenegro",
    "photo": "https://media.api-sports.io/football/players/66817.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 142140,
@@ -1258,8 +1156,7 @@
    "number": 7,
    "nationality": "Ghana",
    "photo": "https://media.api-sports.io/football/players/199837.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 176664,
@@ -1270,8 +1167,7 @@
    "number": 11,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/278095.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 1797,
@@ -1282,8 +1178,7 @@
    "number": 1,
    "nationality": "Poland",
    "photo": "https://media.api-sports.io/football/players/2998.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 273010,
@@ -1294,8 +1189,7 @@
    "number": 25,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/446089.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 286326,
@@ -1306,8 +1200,7 @@
    "number": 72,
    "nationality": "Finland",
    "photo": "https://media.api-sports.io/football/players/416518.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2292,
@@ -1318,8 +1211,7 @@
    "number": 29,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30498.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 16197,
@@ -1330,8 +1222,7 @@
    "number": 14,
    "nationality": "Norway",
    "photo": "https://media.api-sports.io/football/players/39254.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 32491,
@@ -1342,8 +1233,7 @@
    "number": 33,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/134.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 56645,
@@ -1354,8 +1244,7 @@
    "number": 16,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31099.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 111777,
@@ -1366,8 +1255,7 @@
    "number": 2,
    "nationality": "Sweden",
    "photo": "https://media.api-sports.io/football/players/47985.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 127143,
@@ -1378,8 +1266,7 @@
    "number": 20,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/128461.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 145893,
@@ -1390,8 +1277,7 @@
    "number": 3,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/204043.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 152702,
@@ -1402,8 +1288,7 @@
    "number": 41,
    "nationality": "Czech Republic",
    "photo": "https://media.api-sports.io/football/players/287564.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 210842,
@@ -1414,8 +1299,7 @@
    "number": 5,
    "nationality": "Norway",
    "photo": "https://media.api-sports.io/football/players/416062.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 226037,
@@ -1426,8 +1310,7 @@
    "number": 23,
    "nationality": "Niger",
    "photo": "https://media.api-sports.io/football/players/295223.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2017,
@@ -1438,8 +1321,7 @@
    "number": 21,
    "nationality": "Denmark",
    "photo": "https://media.api-sports.io/football/players/30542.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 23135,
@@ -1450,8 +1332,7 @@
    "number": 6,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/1322.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 34638,
@@ -1462,8 +1343,7 @@
    "number": 19,
    "nationality": "Scotland",
    "photo": "https://media.api-sports.io/football/players/44814.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 99013,
@@ -1474,8 +1354,7 @@
    "number": 4,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31273.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 171286,
@@ -1486,8 +1365,7 @@
    "number": 17,
    "nationality": "Morocco",
    "photo": "https://media.api-sports.io/football/players/319919.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 261839,
@@ -1498,8 +1376,7 @@
    "number": 8,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/426626.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 1886,
@@ -1510,8 +1387,7 @@
    "number": 7,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30488.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 2040,
@@ -1522,8 +1398,7 @@
    "number": 10,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/873.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 24217,
@@ -1534,8 +1409,7 @@
    "number": 9,
    "nationality": "Ukraine",
    "photo": "https://media.api-sports.io/football/players/15811.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 31243,
@@ -1546,8 +1420,7 @@
    "number": null,
    "nationality": "Sweden",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 102591,
@@ -1558,8 +1431,7 @@
    "number": 91,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30440.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 178016,
@@ -1570,8 +1442,7 @@
    "number": 22,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/349185.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 217678,
@@ -1582,8 +1453,7 @@
    "number": 11,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/346866.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2611,
@@ -1594,8 +1464,7 @@
    "number": 23,
    "nationality": "Serbia",
    "photo": "https://media.api-sports.io/football/players/31601.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 82004,
@@ -1606,8 +1475,7 @@
    "number": 1,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30731.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 148992,
@@ -1618,8 +1486,7 @@
    "number": 12,
    "nationality": "Albania",
    "photo": "https://media.api-sports.io/football/players/3737.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 3728,
@@ -1630,8 +1497,7 @@
    "number": 26,
    "nationality": "Colombia",
    "photo": "https://media.api-sports.io/football/players/2484.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 48670,
@@ -1642,8 +1508,7 @@
    "number": 28,
    "nationality": "Japan",
    "photo": "https://media.api-sports.io/football/players/32887.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 52950,
@@ -1654,8 +1519,7 @@
    "number": 2,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/41964.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 145309,
@@ -1666,8 +1530,7 @@
    "number": 24,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/264477.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 170374,
@@ -1678,8 +1541,7 @@
    "number": 33,
    "nationality": "Slovakia",
    "photo": "https://media.api-sports.io/football/players/321744.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 202726,
@@ -1690,8 +1552,7 @@
    "number": 22,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/377118.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 260246,
@@ -1702,8 +1563,7 @@
    "number": 15,
    "nationality": "Uruguay",
    "photo": "https://media.api-sports.io/football/players/415155.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 261228,
@@ -1714,8 +1574,7 @@
    "number": null,
    "nationality": "Italy",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 1914,
@@ -1726,8 +1585,7 @@
    "number": 14,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30561.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2006,
@@ -1738,8 +1596,7 @@
    "number": 21,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/203.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 7999,
@@ -1750,8 +1607,7 @@
    "number": 6,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/182.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 136113,
@@ -1762,8 +1618,7 @@
    "number": 70,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/134926.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 177054,
@@ -1774,8 +1629,7 @@
    "number": 10,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/340700.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 185011,
@@ -1786,8 +1640,7 @@
    "number": 79,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/326177.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 185019,
@@ -1798,8 +1651,7 @@
    "number": 8,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/30505.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 274076,
@@ -1810,8 +1662,7 @@
    "number": 4,
    "nationality": "Switzerland",
    "photo": "https://media.api-sports.io/football/players/394183.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 286253,
@@ -1822,8 +1673,7 @@
    "number": 27,
    "nationality": "Zambia",
    "photo": "https://media.api-sports.io/football/players/417892.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 286712,
@@ -1834,8 +1684,7 @@
    "number": 20,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/468711.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 289720,
@@ -1846,8 +1695,7 @@
    "number": 32,
    "nationality": "Bulgaria",
    "photo": "https://media.api-sports.io/football/players/341307.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 3011,
@@ -1858,8 +1706,7 @@
    "number": 18,
    "nationality": "Angola",
    "photo": "https://media.api-sports.io/football/players/31318.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 111294,
@@ -1870,8 +1717,7 @@
    "number": 17,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31734.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 114101,
@@ -1882,8 +1728,7 @@
    "number": null,
    "nationality": "Italy",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 156618,
@@ -1894,8 +1739,7 @@
    "number": 20,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/279757.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 180180,
@@ -1906,8 +1750,7 @@
    "number": 9,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/188319.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 192659,
@@ -1918,8 +1761,7 @@
    "number": 39,
    "nationality": "Gambia",
    "photo": "https://media.api-sports.io/football/players/263699.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 246153,
@@ -1930,8 +1772,7 @@
    "number": null,
    "nationality": "Zambia",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 289719,
@@ -1942,8 +1783,7 @@
    "number": 19,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/584116.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 292394,
@@ -1954,8 +1794,7 @@
    "number": 31,
    "nationality": "Senegal",
    "photo": "https://media.api-sports.io/football/players/626704.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 7460,
@@ -1966,8 +1805,7 @@
    "number": 1,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/37137.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 75224,
@@ -1978,8 +1816,7 @@
    "number": 39,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31445.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 76696,
@@ -1990,8 +1827,7 @@
    "number": 99,
    "nationality": "Austria",
    "photo": "https://media.api-sports.io/football/players/7228.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2443,
@@ -2002,8 +1838,7 @@
    "number": 20,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31137.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 39330,
@@ -2014,8 +1849,7 @@
    "number": 22,
    "nationality": "Mexico",
    "photo": "https://media.api-sports.io/football/players/35544.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 44032,
@@ -2026,8 +1860,7 @@
    "number": 5,
    "nationality": "Norway",
    "photo": "https://media.api-sports.io/football/players/18967.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 147780,
@@ -2038,8 +1871,7 @@
    "number": 16,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/153411.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 152697,
@@ -2050,8 +1882,7 @@
    "number": 2,
    "nationality": "Albania",
    "photo": "https://media.api-sports.io/football/players/270613.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 188357,
@@ -2062,8 +1893,7 @@
    "number": 34,
    "nationality": "Denmark",
    "photo": "https://media.api-sports.io/football/players/387128.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 188644,
@@ -2074,8 +1904,7 @@
    "number": 27,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/281826.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 217262,
@@ -2086,8 +1915,7 @@
    "number": 31,
    "nationality": "Austria",
    "photo": "https://media.api-sports.io/football/players/362813.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 292956,
@@ -2098,8 +1926,7 @@
    "number": 50,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/441134.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 298167,
@@ -2110,8 +1937,7 @@
    "number": 85,
    "nationality": "Guinea-Bissau",
    "photo": "https://media.api-sports.io/football/players/626523.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 16275,
@@ -2122,8 +1948,7 @@
    "number": 97,
    "nationality": "Switzerland",
    "photo": "https://media.api-sports.io/football/players/957.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 24119,
@@ -2134,8 +1959,7 @@
    "number": 32,
    "nationality": "Denmark",
    "photo": "https://media.api-sports.io/football/players/15881.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 154031,
@@ -2146,8 +1970,7 @@
    "number": 8,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/288769.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 172413,
@@ -2158,8 +1981,7 @@
    "number": 77,
    "nationality": "Iceland",
    "photo": "https://media.api-sports.io/football/players/89520.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 203350,
@@ -2170,8 +1992,7 @@
    "number": 4,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/405239.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 279548,
@@ -2182,8 +2003,7 @@
    "number": 11,
    "nationality": "Switzerland",
    "photo": "https://media.api-sports.io/football/players/475672.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 292420,
@@ -2194,8 +2014,7 @@
    "number": 71,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/611384.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2499,
@@ -2206,8 +2025,7 @@
    "number": 25,
    "nationality": "Ivory Coast",
    "photo": "https://media.api-sports.io/football/players/31057.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 67743,
@@ -2218,8 +2036,7 @@
    "number": 18,
    "nationality": "Montenegro",
    "photo": "https://media.api-sports.io/football/players/66761.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 97869,
@@ -2230,8 +2047,7 @@
    "number": 10,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/56396.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 144566,
@@ -2242,8 +2058,7 @@
    "number": 29,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/263481.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 160899,
@@ -2254,8 +2069,7 @@
    "number": 17,
    "nationality": "Austria",
    "photo": "https://media.api-sports.io/football/players/162561.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 274222,
@@ -2266,8 +2080,7 @@
    "number": null,
    "nationality": "Italy",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 2475,
@@ -2278,8 +2091,7 @@
    "number": 49,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31037.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2819,
@@ -2290,8 +2102,7 @@
    "number": 12,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/91488.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 101415,
@@ -2302,8 +2113,7 @@
    "number": 1,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/46988.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 143,
@@ -2314,8 +2124,7 @@
    "number": 25,
    "nationality": "Switzerland",
    "photo": "https://media.api-sports.io/football/players/5.png",
-   "tier": 2,
-   "level": "easy"
+   "tier": 2
   },
   {
    "id": 193,
@@ -2326,8 +2135,7 @@
    "number": 31,
    "nationality": "Germany",
    "photo": "https://media.api-sports.io/football/players/24953.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 1834,
@@ -2338,8 +2146,7 @@
    "number": 95,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31009.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 3313,
@@ -2350,8 +2157,7 @@
    "number": 6,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/626.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 3364,
@@ -2362,8 +2168,7 @@
    "number": 28,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/2725.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 11224,
@@ -2374,8 +2179,7 @@
    "number": 30,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/10238.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 30821,
@@ -2386,8 +2190,7 @@
    "number": 32,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31010.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 80775,
@@ -2398,8 +2201,7 @@
    "number": 99,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/19235.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 1754,
@@ -2410,8 +2212,7 @@
    "number": 20,
    "nationality": "Turkey",
    "photo": "https://media.api-sports.io/football/players/1640.png",
-   "tier": 2,
-   "level": "easy"
+   "tier": 2
   },
   {
    "id": 1911,
@@ -2422,8 +2223,7 @@
    "number": 23,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30558.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 2097,
@@ -2434,8 +2234,7 @@
    "number": 7,
    "nationality": "Poland",
    "photo": "https://media.api-sports.io/football/players/329.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 7795,
@@ -2446,8 +2245,7 @@
    "number": 22,
    "nationality": "Armenia",
    "photo": "https://media.api-sports.io/football/players/1457.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 7873,
@@ -2458,8 +2256,7 @@
    "number": 21,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/293.png",
-   "tier": 1,
-   "level": "medium"
+   "tier": 1
   },
   {
    "id": 115074,
@@ -2470,8 +2267,7 @@
    "number": 11,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/10077.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 154013,
@@ -2482,8 +2278,7 @@
    "number": 8,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/348205.png",
-   "tier": 1,
-   "level": "medium"
+   "tier": 1
   },
   {
    "id": 168656,
@@ -2494,8 +2289,7 @@
    "number": 17,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/270509.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 188920,
@@ -2506,8 +2300,7 @@
    "number": 5,
    "nationality": "Serbia",
    "photo": "https://media.api-sports.io/football/players/342230.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 3220,
@@ -2518,8 +2311,7 @@
    "number": 10,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/217.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 8685,
@@ -2530,8 +2322,7 @@
    "number": 9,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/21509.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 152738,
@@ -2542,8 +2333,7 @@
    "number": 14,
    "nationality": "Ivory Coast",
    "photo": "https://media.api-sports.io/football/players/275651.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 215433,
@@ -2554,8 +2344,7 @@
    "number": 94,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/345808.png",
-   "tier": 1,
-   "level": "medium"
+   "tier": 1
   },
   {
    "id": 2023,
@@ -2566,8 +2355,7 @@
    "number": 23,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/850.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 3086,
@@ -2578,8 +2366,7 @@
    "number": 25,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31354.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 92854,
@@ -2590,8 +2377,7 @@
    "number": 1,
    "nationality": "Poland",
    "photo": "https://media.api-sports.io/football/players/15573.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 1106,
@@ -2602,8 +2388,7 @@
    "number": 3,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/30497.png",
-   "tier": 1,
-   "level": "medium"
+   "tier": 1
   },
   {
    "id": 2027,
@@ -2614,8 +2399,7 @@
    "number": 24,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/861.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 4393,
@@ -2626,8 +2410,7 @@
    "number": 6,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/19263.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 22113,
@@ -2638,8 +2421,7 @@
    "number": 26,
    "nationality": "Colombia",
    "photo": "https://media.api-sports.io/football/players/1929.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 29622,
@@ -2650,8 +2432,7 @@
    "number": 2,
    "nationality": "Turkey",
    "photo": "https://media.api-sports.io/football/players/22222.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 121860,
@@ -2662,8 +2443,7 @@
    "number": 32,
    "nationality": "Colombia",
    "photo": "https://media.api-sports.io/football/players/125674.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 124865,
@@ -2674,8 +2454,7 @@
    "number": 20,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/127011.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 141295,
@@ -2686,8 +2465,7 @@
    "number": 15,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/162188.png",
-   "tier": 1,
-   "level": "medium"
+   "tier": 1
   },
   {
    "id": 153130,
@@ -2698,8 +2476,7 @@
    "number": 4,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/268341.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 1751,
@@ -2710,8 +2487,7 @@
    "number": 5,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30533.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 6507,
@@ -2722,8 +2498,7 @@
    "number": 22,
    "nationality": "USA",
    "photo": "https://media.api-sports.io/football/players/415.png",
-   "tier": 2,
-   "level": "easy"
+   "tier": 2
   },
   {
    "id": 7693,
@@ -2734,8 +2509,7 @@
    "number": 8,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/36899.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 33525,
@@ -2746,8 +2520,7 @@
    "number": 12,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/47522.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 99251,
@@ -2758,8 +2531,7 @@
    "number": 19,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/116.png",
-   "tier": 1,
-   "level": "medium"
+   "tier": 1
   },
   {
    "id": 170391,
@@ -2770,8 +2542,7 @@
    "number": 29,
    "nationality": "Senegal",
    "photo": "https://media.api-sports.io/football/players/237129.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 2105,
@@ -2782,8 +2553,7 @@
    "number": 14,
    "nationality": "Poland",
    "photo": "https://media.api-sports.io/football/players/333.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 4121,
@@ -2794,8 +2564,7 @@
    "number": 13,
    "nationality": "Ivory Coast",
    "photo": "https://media.api-sports.io/football/players/30531.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 8708,
@@ -2806,8 +2575,7 @@
    "number": 9,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/21104.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 8990,
@@ -2818,8 +2586,7 @@
    "number": 11,
    "nationality": "Kosovo",
    "photo": "https://media.api-sports.io/football/players/48392.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 45680,
@@ -2830,8 +2597,7 @@
    "number": 31,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/26315.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 133547,
@@ -2842,8 +2608,7 @@
    "number": 27,
    "nationality": "Germany",
    "photo": "https://media.api-sports.io/football/players/158054.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 150791,
@@ -2854,8 +2619,7 @@
    "number": 7,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/161585.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 191712,
@@ -2866,8 +2630,7 @@
    "number": 10,
    "nationality": "Turkey",
    "photo": "https://media.api-sports.io/football/players/339883.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 263662,
@@ -2878,8 +2641,7 @@
    "number": 18,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/451504.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 272213,
@@ -2890,8 +2652,7 @@
    "number": 17,
    "nationality": "Bosnia-Herzegovina",
    "photo": "https://media.api-sports.io/football/players/395559.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 43190,
@@ -2902,8 +2663,7 @@
    "number": 35,
    "nationality": "Greece",
    "photo": "https://media.api-sports.io/football/players/26644.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 118438,
@@ -2914,8 +2674,7 @@
    "number": 55,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/63934.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 192109,
@@ -2926,8 +2685,7 @@
    "number": 47,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/408625.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 219746,
@@ -2938,8 +2696,7 @@
    "number": 40,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/431413.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 267,
@@ -2950,8 +2707,7 @@
    "number": 23,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/1702.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 1740,
@@ -2962,8 +2718,7 @@
    "number": null,
    "nationality": "Italy",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 1803,
@@ -2974,8 +2729,7 @@
    "number": 3,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30554.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2065,
@@ -2986,8 +2740,7 @@
    "number": null,
    "nationality": "Spain",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 2069,
@@ -2998,8 +2751,7 @@
    "number": 77,
    "nationality": "Montenegro",
    "photo": "https://media.api-sports.io/football/players/1844.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2168,
@@ -3010,8 +2762,7 @@
    "number": null,
    "nationality": "Algeria",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 2358,
@@ -3022,8 +2773,7 @@
    "number": 29,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30866.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 67886,
@@ -3034,8 +2784,7 @@
    "number": 5,
    "nationality": "Suriname",
    "photo": "https://media.api-sports.io/football/players/37117.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 80459,
@@ -3046,8 +2795,7 @@
    "number": 17,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/41577.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 134835,
@@ -3058,8 +2806,7 @@
    "number": 37,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/14701.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 175839,
@@ -3070,8 +2817,7 @@
    "number": 15,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/342651.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 212456,
@@ -3082,8 +2828,7 @@
    "number": 25,
    "nationality": "Denmark",
    "photo": "https://media.api-sports.io/football/players/350857.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 272768,
@@ -3094,8 +2839,7 @@
    "number": 76,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/407916.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2200,
@@ -3106,8 +2850,7 @@
    "number": 16,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31173.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 2329,
@@ -3118,8 +2861,7 @@
    "number": 32,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/1852.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 97537,
@@ -3130,8 +2872,7 @@
    "number": 24,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/38749.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 111220,
@@ -3142,8 +2883,7 @@
    "number": 6,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30784.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 147781,
@@ -3154,8 +2894,7 @@
    "number": 7,
    "nationality": "Nigeria",
    "photo": "https://media.api-sports.io/football/players/144740.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 187476,
@@ -3166,8 +2905,7 @@
    "number": 21,
    "nationality": "Morocco",
    "photo": "https://media.api-sports.io/football/players/333116.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 216566,
@@ -3178,8 +2916,7 @@
    "number": 28,
    "nationality": "Poland",
    "photo": "https://media.api-sports.io/football/players/405241.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 286550,
@@ -3190,8 +2927,7 @@
    "number": 71,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/483662.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 295763,
@@ -3202,8 +2938,7 @@
    "number": 8,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/568028.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2016,
@@ -3214,8 +2949,7 @@
    "number": 9,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31094.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 2158,
@@ -3226,8 +2960,7 @@
    "number": 10,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30937.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 3851,
@@ -3238,8 +2971,7 @@
    "number": 80,
    "nationality": "Iceland",
    "photo": "https://media.api-sports.io/football/players/2799.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 128007,
@@ -3250,8 +2982,7 @@
    "number": 11,
    "nationality": "Denmark",
    "photo": "https://media.api-sports.io/football/players/135519.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 152787,
@@ -3262,8 +2993,7 @@
    "number": 22,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/286474.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 171448,
@@ -3274,8 +3004,7 @@
    "number": 14,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/133729.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 274812,
@@ -3286,8 +3015,7 @@
    "number": 63,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/436244.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 82003,
@@ -3298,8 +3026,7 @@
    "number": 22,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30392.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 136714,
@@ -3310,8 +3037,7 @@
    "number": 40,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/180762.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 191638,
@@ -3322,8 +3048,7 @@
    "number": 30,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/335117.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 1839,
@@ -3334,8 +3059,7 @@
    "number": 15,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30420.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 8698,
@@ -3346,8 +3070,7 @@
    "number": 34,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/21090.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 42613,
@@ -3358,8 +3081,7 @@
    "number": 14,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/91358.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 97151,
@@ -3370,8 +3092,7 @@
    "number": 5,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/6221.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 152734,
@@ -3382,8 +3103,7 @@
    "number": 29,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/286473.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 204310,
@@ -3394,8 +3114,7 @@
    "number": 3,
    "nationality": "Senegal",
    "photo": "https://media.api-sports.io/football/players/203483.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 212729,
@@ -3406,8 +3125,7 @@
    "number": 37,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/428237.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 272065,
@@ -3418,8 +3136,7 @@
    "number": 7,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/432610.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 272754,
@@ -3430,8 +3147,7 @@
    "number": 27,
    "nationality": "Switzerland",
    "photo": "https://media.api-sports.io/football/players/499380.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 290728,
@@ -3442,8 +3158,7 @@
    "number": 72,
    "nationality": "Slovenia",
    "photo": "https://media.api-sports.io/football/players/576948.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 92051,
@@ -3454,8 +3169,7 @@
    "number": 10,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/628.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 97894,
@@ -3466,8 +3180,7 @@
    "number": 41,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/881.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 165900,
@@ -3478,8 +3191,7 @@
    "number": 16,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/308836.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 171123,
@@ -3490,8 +3202,7 @@
    "number": 80,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/322630.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 191285,
@@ -3502,8 +3213,7 @@
    "number": 32,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/362752.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 289179,
@@ -3514,8 +3224,7 @@
    "number": 47,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/595817.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 31881,
@@ -3526,8 +3235,7 @@
    "number": 11,
    "nationality": "Sweden",
    "photo": "https://media.api-sports.io/football/players/48193.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 140773,
@@ -3538,8 +3246,7 @@
    "number": 19,
    "nationality": "Mali",
    "photo": "https://media.api-sports.io/football/players/194750.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 165857,
@@ -3550,8 +3257,7 @@
    "number": 9,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/194905.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 184455,
@@ -3562,8 +3268,7 @@
    "number": 20,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/292543.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 204288,
@@ -3574,8 +3279,7 @@
    "number": 23,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/301924.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 282455,
@@ -3586,8 +3290,7 @@
    "number": 25,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/472572.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 299423,
@@ -3598,8 +3301,7 @@
    "number": 76,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/483670.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 302118,
@@ -3610,8 +3312,7 @@
    "number": 7,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/552828.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 2275,
@@ -3622,8 +3323,7 @@
    "number": 32,
    "nationality": "Serbia",
    "photo": "https://media.api-sports.io/football/players/31156.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 2344,
@@ -3634,8 +3334,7 @@
    "number": 1,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/312.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 74378,
@@ -3646,8 +3345,7 @@
    "number": 14,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/32172.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 301044,
@@ -3658,8 +3356,7 @@
    "number": 1,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/568114.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 1842,
@@ -3670,8 +3367,7 @@
    "number": 37,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/862.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 2280,
@@ -3682,8 +3378,7 @@
    "number": 4,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31226.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 2487,
@@ -3694,8 +3389,7 @@
    "number": 22,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31042.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 23127,
@@ -3706,8 +3400,7 @@
    "number": 13,
    "nationality": "Kosovo",
    "photo": "https://media.api-sports.io/football/players/1314.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 32754,
@@ -3718,8 +3411,7 @@
    "number": 17,
    "nationality": "Uruguay",
    "photo": "https://media.api-sports.io/football/players/47254.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 53281,
@@ -3730,8 +3422,7 @@
    "number": 31,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/37604.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 170426,
@@ -3742,8 +3433,7 @@
    "number": 5,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/95.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 176758,
@@ -3754,8 +3444,7 @@
    "number": 16,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/237066.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 188308,
@@ -3766,8 +3455,7 @@
    "number": 2,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/348532.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 214546,
@@ -3778,8 +3466,7 @@
    "number": 35,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/388547.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 3654,
@@ -3790,8 +3477,7 @@
    "number": 11,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/629.png",
-   "tier": 3,
-   "level": "easy"
+   "tier": 3
   },
   {
    "id": 7905,
@@ -3802,8 +3488,7 @@
    "number": 8,
    "nationality": "Scotland",
    "photo": "https://media.api-sports.io/football/players/903.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 8354,
@@ -3814,8 +3499,7 @@
    "number": 99,
    "nationality": "Cameroon",
    "photo": "https://media.api-sports.io/football/players/3406.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 33628,
@@ -3826,8 +3510,7 @@
    "number": 68,
    "nationality": "Slovakia",
    "photo": "https://media.api-sports.io/football/players/47439.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 126289,
@@ -3838,8 +3521,7 @@
    "number": 6,
    "nationality": "Scotland",
    "photo": "https://media.api-sports.io/football/players/130423.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 176944,
@@ -3850,8 +3532,7 @@
    "number": 26,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/347395.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 2193,
@@ -3862,8 +3543,7 @@
    "number": 21,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/219.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 7565,
@@ -3874,8 +3554,7 @@
    "number": 70,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/544.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 7571,
@@ -3886,8 +3565,7 @@
    "number": 7,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/552.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 40305,
@@ -3898,8 +3576,7 @@
    "number": 20,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/199089.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 152770,
@@ -3910,8 +3587,7 @@
    "number": 19,
    "nationality": "Denmark",
    "photo": "https://media.api-sports.io/football/players/288006.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 181795,
@@ -3922,8 +3598,7 @@
    "number": 23,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/312615.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 220542,
@@ -3934,8 +3609,7 @@
    "number": 27,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/310943.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 302853,
@@ -3946,8 +3620,7 @@
    "number": 38,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/610910.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 1993,
@@ -3958,8 +3631,7 @@
    "number": 93,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/189.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 65480,
@@ -3970,8 +3642,7 @@
    "number": 40,
    "nationality": "Nigeria",
    "photo": "https://media.api-sports.io/football/players/143648.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 84089,
@@ -3982,8 +3653,7 @@
    "number": 41,
    "nationality": "Poland",
    "photo": "https://media.api-sports.io/football/players/126896.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 777,
@@ -3994,8 +3664,7 @@
    "number": 77,
    "nationality": "Cameroon",
    "photo": "https://media.api-sports.io/football/players/20656.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 822,
@@ -4006,8 +3675,7 @@
    "number": 11,
    "nationality": "Ivory Coast",
    "photo": "https://media.api-sports.io/football/players/22007.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2996,
@@ -4018,8 +3686,7 @@
    "number": 59,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/162907.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 8111,
@@ -4030,8 +3697,7 @@
    "number": 27,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/18797.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 8462,
@@ -4042,8 +3708,7 @@
    "number": 28,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/656.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 9204,
@@ -4054,8 +3719,7 @@
    "number": 23,
    "nationality": "Kosovo",
    "photo": "https://media.api-sports.io/football/players/8586.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 172425,
@@ -4066,8 +3730,7 @@
    "number": 13,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/315249.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 187208,
@@ -4078,8 +3741,7 @@
    "number": 14,
    "nationality": "Ireland",
    "photo": "https://media.api-sports.io/football/players/320335.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 252872,
@@ -4090,8 +3752,7 @@
    "number": 16,
    "nationality": "Germany",
    "photo": "https://media.api-sports.io/football/players/422156.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 7567,
@@ -4102,8 +3763,7 @@
    "number": 32,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/541.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 8917,
@@ -4114,8 +3774,7 @@
    "number": 30,
    "nationality": "Georgia",
    "photo": "https://media.api-sports.io/football/players/8481.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 10887,
@@ -4126,8 +3785,7 @@
    "number": 4,
    "nationality": "Slovenia",
    "photo": "https://media.api-sports.io/football/players/7591.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 31065,
@@ -4138,8 +3796,7 @@
    "number": 8,
    "nationality": "Sweden",
    "photo": "https://media.api-sports.io/football/players/48047.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 64243,
@@ -4150,8 +3807,7 @@
    "number": 24,
    "nationality": "Poland",
    "photo": "https://media.api-sports.io/football/players/1939.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 150522,
@@ -4162,8 +3818,7 @@
    "number": 6,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/182560.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 187404,
@@ -4174,8 +3829,7 @@
    "number": 38,
    "nationality": "Scotland",
    "photo": "https://media.api-sports.io/football/players/343558.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 202335,
@@ -4186,8 +3840,7 @@
    "number": 46,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/332308.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 202427,
@@ -4198,8 +3851,7 @@
    "number": 20,
    "nationality": "Colombia",
    "photo": "https://media.api-sports.io/football/players/411171.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 215588,
@@ -4210,8 +3862,7 @@
    "number": null,
    "nationality": "Slovenia",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 2013,
@@ -4222,8 +3873,7 @@
    "number": 10,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/786.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 3896,
@@ -4234,8 +3884,7 @@
    "number": 9,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/19185.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 84493,
@@ -4246,8 +3895,7 @@
    "number": 15,
    "nationality": "Ivory Coast",
    "photo": "https://media.api-sports.io/football/players/1134.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 216841,
@@ -4258,8 +3906,7 @@
    "number": null,
    "nationality": "Serbia",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 274050,
@@ -4270,8 +3917,7 @@
    "number": 7,
    "nationality": "Senegal",
    "photo": "https://media.api-sports.io/football/players/434410.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 285327,
@@ -4282,8 +3928,7 @@
    "number": 45,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/493365.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 2789,
@@ -4294,8 +3939,7 @@
    "number": 28,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/557120.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 2891,
@@ -4306,8 +3950,7 @@
    "number": 96,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30611.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 42026,
@@ -4318,8 +3961,7 @@
    "number": 23,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31565.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 140823,
@@ -4330,8 +3972,7 @@
    "number": 1,
    "nationality": "Serbia",
    "photo": "https://media.api-sports.io/football/players/162445.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2386,
@@ -4342,8 +3983,7 @@
    "number": 70,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31390.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 7466,
@@ -4354,8 +3994,7 @@
    "number": 5,
    "nationality": "Suriname",
    "photo": "https://media.api-sports.io/football/players/37144.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 99811,
@@ -4366,8 +4005,7 @@
    "number": 14,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/1482.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 111555,
@@ -4378,8 +4016,7 @@
    "number": 17,
    "nationality": "Germany",
    "photo": "https://media.api-sports.io/football/players/25061.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 122265,
@@ -4390,8 +4027,7 @@
    "number": 4,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/14704.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 161310,
@@ -4402,8 +4038,7 @@
    "number": 15,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/774.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 172822,
@@ -4414,8 +4049,7 @@
    "number": 25,
    "nationality": "Morocco",
    "photo": "https://media.api-sports.io/football/players/326183.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 187435,
@@ -4426,8 +4060,7 @@
    "number": 20,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/375321.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 188464,
@@ -4438,8 +4071,7 @@
    "number": 18,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/275394.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 189534,
@@ -4450,8 +4082,7 @@
    "number": 3,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/373825.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 210811,
@@ -4462,8 +4093,7 @@
    "number": 2,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/421807.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 250630,
@@ -4474,8 +4104,7 @@
    "number": 16,
    "nationality": "Ghana",
    "photo": "https://media.api-sports.io/football/players/466346.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 288731,
@@ -4486,8 +4115,7 @@
    "number": 95,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/610145.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 2194,
@@ -4498,8 +4126,7 @@
    "number": 32,
    "nationality": "Ghana",
    "photo": "https://media.api-sports.io/football/players/30532.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 16794,
@@ -4510,8 +4137,7 @@
    "number": 21,
    "nationality": "Iceland",
    "photo": "https://media.api-sports.io/football/players/28744.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 23703,
@@ -4522,8 +4148,7 @@
    "number": 26,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/1266.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 32115,
@@ -4534,8 +4159,7 @@
    "number": 71,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/107153.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 77078,
@@ -4546,8 +4170,7 @@
    "number": 6,
    "nationality": "USA",
    "photo": "https://media.api-sports.io/football/players/51266.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 98606,
@@ -4558,8 +4181,7 @@
    "number": 19,
    "nationality": "Switzerland",
    "photo": "https://media.api-sports.io/football/players/1014.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 156554,
@@ -4570,8 +4192,7 @@
    "number": 55,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/162010.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 191518,
@@ -4582,8 +4203,7 @@
    "number": 30,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/342025.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 193620,
@@ -4594,8 +4214,7 @@
    "number": 8,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/415517.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 270450,
@@ -4606,8 +4225,7 @@
    "number": 77,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/445973.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 291141,
@@ -4618,8 +4236,7 @@
    "number": 36,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/513179.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 10519,
@@ -4630,8 +4247,7 @@
    "number": 29,
    "nationality": "Germany",
    "photo": "https://media.api-sports.io/football/players/26438.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 82132,
@@ -4642,8 +4258,7 @@
    "number": 45,
    "nationality": "Nigeria",
    "photo": "https://media.api-sports.io/football/players/57446.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 98549,
@@ -4654,8 +4269,7 @@
    "number": 10,
    "nationality": "Ecuador",
    "photo": "https://media.api-sports.io/football/players/25414.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 182768,
@@ -4666,8 +4280,7 @@
    "number": 7,
    "nationality": "Kosovo",
    "photo": "https://media.api-sports.io/football/players/318546.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 254708,
@@ -4678,8 +4291,7 @@
    "number": 56,
    "nationality": "Poland",
    "photo": "https://media.api-sports.io/football/players/425255.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 40309,
@@ -4690,8 +4302,7 @@
    "number": 12,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30882.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 171130,
@@ -4702,8 +4313,7 @@
    "number": 91,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/322859.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 172293,
@@ -4714,8 +4324,7 @@
    "number": 22,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/327774.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 177072,
@@ -4726,8 +4335,7 @@
    "number": 12,
    "nationality": "Bosnia-Herzegovina",
    "photo": "https://media.api-sports.io/football/players/351324.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 315,
@@ -4738,8 +4346,7 @@
    "number": 25,
    "nationality": "Nigeria",
    "photo": "https://media.api-sports.io/football/players/25366.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 73064,
@@ -4750,8 +4357,7 @@
    "number": 71,
    "nationality": "Serbia",
    "photo": "https://media.api-sports.io/football/players/349.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 136640,
@@ -4762,8 +4368,7 @@
    "number": 30,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/180586.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 148672,
@@ -4774,8 +4379,7 @@
    "number": 20,
    "nationality": "Gabon",
    "photo": "https://media.api-sports.io/football/players/191417.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 167734,
@@ -4786,8 +4390,7 @@
    "number": 5,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/312208.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 176891,
@@ -4798,8 +4401,7 @@
    "number": 2,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/162570.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 177393,
@@ -4810,8 +4412,7 @@
    "number": 90,
    "nationality": "Cameroon",
    "photo": "https://media.api-sports.io/football/players/179399.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 186575,
@@ -4822,8 +4423,7 @@
    "number": 79,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/379504.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 189227,
@@ -4834,8 +4434,7 @@
    "number": 3,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/353613.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 216483,
@@ -4846,8 +4445,7 @@
    "number": 74,
    "nationality": "Egypt",
    "photo": "https://media.api-sports.io/football/players/381812.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 404,
@@ -4858,8 +4456,7 @@
    "number": 27,
    "nationality": "Austria",
    "photo": "https://media.api-sports.io/football/players/719.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2107,
@@ -4870,8 +4467,7 @@
    "number": 24,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31219.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2296,
@@ -4882,8 +4478,7 @@
    "number": 92,
    "nationality": "Ivory Coast",
    "photo": "https://media.api-sports.io/football/players/30513.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 16346,
@@ -4894,8 +4489,7 @@
    "number": 10,
    "nationality": "Austria",
    "photo": "https://media.api-sports.io/football/players/7562.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 40471,
@@ -4906,8 +4500,7 @@
    "number": 10,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31982.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 40786,
@@ -4918,8 +4511,7 @@
    "number": 14,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/32011.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 153097,
@@ -4930,8 +4522,7 @@
    "number": 73,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/281096.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 171274,
@@ -4942,8 +4533,7 @@
    "number": 34,
    "nationality": "Morocco",
    "photo": "https://media.api-sports.io/football/players/203777.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 217676,
@@ -4954,8 +4544,7 @@
    "number": 70,
    "nationality": "Albania",
    "photo": "https://media.api-sports.io/football/players/335102.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 263933,
@@ -4966,8 +4555,7 @@
    "number": 16,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/422153.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 120722,
@@ -4978,8 +4566,7 @@
    "number": 89,
    "nationality": "Slovakia",
    "photo": "https://media.api-sports.io/football/players/61211.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 129635,
@@ -4990,8 +4577,7 @@
    "number": 11,
    "nationality": "Romania",
    "photo": "https://media.api-sports.io/football/players/126892.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 169216,
@@ -5002,8 +4588,7 @@
    "number": 9,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/314254.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 192114,
@@ -5014,8 +4599,7 @@
    "number": 40,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/348533.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 211564,
@@ -5026,8 +4610,7 @@
    "number": 17,
    "nationality": "Georgia",
    "photo": "https://media.api-sports.io/football/players/311251.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 245324,
@@ -5038,8 +4621,7 @@
    "number": 7,
    "nationality": "Algeria",
    "photo": "https://media.api-sports.io/football/players/334915.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2178,
@@ -5050,8 +4632,7 @@
    "number": 12,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30518.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 41384,
@@ -5062,8 +4643,7 @@
    "number": 80,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30519.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 81179,
@@ -5074,8 +4654,7 @@
    "number": 49,
    "nationality": "Kosovo",
    "photo": "https://media.api-sports.io/football/players/616.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 288538,
@@ -5086,8 +4665,7 @@
    "number": 22,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/613213.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 10206,
@@ -5098,8 +4676,7 @@
    "number": 15,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/1902.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 53403,
@@ -5110,8 +4687,7 @@
    "number": 21,
    "nationality": "Indonesia",
    "photo": "https://media.api-sports.io/football/players/37651.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 105441,
@@ -5122,8 +4698,7 @@
    "number": 6,
    "nationality": "Poland",
    "photo": "https://media.api-sports.io/football/players/40582.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 117370,
@@ -5134,8 +4709,7 @@
    "number": 5,
    "nationality": "Guinea-Bissau",
    "photo": "https://media.api-sports.io/football/players/41371.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 122407,
@@ -5146,8 +4720,7 @@
    "number": 3,
    "nationality": "Scotland",
    "photo": "https://media.api-sports.io/football/players/135526.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 125523,
@@ -5158,8 +4731,7 @@
    "number": 26,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/127802.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 126768,
@@ -5170,8 +4742,7 @@
    "number": 20,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/129119.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 128331,
@@ -5182,8 +4753,7 @@
    "number": 16,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/290546.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 177039,
@@ -5194,8 +4764,7 @@
    "number": 70,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/342055.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 265154,
@@ -5206,8 +4775,7 @@
    "number": null,
    "nationality": "Spain",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 295707,
@@ -5218,8 +4786,7 @@
    "number": 36,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/626711.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 3438,
@@ -5230,8 +4797,7 @@
    "number": 18,
    "nationality": "Serbia",
    "photo": "https://media.api-sports.io/football/players/902.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 44033,
@@ -5242,8 +4808,7 @@
    "number": 42,
    "nationality": "Norway",
    "photo": "https://media.api-sports.io/football/players/39143.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 119163,
@@ -5254,8 +4819,7 @@
    "number": 8,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/68407.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 147020,
@@ -5266,8 +4830,7 @@
    "number": null,
    "nationality": "Italy",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 177734,
@@ -5278,8 +4841,7 @@
    "number": 90,
    "nationality": "Canada",
    "photo": "https://media.api-sports.io/football/players/328046.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 183018,
@@ -5290,8 +4852,7 @@
    "number": 17,
    "nationality": "Montenegro",
    "photo": "https://media.api-sports.io/football/players/339872.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 188791,
@@ -5302,8 +4863,7 @@
    "number": 55,
    "nationality": "Ghana",
    "photo": "https://media.api-sports.io/football/players/353609.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 189844,
@@ -5314,8 +4874,7 @@
    "number": 35,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/343562.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 250948,
@@ -5326,8 +4885,7 @@
    "number": 50,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/455245.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 264821,
@@ -5338,8 +4896,7 @@
    "number": 46,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/382448.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2202,
@@ -5350,8 +4907,7 @@
    "number": 10,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30537.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2203,
@@ -5362,8 +4918,7 @@
    "number": 77,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30849.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 8822,
@@ -5374,8 +4929,7 @@
    "number": 45,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/2215.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 105081,
@@ -5386,8 +4940,7 @@
    "number": 9,
    "nationality": "Scotland",
    "photo": "https://media.api-sports.io/football/players/126690.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 114054,
@@ -5398,8 +4951,7 @@
    "number": 94,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/215.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 191379,
@@ -5410,8 +4962,7 @@
    "number": 25,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/347265.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 245405,
@@ -5422,8 +4973,7 @@
    "number": 19,
    "nationality": "Denmark",
    "photo": "https://media.api-sports.io/football/players/264739.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 1331,
@@ -5434,8 +4984,7 @@
    "number": 20,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/80296.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2684,
@@ -5446,8 +4995,7 @@
    "number": null,
    "nationality": "Italy",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 97893,
@@ -5458,8 +5006,7 @@
    "number": 81,
    "nationality": "Uruguay",
    "photo": "https://media.api-sports.io/football/players/56266.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 217847,
@@ -5470,8 +5017,7 @@
    "number": 76,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/565709.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 229851,
@@ -5482,8 +5028,7 @@
    "number": 26,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/419871.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 1776,
@@ -5494,8 +5039,7 @@
    "number": 3,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30396.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 23287,
@@ -5506,8 +5050,7 @@
    "number": 44,
    "nationality": "Albania",
    "photo": "https://media.api-sports.io/football/players/14329.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 30823,
@@ -5518,8 +5061,7 @@
    "number": 5,
    "nationality": "Switzerland",
    "photo": "https://media.api-sports.io/football/players/48372.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 123689,
@@ -5530,8 +5072,7 @@
    "number": 23,
    "nationality": "Equatorial Guinea",
    "photo": "https://media.api-sports.io/football/players/122468.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 138174,
@@ -5542,8 +5083,7 @@
    "number": 2,
    "nationality": "Scotland",
    "photo": "https://media.api-sports.io/football/players/138417.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 160756,
@@ -5554,8 +5094,7 @@
    "number": 45,
    "nationality": "Algeria",
    "photo": "https://media.api-sports.io/football/players/303362.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 217391,
@@ -5566,8 +5105,7 @@
    "number": 15,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/396637.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 251135,
@@ -5578,8 +5116,7 @@
    "number": 29,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/437093.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2230,
@@ -5590,8 +5127,7 @@
    "number": 8,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30810.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 7843,
@@ -5602,8 +5138,7 @@
    "number": 10,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/842.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 102336,
@@ -5614,8 +5149,7 @@
    "number": 21,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/41892.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 131119,
@@ -5626,8 +5160,7 @@
    "number": null,
    "nationality": "England",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 157120,
@@ -5638,8 +5171,7 @@
    "number": 28,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/36895.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 171586,
@@ -5650,8 +5182,7 @@
    "number": 11,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/161859.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 172940,
@@ -5662,8 +5193,7 @@
    "number": 6,
    "nationality": "Turkey",
    "photo": "https://media.api-sports.io/football/players/336573.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 179558,
@@ -5674,8 +5204,7 @@
    "number": 22,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/270507.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 190831,
@@ -5686,8 +5215,7 @@
    "number": 66,
    "nationality": "Lithuania",
    "photo": "https://media.api-sports.io/football/players/343189.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 278014,
@@ -5698,8 +5226,7 @@
    "number": 77,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/471040.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 299182,
@@ -5710,8 +5237,7 @@
    "number": 79,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/579118.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 1789,
@@ -5722,8 +5248,7 @@
    "number": 18,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/30414.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 2271,
@@ -5734,8 +5259,7 @@
    "number": 91,
    "nationality": "Colombia",
    "photo": "https://media.api-sports.io/football/players/2495.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 4119,
@@ -5746,8 +5270,7 @@
    "number": 19,
    "nationality": "Scotland",
    "photo": "https://media.api-sports.io/football/players/19524.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 8768,
@@ -5758,8 +5281,7 @@
    "number": 9,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/123.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 59075,
@@ -5770,8 +5292,7 @@
    "number": 17,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/40405.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 81085,
@@ -5782,8 +5303,7 @@
    "number": 7,
    "nationality": "Morocco",
    "photo": "https://media.api-sports.io/football/players/243.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2751,
@@ -5794,8 +5314,7 @@
    "number": 1,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31717.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 56649,
@@ -5806,8 +5325,7 @@
    "number": 30,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/56459.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 157189,
@@ -5818,8 +5336,7 @@
    "number": 32,
    "nationality": "Romania",
    "photo": "https://media.api-sports.io/football/players/42712.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 283194,
@@ -5830,8 +5347,7 @@
    "number": 1,
    "nationality": "Bulgaria",
    "photo": "https://media.api-sports.io/football/players/446138.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 77469,
@@ -5842,8 +5358,7 @@
    "number": 25,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31543.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 113590,
@@ -5854,8 +5369,7 @@
    "number": 18,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/23253.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 117369,
@@ -5866,8 +5380,7 @@
    "number": 3,
    "nationality": "Ireland",
    "photo": "https://media.api-sports.io/football/players/19738.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 150530,
@@ -5878,8 +5391,7 @@
    "number": 5,
    "nationality": "Germany",
    "photo": "https://media.api-sports.io/football/players/203219.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 185129,
@@ -5890,8 +5402,7 @@
    "number": 17,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/161702.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 190793,
@@ -5902,8 +5413,7 @@
    "number": 2,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/349232.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 213073,
@@ -5914,8 +5424,7 @@
    "number": 4,
    "nationality": "Angola",
    "photo": "https://media.api-sports.io/football/players/291589.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 246341,
@@ -5926,8 +5435,7 @@
    "number": 44,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/455316.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 263220,
@@ -5938,8 +5446,7 @@
    "number": 31,
    "nationality": "Germany",
    "photo": "https://media.api-sports.io/football/players/434081.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 285079,
@@ -5950,8 +5457,7 @@
    "number": 70,
    "nationality": "Germany",
    "photo": "https://media.api-sports.io/football/players/558590.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 8658,
@@ -5962,8 +5468,7 @@
    "number": 29,
    "nationality": "Mali",
    "photo": "https://media.api-sports.io/football/players/1748.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 57805,
@@ -5974,8 +5479,7 @@
    "number": 14,
    "nationality": "Morocco",
    "photo": "https://media.api-sports.io/football/players/56560.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 67697,
@@ -5986,8 +5490,7 @@
    "number": 20,
    "nationality": "Serbia",
    "photo": "https://media.api-sports.io/football/players/46170.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 125069,
@@ -5998,8 +5501,7 @@
    "number": 16,
    "nationality": "Israel",
    "photo": "https://media.api-sports.io/football/players/126974.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 170915,
@@ -6010,8 +5512,7 @@
    "number": 77,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/197779.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 176076,
@@ -6022,8 +5523,7 @@
    "number": 8,
    "nationality": "Togo",
    "photo": "https://media.api-sports.io/football/players/280431.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 177262,
@@ -6034,8 +5534,7 @@
    "number": 79,
    "nationality": "Mauritania",
    "photo": "https://media.api-sports.io/football/players/334925.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 188103,
@@ -6046,8 +5545,7 @@
    "number": 10,
    "nationality": "Albania",
    "photo": "https://media.api-sports.io/football/players/335071.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 226967,
@@ -6058,8 +5556,7 @@
    "number": 28,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/387537.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 286314,
@@ -6070,8 +5567,7 @@
    "number": 80,
    "nationality": "Bosnia-Herzegovina",
    "photo": "https://media.api-sports.io/football/players/340179.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 8475,
@@ -6082,8 +5578,7 @@
    "number": 69,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/120.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 116223,
@@ -6094,8 +5589,7 @@
    "number": 50,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/6662.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 145690,
@@ -6106,8 +5600,7 @@
    "number": 9,
    "nationality": "Serbia",
    "photo": "https://media.api-sports.io/football/players/264122.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 153292,
@@ -6118,8 +5611,7 @@
    "number": 99,
    "nationality": "Switzerland",
    "photo": "https://media.api-sports.io/football/players/277862.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 167394,
@@ -6130,8 +5622,7 @@
    "number": 11,
    "nationality": "Ivory Coast",
    "photo": "https://media.api-sports.io/football/players/8643.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 299289,
@@ -6142,8 +5633,7 @@
    "number": 7,
    "nationality": "Denmark",
    "photo": "https://media.api-sports.io/football/players/479776.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 299291,
@@ -6154,8 +5644,7 @@
    "number": 22,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/589789.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 56657,
@@ -6166,8 +5655,7 @@
    "number": 20,
    "nationality": "Senegal",
    "photo": "https://media.api-sports.io/football/players/31191.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 146639,
@@ -6178,8 +5666,7 @@
    "number": 1,
    "nationality": "Sweden",
    "photo": "https://media.api-sports.io/football/players/193328.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 252930,
@@ -6190,8 +5677,7 @@
    "number": 43,
    "nationality": "Slovenia",
    "photo": "https://media.api-sports.io/football/players/388883.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 20842,
@@ -6202,8 +5688,7 @@
    "number": 6,
    "nationality": "Bulgaria",
    "photo": "https://media.api-sports.io/football/players/10997.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 40611,
@@ -6214,8 +5699,7 @@
    "number": 19,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30708.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 53190,
@@ -6226,8 +5710,7 @@
    "number": 7,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/41324.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 137506,
@@ -6238,8 +5721,7 @@
    "number": 44,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/193270.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 215525,
@@ -6250,8 +5732,7 @@
    "number": 2,
    "nationality": "Georgia",
    "photo": "https://media.api-sports.io/football/players/318053.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 216023,
@@ -6262,8 +5743,7 @@
    "number": 4,
    "nationality": "Poland",
    "photo": "https://media.api-sports.io/football/players/384543.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 217553,
@@ -6274,8 +5754,7 @@
    "number": 3,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/342018.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 267944,
@@ -6286,8 +5765,7 @@
    "number": 60,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/448977.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 270867,
@@ -6298,8 +5776,7 @@
    "number": 24,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/384423.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 283944,
@@ -6310,8 +5787,7 @@
    "number": 5,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/436239.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 1852,
@@ -6322,8 +5798,7 @@
    "number": 28,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30431.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2836,
@@ -6334,8 +5809,7 @@
    "number": 32,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/30436.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 42347,
@@ -6346,8 +5820,7 @@
    "number": 26,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31532.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 42760,
@@ -6358,8 +5831,7 @@
    "number": 90,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/56851.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 56853,
@@ -6370,8 +5842,7 @@
    "number": 27,
    "nationality": "Germany",
    "photo": "https://media.api-sports.io/football/players/56293.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 189196,
@@ -6382,8 +5853,7 @@
    "number": 21,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/394438.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 206715,
@@ -6394,8 +5864,7 @@
    "number": 14,
    "nationality": "Nigeria",
    "photo": "https://media.api-sports.io/football/players/408635.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 229280,
@@ -6406,8 +5875,7 @@
    "number": 8,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/421859.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 290137,
@@ -6418,8 +5886,7 @@
    "number": 80,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/613450.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 1757,
@@ -6430,8 +5897,7 @@
    "number": 10,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/1649.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 3040,
@@ -6442,8 +5908,7 @@
    "number": 47,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/30603.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 3637,
@@ -6454,8 +5919,7 @@
    "number": 17,
    "nationality": "Senegal",
    "photo": "https://media.api-sports.io/football/players/213.png",
-   "tier": 3,
-   "level": "medium"
+   "tier": 3
   },
   {
    "id": 99859,
@@ -6466,8 +5930,7 @@
    "number": 16,
    "nationality": "Belgium",
    "photo": "https://media.api-sports.io/football/players/85.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 153632,
@@ -6478,8 +5941,7 @@
    "number": 22,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/237090.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 220574,
@@ -6490,8 +5952,7 @@
    "number": 11,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/284242.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 252836,
@@ -6502,8 +5963,7 @@
    "number": 9,
    "nationality": "Portugal",
    "photo": "https://media.api-sports.io/football/players/340547.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 265567,
@@ -6514,8 +5974,7 @@
    "number": 46,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/380691.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2715,
@@ -6526,8 +5985,7 @@
    "number": 22,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31719.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 9186,
@@ -6538,8 +5996,7 @@
    "number": 1,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/8574.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 135555,
@@ -6550,8 +6007,7 @@
    "number": 97,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/18959.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 2187,
@@ -6562,8 +6018,7 @@
    "number": 18,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31073.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 7810,
@@ -6574,8 +6029,7 @@
    "number": 99,
    "nationality": "England",
    "photo": "https://media.api-sports.io/football/players/19720.png",
-   "tier": 1,
-   "level": "medium"
+   "tier": 1
   },
   {
    "id": 9471,
@@ -6586,8 +6040,7 @@
    "number": 2,
    "nationality": "Germany",
    "photo": "https://media.api-sports.io/football/players/26301.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 40265,
@@ -6598,8 +6051,7 @@
    "number": 13,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/32034.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 114212,
@@ -6610,8 +6062,7 @@
    "number": 28,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/14266.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 144283,
@@ -6622,8 +6073,7 @@
    "number": 27,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/197448.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 169670,
@@ -6634,8 +6084,7 @@
    "number": 16,
    "nationality": "Brazil",
    "photo": "https://media.api-sports.io/football/players/309792.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 189493,
@@ -6646,8 +6095,7 @@
    "number": 3,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/336560.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 244860,
@@ -6658,8 +6106,7 @@
    "number": 53,
    "nationality": "DR Congo",
    "photo": "https://media.api-sports.io/football/players/288112.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 247056,
@@ -6670,8 +6117,7 @@
    "number": 4,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/386305.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 2196,
@@ -6682,8 +6128,7 @@
    "number": null,
    "nationality": "Italy",
    "photo": null,
-   "tier": 3,
-   "level": null
+   "tier": 3
   },
   {
    "id": 32449,
@@ -6694,8 +6139,7 @@
    "number": 6,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/47085.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 101350,
@@ -6706,8 +6150,7 @@
    "number": 8,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/659.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 115245,
@@ -6718,8 +6161,7 @@
    "number": 21,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/31056.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 124620,
@@ -6730,8 +6172,7 @@
    "number": 7,
    "nationality": "France",
    "photo": "https://media.api-sports.io/football/players/162266.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 156912,
@@ -6742,8 +6183,7 @@
    "number": 20,
    "nationality": "Croatia",
    "photo": "https://media.api-sports.io/football/players/295026.png",
-   "tier": 1,
-   "level": "medium"
+   "tier": 1
   },
   {
    "id": 179159,
@@ -6754,8 +6194,7 @@
    "number": 5,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/288699.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 203511,
@@ -6766,8 +6205,7 @@
    "number": 10,
    "nationality": "Argentina",
    "photo": "https://media.api-sports.io/football/players/350037.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 250600,
@@ -6778,8 +6216,7 @@
    "number": 15,
    "nationality": "Sweden",
    "photo": "https://media.api-sports.io/football/players/459029.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 264826,
@@ -6790,8 +6227,7 @@
    "number": 30,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/410396.png",
-   "tier": 3,
-   "level": "hard"
+   "tier": 3
   },
   {
    "id": 2171,
@@ -6802,8 +6238,7 @@
    "number": 90,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/877.png",
-   "tier": 1,
-   "level": "easy"
+   "tier": 1
   },
   {
    "id": 43285,
@@ -6814,8 +6249,7 @@
    "number": 9,
    "nationality": "Greece",
    "photo": "https://media.api-sports.io/football/players/26845.png",
-   "tier": 2,
-   "level": "medium"
+   "tier": 2
   },
   {
    "id": 178165,
@@ -6826,8 +6260,7 @@
    "number": 42,
    "nationality": "Netherlands",
    "photo": "https://media.api-sports.io/football/players/354533.png",
-   "tier": 2,
-   "level": "hard"
+   "tier": 2
   },
   {
    "id": 218474,
@@ -6838,8 +6271,7 @@
    "number": 11,
    "nationality": "Senegal",
    "photo": "https://media.api-sports.io/football/players/400948.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 270254,
@@ -6850,8 +6282,7 @@
    "number": 17,
    "nationality": "Spain",
    "photo": "https://media.api-sports.io/football/players/443162.png",
-   "tier": 1,
-   "level": "hard"
+   "tier": 1
   },
   {
    "id": 300833,
@@ -6862,8 +6293,7 @@
    "number": 12,
    "nationality": "Italy",
    "photo": "https://media.api-sports.io/football/players/681919.png",
-   "tier": 3,
-   "level": null
+   "tier": 3
   }
  ]
 }

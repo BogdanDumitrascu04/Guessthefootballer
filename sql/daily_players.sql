@@ -11,14 +11,6 @@ as $$
     select (moment at time zone 'Europe/Bucharest')::date;
 $$;
 
--- A round of the day can still be finished until 01:00 the next day, so a start at 23:58 is not a lost day.
-create or replace function daily_round_open(daily_on date, moment timestamptz default now()) returns boolean
-language sql
-stable
-as $$
-    select daily_on >= daily_date(moment - interval '1 hour');
-$$;
-
 create table if not exists daily_players (
     day       date    primary key,
     season_id text    not null references seasons (id),
@@ -27,26 +19,28 @@ create table if not exists daily_players (
     unique (season_id, player_id) -- nobody is picked twice in a season
 );
 
--- Rows: a day can be read once it has begun, so for the browser tomorrow's row does not exist.
--- Today's player is readable because the browser compares the guesses; once the server does that, "<=" becomes "<".
+-- Rows: a day can be read once it is over, so for the browser today's and tomorrow's rows do not exist; the page shows
+-- yesterday's player. Today's round is played through start_day_round() (rounds.sql), which keeps the player hidden.
 alter table daily_players enable row level security;
 
 drop policy if exists "read the days that have begun" on daily_players;
-create policy "read the days that have begun" on daily_players for select to anon, authenticated
-    using (day <= (select daily_date())); -- in a sub-select it is worked out once per query, not once per row
+drop policy if exists "read the days that are over" on daily_players;
+create policy "read the days that are over" on daily_players for select to anon, authenticated
+    using (day < (select daily_date())); -- in a sub-select it is worked out once per query, not once per row
 
 -- Supabase gives the browser roles every right by default; nobody writes the calendar from a browser.
 revoke all on daily_players from anon, authenticated;
 grant select on daily_players to anon, authenticated;
 
--- Today's row and the time left until the next one, so that the page needs neither the phone's clock nor its time zone.
--- security_invoker: the policy above still applies to whoever asks.
-create or replace view daily_today with (security_invoker = true) as
+-- Today's league and the time left until the next player, so that the page needs neither the phone's clock nor its time
+-- zone. Without the player: the view runs with its owner's rights, past the policy above, so it shows only what anyone
+-- may know. Dropped first, because "create or replace" cannot take a column away.
+drop view if exists daily_today;
+create view daily_today as
 select
     day,
     season_id,
     league_id,
-    player_id,
     ceil(extract(epoch from (day + 1)::timestamp at time zone 'Europe/Bucharest' - now()))::integer as seconds_left
 from daily_players
 where day = daily_date();

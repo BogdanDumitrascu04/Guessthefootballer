@@ -5,7 +5,7 @@ import json
 import pytest
 
 from scripts.build_fame import suggestion
-from scripts.build_season import LEAGUES, OUT_DIR, assign_levels, level_of
+from scripts.build_season import LEAGUES, PRIVATE_DIR, assign_levels, level_of
 
 
 def row(suggested, correction=""):
@@ -45,7 +45,7 @@ def test_new_players_are_hard_and_incomplete_ones_are_never_hidden():
 def levels():
     found = {}
     for league_id, _ in LEAGUES.values():
-        for p in json.loads((OUT_DIR / f"{league_id}.json").read_text(encoding="utf-8"))["players"]:
+        for p in json.loads((PRIVATE_DIR / f"{league_id}.json").read_text(encoding="utf-8"))["players"]:
             found[p["name"]] = p["level"]
     return found
 
@@ -59,6 +59,6 @@ def test_the_famous_veterans_are_easy_and_the_unknown_are_not():
 
 def test_every_league_can_hide_a_player_on_every_level():
     for league_id, _ in LEAGUES.values():
-        players = json.loads((OUT_DIR / f"{league_id}.json").read_text(encoding="utf-8"))["players"]
+        players = json.loads((PRIVATE_DIR / f"{league_id}.json").read_text(encoding="utf-8"))["players"]
         for level in ("easy", "medium", "hard"):
             assert any(p["level"] == level and p["number"] is not None and p["age"] is not None for p in players), (league_id, level)

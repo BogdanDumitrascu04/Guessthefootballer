@@ -1,5 +1,6 @@
 """Tests for the player of the day: sql/daily_players.sql (which day it is, the calendar, who may see it),
-sql/daily_rounds.sql (one round a day, the streak; both need SUPABASE_DB_URL in .env) and scripts/plan_daily.py.
+sql/daily_rounds.sql (the streak; both need SUPABASE_DB_URL in .env) and scripts/plan_daily.py. The round of the day
+itself is played through start_day_round(), in tests/test_rounds.py.
 """
 
 import re
@@ -51,20 +52,6 @@ def test_the_day_changes_at_midnight_in_romania(db, moment, day):
     assert db.execute("select daily_date(%s::timestamptz)::text", [moment]).fetchone() == (day,)
 
 
-@pytest.mark.parametrize(
-    "moment, still_open",
-    [
-        ("2026-12-01 21:58:00+00", True),  # 23:58, its own day
-        ("2026-12-01 22:03:00+00", True),  # 00:03 the next day
-        ("2026-12-01 22:59:59+00", True),  # 00:59:59
-        ("2026-12-01 23:00:00+00", False),  # 01:00
-        ("2026-12-02 10:00:00+00", False),
-    ],
-)
-def test_a_round_stays_open_until_one_in_the_morning(db, moment, still_open):
-    assert db.execute("select daily_round_open('2026-12-01', %s::timestamptz)", [moment]).fetchone() == (still_open,)
-
-
 def test_the_countdown_ends_exactly_when_the_day_changes(calendar):
     day, left = calendar.execute("select day, seconds_left from daily_today").fetchone()
     after = "select daily_date(now() + make_interval(secs => %s))"
@@ -76,12 +63,18 @@ def test_the_countdown_ends_exactly_when_the_day_changes(calendar):
 
 
 @pytest.mark.parametrize("user", [None, BOGDAN], ids=["visitor", "player"])
-def test_the_browser_sees_the_past_and_today_never_tomorrow(calendar, user):
-    last_day = today(calendar)
+def test_the_browser_sees_only_the_days_that_are_over(calendar, user):
+    day = today(calendar)
     as_player(calendar, user)
-    assert calendar.execute("select count(*), max(day) from daily_players").fetchone() == (11, last_day)
-    assert calendar.execute("select * from daily_players where player_id > %s", [TODAYS_PLAYER]).fetchall() == []
-    assert calendar.execute("select day, player_id from daily_today").fetchall() == [(last_day, TODAYS_PLAYER)]
+    assert calendar.execute("select count(*), max(day) from daily_players").fetchone() == (10, day - timedelta(days=1))
+    assert calendar.execute("select * from daily_players where player_id >= %s", [TODAYS_PLAYER]).fetchall() == []
+    assert calendar.execute("select day, league_id from daily_today").fetchall() == [(day, "PL")]
+
+
+@pytest.mark.parametrize("user", [None, BOGDAN], ids=["visitor", "player"])
+def test_todays_view_does_not_say_who_is_hidden(calendar, user):
+    as_player(calendar, user)
+    refused(calendar, errors.UndefinedColumn, lambda: calendar.execute("select player_id from daily_today"))
 
 
 @pytest.mark.parametrize("user", [None, BOGDAN], ids=["visitor", "player"])
@@ -189,99 +182,21 @@ def test_the_stars_of_the_season_fill_the_calendar(db):
 def test_the_calendar_takes_the_players_of_the_easy_rounds():
     engine = (PROJECT_DIR / "games" / "guess-the-footballer" / "engine.js").read_text(encoding="utf-8")
     assert re.search(r"dailyMode \? '(\w+)'", engine).group(1) == EASY
-    assert "p.level === difficulty" in engine
+    rounds = (PROJECT_DIR / "sql" / "rounds.sql").read_text(encoding="utf-8")
+    assert "e.level = p_difficulty" in rounds  # the server picks the hidden player by level since 29 Nov 2026
 
 
-# The round of the day.
-
-
-def start_daily(db):
-    return db.execute("select round_id, league_id, player_id, finished_at from start_daily_round()").fetchone()
-
-
-def test_the_round_of_the_day_takes_everything_from_the_calendar(calendar):
-    day = today(calendar)
-    as_player(calendar, BOGDAN)
-    round_id, league, player, finished_at = start_daily(calendar)
-    assert (league, player, finished_at) == ("PL", TODAYS_PLAYER, None)
-    row = calendar.execute(
-        "select user_id, daily_on, league_id, season_id, difficulty from game_results where id = %s", [round_id]
-    ).fetchone()
-    assert row == (BOGDAN, day, "PL", SEASON, "easy")
-
-
-def test_a_second_start_on_the_same_day_gives_back_the_same_round(calendar):
-    as_player(calendar, BOGDAN)
-    first = start_daily(calendar)
-    assert start_daily(calendar) == first
-    assert calendar.execute("select count(*) from game_results").fetchone() == (1,)
-
-
-def test_a_finished_round_of_the_day_cannot_be_played_again(calendar):
-    as_player(calendar, BOGDAN)
-    round_id, *_ = start_daily(calendar)
-    finish(calendar, round_id, guesses=6, won=False)
-    again, _, _, finished_at = start_daily(calendar)
-    assert again == round_id and finished_at is not None
-    refused(calendar, errors.RaiseException, lambda: finish(calendar, again, guesses=1))
-
-
-def test_every_player_has_their_own_round_on_the_same_hidden_player(calendar):
-    as_player(calendar, BOGDAN)
-    mine = start_daily(calendar)
-    as_player(calendar, ANDREI)
-    his = start_daily(calendar)
-    assert mine[0] != his[0] and mine[2] == his[2] == TODAYS_PLAYER
-
-
-def test_the_browser_cannot_choose_the_day_of_a_round(calendar):
-    yesterday = today(calendar) - timedelta(days=1)
-    as_player(calendar, BOGDAN)
-    query = "insert into game_results (league_id, season_id, difficulty, daily_on) values ('PL', '2026-27', 'easy', %s)"
-    refused(calendar, errors.InsufficientPrivilege, lambda: calendar.execute(query, [yesterday]))
+# The round of the day: only the server starts it (rounds.sql). The owner still keeps one a day per player.
 
 
 def test_a_second_round_on_the_same_day_is_refused_even_to_the_owner(calendar):
-    as_player(calendar, BOGDAN)
-    start_daily(calendar)
+    add_day(calendar, BOGDAN, 0, "A")
     as_owner(calendar)
     query = (
         "insert into game_results (user_id, league_id, season_id, difficulty, daily_on)"
         " values (%s, 'PL', '2026-27', 'easy', daily_date())"
     )
     refused(calendar, errors.UniqueViolation, lambda: calendar.execute(query, [BOGDAN]))
-
-
-def test_other_rounds_are_not_limited(calendar):
-    as_player(calendar, BOGDAN)
-    start_daily(calendar)
-    start(calendar)
-    start(calendar)
-    assert calendar.execute("select count(*) from game_results").fetchone() == (3,)
-
-
-def test_a_visitor_cannot_start_a_round_of_the_day(calendar):
-    as_player(calendar, None)
-    refused(calendar, errors.InsufficientPrivilege, lambda: start_daily(calendar))
-
-
-def test_without_a_player_today_there_is_no_round(db):
-    as_player(db, BOGDAN)
-    assert start_daily(db) is None
-    assert db.execute("select count(*) from game_results").fetchone() == (0,)
-
-
-def test_the_calendar_says_who_the_player_was_not_the_browser(calendar):
-    as_player(calendar, BOGDAN)
-    round_id, *_ = start_daily(calendar)
-    assert finish(calendar, round_id, guesses=3, target=99) == 40  # Easy, at the 3rd guess
-    assert calendar.execute("select player_id from user_cards").fetchall() == [(TODAYS_PLAYER,)]
-
-
-def test_other_rounds_still_say_their_own_player(calendar):
-    as_player(calendar, BOGDAN)
-    finish(calendar, start(calendar), target=99)
-    assert calendar.execute("select player_id from user_cards").fetchall() == [(99,)]
 
 
 def add_day(db, user, days_ago, outcome):
@@ -296,13 +211,6 @@ def add_day(db, user, days_ago, outcome):
         " from (select now() - make_interval(days => %s) as at) as moment",
         [user, days_ago, outcome, *result, days_ago],
     )
-
-
-def test_a_round_from_two_days_ago_can_no_longer_be_finished(calendar):
-    add_day(calendar, BOGDAN, 2, "A")
-    as_player(calendar, BOGDAN)
-    [(round_id,)] = calendar.execute("select id from game_results").fetchall()
-    refused(calendar, errors.RaiseException, lambda: finish(calendar, round_id))
 
 
 # The streak.

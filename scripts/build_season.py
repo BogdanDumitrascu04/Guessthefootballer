@@ -31,6 +31,9 @@ AF_DIR = RAW_DIR / "api-football"
 TM_DIR = RAW_DIR / "transfermarkt"
 SEASON = "2026-27"
 OUT_DIR = PROJECT_DIR / "data" / "seasons" / SEASON
+# The same files with each player's level, for the scripts only (load_squads.py, plan_daily.py, build_clues.py): the
+# level says who can be hidden on each difficulty, so it stays out of the public repository and the site.
+PRIVATE_DIR = PROJECT_DIR / "data" / "private" / SEASON
 MANIFEST = PROJECT_DIR / "data" / "manifest.json"
 SECOND_PASS_REPORT = RAW_DIR / "second_pass.txt"
 INCOMPLETE_REPORT = RAW_DIR / "incomplete.txt"
@@ -486,13 +489,15 @@ def main() -> None:
         "new": [],
     }
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    PRIVATE_DIR.mkdir(parents=True, exist_ok=True)
     all_pairs, all_incomplete = [], []
     for code in LEAGUES:
         data, pairs, incomplete = build_league(code, today, team_map, sources)
         all_pairs += pairs
         all_incomplete += incomplete
-        path = OUT_DIR / f"{data['id']}.json"
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        (PRIVATE_DIR / f"{data['id']}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        public = {**data, "players": [{k: v for k, v in p.items() if k != "level"} for p in data["players"]]}
+        (OUT_DIR / f"{data['id']}.json").write_text(json.dumps(public, ensure_ascii=False, indent=1), encoding="utf-8")
         players = data["players"]
         complete = sum(p["photo"] is not None and p["number"] is not None for p in players)
         tiers = [sum(p["tier"] == t for p in players) for t in (1, 2, 3)]

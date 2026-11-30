@@ -20,7 +20,6 @@ const dailyMode = params.has('daily'); // the league and the player then come fr
 let difficulty = dailyMode ? 'easy' : [params.get('difficulty'), localStorage.getItem('gtf-difficulty')].find(d => DIFFICULTIES.includes(d)) ?? 'medium';
 
 let league, players, targetPlayer;
-let clues = {}; // player ID -> [clue 1, clue 2], each a list of facts; seasons without a clues file simply have none
 let currentClues = [];
 let lastRound = null; // what the result page and the account receive
 let roundStart = null; // the promise of this round's row in the account
@@ -67,14 +66,8 @@ async function loadLeague() {
     const info = manifest.leagues.find(l => l.id === (today?.league ?? requestedLeague)) || manifest.leagues[0];
     const askedSeason = today?.season ?? requestedSeason;
     const season = info.seasons.includes(askedSeason) ? askedSeason : manifest.defaultSeason;
-    // Asked together: one after the other, the phone waited for each in turn.
-    [league, clues] = await Promise.all([
-        getJson(`data/seasons/${season}/${info.id}.json`),
-        (manifest.clueSeasons || []).includes(season)
-            ? getJson(`data/seasons/${season}/clues/${info.id}.json`).then(data => data.players, () => ({}))
-            : {},
-        clubBadges.ready,
-    ]);
+    // Asked together: one after the other, the phone waited for each in turn. The clues come only with a round.
+    [league] = await Promise.all([getJson(`data/seasons/${season}/${info.id}.json`), clubBadges.ready]);
     league.info = info;
     league.seasonUsed = season;
     players = league.players;
@@ -246,9 +239,6 @@ async function resumeDaily() {
         playDaily(first);
     } catch (error) {
         console.warn('Round of the day not resumed:', error.message);
-        // Begun before the site moved to the server (no secret for it): it ends in the browser, as it began.
-        const target = players.find(p => p.id === today.playerId);
-        if (today.state === 'open' && target) return resumeBrowserDaily(target);
         dailyState = 'unavailable';
         render();
     }
@@ -262,19 +252,13 @@ function playDaily(first) {
     render();
 }
 
-function resumeBrowserDaily(target, roundId = today.roundId) {
-    const made = (today.guesses ?? []).map(id => players.find(p => p.id === id)).filter(Boolean);
-    beginRound({ target, clues: cluesOf(target), start: Promise.resolve(roundId), made, hints: today.hints ?? [] });
-}
-
-function beginRound({ target, clues, start, made = [], hints = [] }) {
+function beginRound({ target, clues, start }) {
     started = true;
     view = null;
     clearInterval(ticking);
-    guesses = [...made];
+    guesses = [];
     lastRound = null;
     revealedHints.clear();
-    for (const key of hints) revealedHints.add(key);
     roundOver = false;
     message = null;
     saveState = null;
@@ -293,16 +277,6 @@ function beginRound({ target, clues, start, made = [], hints = [] }) {
     closeSuggestions();
     render();
     focusInput();
-}
-
-// Every player has his own two clues, chosen for his level (scripts/build_clues.py), so a round of the day is the same for all.
-function cluesOf(player) {
-    return clues[player.id] ?? [];
-}
-
-// After a reload, the round of the day goes on from here.
-function keepProgress() {
-    if (today) daily.keep(today.day, guesses, [...revealedHints]);
 }
 
 function focusInput() {
@@ -453,17 +427,7 @@ function checkGuess() {
     }
 
     inputBox.value = '';
-    if (view) return guessOnServer(guessedPlayer);
-    guesses.push(guessedPlayer);
-    animateLast = true;
-    keepProgress();
-    if (guessedPlayer === targetPlayer || guesses.length >= MAX_ATTEMPTS) {
-        endRound();
-    } else {
-        message = attemptsLeft();
-        focusInput();
-    }
-    render();
+    if (view) guessOnServer(guessedPlayer); // the server checks every guess; without a round there is nothing to check
 }
 
 function attemptsLeft() {
@@ -517,7 +481,7 @@ function endRound() {
         clues: currentClues,
     });
     if (today) daily.finish(lastRound);
-    revealAfter(view ? saveServerRound(lastRound) : saveRound(roundStart, lastRound), lastRound);
+    revealAfter(saveServerRound(lastRound), lastRound);
     showEnd();
 }
 
@@ -528,17 +492,12 @@ function showFinished(round) {
     targetPlayer = round.target;
     guesses = round.guesses;
     currentClues = round.clues;
-    if (dailyState === 'unsaved') { // the connection was lost at the end of the round
-        roundStart = Promise.resolve(today.roundId);
-        revealAfter(saveRound(roundStart, round), round);
-    } else {
-        if (today.guest) saveState = currentUser ? 'guest' : 'signedOut';
-        else if (currentUser) {
-            saveState = 'saved';
-            loadCardNote(round);
-        }
-        showReveal();
+    if (today.guest) saveState = currentUser ? 'guest' : 'signedOut';
+    else if (currentUser) {
+        saveState = 'saved';
+        loadCardNote(round);
     }
+    showReveal();
     showEnd();
     render();
 }
@@ -594,33 +553,6 @@ function revealAfter(saved, round) {
 function showReveal() {
     const win = isWon(lastRound) ? { guesses: guesses.length, date: today ? daily.dateOf(today.day) : new Date() } : null;
     revealBox.replaceChildren(createReveal(targetPlayer, { season: league.seasonUsed, win, lost: !win, compact: phone.matches }));
-}
-
-async function saveRound(start, round) {
-    const setState = state => {
-        if (start !== roundStart) return; // "Restart" was pressed meanwhile: this message belongs to the old round
-        saveState = state;
-        renderMessage();
-    };
-    try {
-        const roundId = await start;
-        if (!roundId && currentUser) return setState(today ? 'guest' : null);
-        if (!roundId) return setState('signedOut');
-        setState('saving');
-        await saveRoundEnd(roundId, round);
-        setState('saved');
-        if (today) loadDailyFacts();
-        loadCardNote(round);
-        if (isWon(round) && round.target.id) {
-            // The round is saved either way; without its card the result still shows as before.
-            await import('./album/round-win.js')
-                .then(album => album.showRoundCard(round, roundId, () => lastRound === round))
-                .catch(error => console.warn('Card not shown:', error.message));
-        }
-    } catch (error) {
-        console.warn('Round not saved:', error.message);
-        setState('failed');
-    }
 }
 
 // The database has the result already; the page adds the code the profile opens, then turns the card over.
@@ -876,12 +808,7 @@ function addClueUnlock(card) {
 
 // Opens a hint, then shows what it cost where it was opened.
 async function openHint(key, cost, over) {
-    if (view) {
-        if (waiting || !(await openOnServer(key))) return;
-    } else {
-        revealedHints.add(key);
-        keepProgress();
-    }
+    if (!view || waiting || !(await openOnServer(key))) return;
     renderHints();
     renderClue();
     showPointsLost(cost, over, key === 'more' ? document.querySelector('#clue .clue-card') : hintsBox);
@@ -909,7 +836,7 @@ function createHint(key, after) {
         chip.className = 'hint-chip revealed';
         chip.disabled = true;
         label.textContent = name;
-        const shown = !view ? targetPlayer[key] : key === 'team' ? view.hints.team.club : view.hints.age;
+        const shown = key === 'team' ? view.hints.team.club : view.hints.age;
         if (key === 'team') value.appendChild(createTeamLogo(shown, 'hint-logo'));
         value.append(String(shown));
     } else if (guesses.length >= after) {

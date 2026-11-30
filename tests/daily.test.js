@@ -25,10 +25,10 @@ test('an account goes on with its round only in the browser that has the guesses
     assert.deepEqual(decide({ userId: 'ana', row, record: record() }), { state: 'elsewhere' });
 });
 
-test('a round that ended without reaching the database is sent again', () => {
+test('a round the browser thinks over but the database does not is asked of the database again', () => {
     const row = { id: 'r1', finished_at: null, round_code: null };
     const mine = record({ userId: 'ana', roundId: 'r1', code: 'abc' });
-    assert.deepEqual(decide({ userId: 'ana', row, record: mine }), { state: 'unsaved', code: 'abc', roundId: 'r1' });
+    assert.equal(decide({ userId: 'ana', row, record: mine }).state, 'open');
 });
 
 test('a finished round comes from the account, whatever the browser remembers', () => {

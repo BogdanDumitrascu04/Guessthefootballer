@@ -46,19 +46,27 @@ def test_points_follow_the_same_table_as_the_game(db, case):
     assert db.execute("select points from game_results where id = %s", [round_id]).fetchone() == (case["points"],)
 
 
-def test_a_round_cannot_be_finished_twice(db):
+@pytest.mark.parametrize(
+    "action, error",
+    [
+        ("insert into game_results (league_id, season_id, difficulty) values ('PL', '2026-27', 'easy')",
+         errors.InsufficientPrivilege),
+        ("select finish_round(gen_random_uuid(), 1, 0, true, 7, 'x')", errors.UndefinedFunction),
+        ("select start_daily_round()", errors.UndefinedFunction),
+        ("select daily_round_open(current_date)", errors.UndefinedFunction),
+    ],
+    ids=["insert", "finish_round", "start_daily_round", "daily_round_open"],
+)
+def test_the_browsers_own_door_is_closed(db, action, error):
     as_player(db, BOGDAN)
-    round_id = start(db)
-    finish(db, round_id, guesses=6, won=False)
-    refused(db, errors.RaiseException, lambda: finish(db, round_id, guesses=1))
+    refused(db, error, lambda: db.execute(action))
 
 
-def test_other_players_cannot_see_or_finish_my_rounds(db):
+def test_other_players_cannot_see_my_rounds(db):
     as_player(db, BOGDAN)
-    round_id = start(db)
+    start(db)
     as_player(db, ANDREI)
     assert db.execute("select count(*) from game_results").fetchone() == (0,)
-    refused(db, errors.RaiseException, lambda: finish(db, round_id))
 
 
 def test_rounds_cannot_be_changed_or_deleted_even_by_their_player(db):
@@ -80,7 +88,7 @@ def test_rounds_cannot_be_changed_or_deleted_even_by_their_player(db):
         ("points", 9999, errors.GeneratedAlways),  # nobody can write a generated column, so this check comes first
     ],
 )
-def test_the_browser_cannot_choose_the_owner_the_limit_the_time_or_the_result(db, column, value, error):
+def test_the_browser_cannot_write_a_round_whatever_the_columns(db, column, value, error):
     as_player(db, BOGDAN)
     query = sql.SQL(
         "insert into game_results (league_id, season_id, difficulty, {}) values ('PL', '2026-27', 'easy', %s)"
@@ -90,11 +98,11 @@ def test_the_browser_cannot_choose_the_owner_the_limit_the_time_or_the_result(db
 
 def test_a_visitor_who_is_not_logged_in_can_do_nothing(db):
     as_player(db, BOGDAN)
-    round_id = start(db)
+    start(db)
     as_player(db, None)
     refused(db, errors.InsufficientPrivilege, lambda: db.execute("select * from game_results"))
-    refused(db, errors.InsufficientPrivilege, lambda: start(db))
-    refused(db, errors.InsufficientPrivilege, lambda: finish(db, round_id))
+    query = "insert into game_results (league_id, season_id, difficulty) values ('PL', '2026-27', 'easy')"
+    refused(db, errors.InsufficientPrivilege, lambda: db.execute(query))
 
 
 @pytest.mark.parametrize("league, season", [("premier-league", "2026-27"), ("PL", "2030-31")])
@@ -116,11 +124,10 @@ def test_unknown_difficulty_is_refused(db):
         {"guesses": 3, "won": False},  # lost before the last guess
         {"hints": 4},  # three hints exist: the second clue, the team, the age
         {"code": "x" * 4001},
-        {"code": None},  # finished without the code, so the profile could not open it
         {"code": ""},
         {"code": "<script>alert(1)</script>"},  # the profile puts the code in links
     ],
-    ids=["no-guess", "over-limit", "lost-early", "four-hints", "huge-code", "no-code", "empty-code", "foreign-text"],
+    ids=["no-guess", "over-limit", "lost-early", "four-hints", "huge-code", "empty-code", "foreign-text"],
 )
 def test_impossible_results_are_refused(db, result):
     as_player(db, BOGDAN)

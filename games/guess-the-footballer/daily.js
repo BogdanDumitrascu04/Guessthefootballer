@@ -55,7 +55,6 @@ const daily = (() => {
         if (row?.finished_at) return { state: 'done', code: row.round_code, roundId: row.id };
         if (row) {
             if (mine?.roundId !== row.id) return { state: 'elsewhere' };
-            if (mine.code) return { state: 'unsaved', code: mine.code, roundId: row.id };
             return { state: 'open', roundId: row.id, guesses: mine.guesses, hints: mine.hints };
         }
         if (!mine || (mine.userId && userId)) return { state: 'new' }; // the account has no round today, whoever played here
@@ -82,47 +81,22 @@ const daily = (() => {
         return LEAGUES.find(league => league.code === row.league_id)?.slug;
     }
 
-    // A round begun before midnight can still be ended for a while; the database says for how long.
-    async function stillOpen(record, today) {
-        if (!record || record.code || record.day >= today) return null;
-        return (await ask(supabaseClient.rpc('daily_round_open', { daily_on: record.day }))) ? dayRow(record.day) : null;
-    }
-
     // Null when the calendar has no player for today.
     async function load() {
         await accountReady;
         const userId = currentUser?.id ?? null;
-        const now = await ask(supabaseClient.from('daily_today').select('day, season_id, league_id, player_id, seconds_left').maybeSingle());
+        // Today's league and clock, never the player: he stays hidden until the round ends (rounds.sql).
+        const now = await ask(supabaseClient.from('daily_today').select('day, season_id, league_id, seconds_left').maybeSingle());
         if (!now) return null;
-        const record = readRecord();
-        const unfinished = await stillOpen(record, now.day);
-        const shown = unfinished ?? now;
-        const row = userId ? await accountRow(shown.day, userId) : null;
+        const row = userId ? await accountRow(now.day, userId) : null;
         return {
-            day: shown.day,
-            season: shown.season_id,
-            league: leagueOf(shown),
-            playerId: shown.player_id,
-            endsAt: unfinished ? 0 : Date.now() + now.seconds_left * 1000, // 0: the next player is already here
+            day: now.day,
+            season: now.season_id,
+            league: leagueOf(now),
+            endsAt: Date.now() + now.seconds_left * 1000,
             userId,
-            ...decide({ day: shown.day, userId, row, record }),
+            ...decide({ day: now.day, userId, row, record: readRecord() }),
         };
-    }
-
-    // "moved": the page no longer shows what the database says (midnight, another tab), so it has to be loaded again.
-    async function start(today) {
-        const begin = round => writeRecord({ userId: today.userId, guesses: [], hints: [], ...round });
-        const record = readRecord();
-        if (!today.userId) {
-            if (record?.day === today.day || Date.now() >= today.endsAt) return { moved: true };
-            begin({ day: today.day, roundId: null });
-            return { roundId: null };
-        }
-        const round = await ask(supabaseClient.rpc('start_daily_round').maybeSingle());
-        if (!round) throw new Error('no player of the day');
-        const playedHere = record?.roundId === round.round_id;
-        if (!playedHere) begin({ day: round.day, roundId: round.round_id });
-        return { roundId: round.round_id, moved: playedHere || Boolean(round.finished_at) || round.day !== today.day };
     }
 
     // A round played on the server: this browser keeps only its ID (a visitor resumes it with get_round()) and, at the
@@ -137,10 +111,6 @@ const daily = (() => {
     function update(day, changes) {
         const record = readRecord();
         if (record?.day === day) writeRecord({ ...record, ...changes });
-    }
-
-    function keep(day, guesses, hints) {
-        update(day, { guesses: guesses.map(player => player.id), hints });
     }
 
     function finish(round) {
@@ -203,7 +173,7 @@ const daily = (() => {
         for (const event of ['DOMContentLoaded', 'languagechange', 'accountchange']) document.addEventListener(event, paintCards);
     }
 
-    return { load, start, track, keep, finish, yesterday, createCountdown, dateOf, pickOfDay, timeLeft, decide, romanianDay, dayBefore, todayScore };
+    return { load, track, finish, yesterday, createCountdown, dateOf, pickOfDay, timeLeft, decide, romanianDay, dayBefore, todayScore };
 })();
 
 if (typeof module !== 'undefined') module.exports = daily;

@@ -1,5 +1,4 @@
-// Rounds in the player's account (sql/game_results.sql): a row when the round starts, the result once it ends.
-// A round that is started and never finished stays in the account as lost.
+// What the player's account reads back (sql/game_results.sql): the rounds are written only by the server (rounds.sql).
 
 // The game's league names, the football-data.org codes the database uses, and the names shown on the profile.
 const LEAGUES = [
@@ -9,35 +8,6 @@ const LEAGUES = [
     { slug: 'serie-a', code: 'SA', name: 'Serie A' },
     { slug: 'ligue-1', code: 'FL1', name: 'Ligue 1' },
 ];
-
-// Resolves to the round's ID, or null when nobody is signed in: a round begun before signing in has no honest start.
-async function saveRoundStart({ league, season, difficulty }) {
-    await accountReady;
-    const code = LEAGUES.find(l => l.slug === league)?.code;
-    if (!currentUser || !code) return null;
-    const { data, error } = await supabaseClient
-        .from('game_results')
-        .insert({ league_id: code, season_id: season, difficulty })
-        .select('id')
-        .single();
-    if (error) throw error;
-    return data.id;
-}
-
-// The database works out the points itself; a different number here means the two formulas have drifted apart.
-async function saveRoundEnd(roundId, round) {
-    const { data: points, error } = await supabaseClient.rpc('finish_round', {
-        p_round_id: roundId,
-        p_guesses: round.guesses.length,
-        p_hints_used: round.hints.length,
-        p_won: isWon(round),
-        p_target_player_id: round.target.id,
-        p_round_code: encodeRound(round),
-    });
-    if (error) throw error;
-    if (points !== roundPoints(round)) console.warn(`Points differ: database ${points}, game ${roundPoints(round)}`);
-    return points;
-}
 
 async function hasCard(playerId) {
     const { data, error } = await supabaseClient

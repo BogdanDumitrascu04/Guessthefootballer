@@ -306,7 +306,9 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 - [x] după testul pe iPhone (29 nov, decis de Bogdan): runda de 90 de secunde (`rounds.sql`, ceasul arată 1:30) și indiciul la o jumătate de treaptă (varianta A: `roundPoints()`, `game_results.sql` cu `set expression`, care recalculează și rundele vechi; `points_cases.json`); 50 de teste JS trec
 - [x] Bogdan a răspuns corect la cele 2 întrebări, a aplicat schema și a urcat `a41a66c`; verificat pe site-ul live ca vizitator: versiunea nouă, „90 de secunde”, ceasul pornește de la 1:30
 - [ ] de confirmat: testele pe bază (`test_game_results.py`, `test_rounds.py`)
-- [ ] scoatem calea veche: nivelul și indiciile din fișierele publice, `player_id` din `daily_today`, `finish_round()`, `start_daily_round()` și `insert` din browser
+- [x] cerința lui Bogdan pentru scoaterea căii vechi (29 nov) + ce lipsea (view-ul refăcut, drop explicit, scripturile citesc din privat, ordinea: site înaintea schemei)
+- [x] calea veche scoasă, SCRISĂ, NECOMISĂ (29 nov): `drop` pentru `finish_round()`, `start_daily_round()`, `daily_round_open()`; fără drept și fără politică de `insert` pe `game_results`; `daily_players` se citește doar pentru zilele trecute; `daily_today` fără `player_id`; pagina joacă doar prin server; nivelul și indiciile în `data/private/` (ignorat de git), `level` scos din fișierele publice; teste pe bază rescrise (119 trec în `test_game_results` + `test_daily`, 217 cu `test_rounds`, `test_squads`, `test_schema`), 54 JS, 88 Python; verificat local ca vizitator (ziua: start, încercare, refresh; runda: încercare, indiciul 2)
+- [ ] Bogdan: explicația + review cu alt AI; apoi **întâi push-ul site-ului, apoi** `apply_schema.py`
 - [ ] aceeași schemă și aceleași loturi pe baza aplicației (`--db GTF_APP_DB_URL`)
 
 ## Etapa 18 — Prima pagină și Legătura (29 nov)
@@ -323,7 +325,7 @@ Făcută pe 5 nov, înaintea Supabase, pe datele din JSON (2024-25). Testată lo
 - [x] review: observațiile 3 și 4 reparate (omonimii au o singură intrare, fără cifre; scriptul nu mai suprascrie `links.json` cu o listă goală); observația 2 era greșită
 - [x] primul test al lui Bogdan (29 nov): parcursul prea greu → nivelul perechii = clubul mai puțin cunoscut, perechi cunoscute până la runda 10, fără același club în ultimele două perechi; la final nu se mai repetă lista greșelilor; 54 de teste JS și 61 Python trec, 3.000 de jocuri simulate
 - [x] Bogdan a testat din nou (29 nov): merge
-- [ ] commit + push (Bogdan)
+- [x] commit + push (Bogdan): `cc71e7f`, live din 29 nov
 - Regula (decis de Bogdan, 29 nov): nivelul unui club = locul din clasamentul final 2025-26 (1–3 ușor, 4–6 puțin mai greu, 7–10 mediu, restul și cluburile din afara primei ligi greu); rundele 1–3 ușor, 4–6, 7–10, 11+ greu; un club din nivelul rundei ajunge, de la runda 14 ambele. Trebuie tabelul de meciuri (`games.csv.gz`, 5 MB) din același set public
 
 ## După

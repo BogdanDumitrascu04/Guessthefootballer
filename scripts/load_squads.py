@@ -1,10 +1,10 @@
 """Loads the season's squads into the database: the clubs, the players, one row per player and club, the clues.
 
 The source is the files the site already uses, so the database shows what the game shows:
-- data/seasons/<season>/<league>.json: who is in the game, with number, position, tier, level and the search name;
+- data/private/<season>/<league>.json: who is in the game, with number, position, tier, level and the search name;
 - data/raw/<code>_<season>.json (football-data.org): each player's club, by ID, and his date of birth;
 - data/album/: the exact position, the club names the game shows and the country codes (build_album.py);
-- data/seasons/<season>/clues/: the two clues of each player (build_clues.py), read only through a round (rounds.sql).
+- data/private/<season>/clues/: the two clues of each player (build_clues.py), read only through a round (rounds.sql).
 A transfer closes the old row and opens a new one: update_squads() in sql/squads.sql.
 
 Run from the project folder, after build_season.py and build_album.py; the site's database unless --db says otherwise:
@@ -132,7 +132,7 @@ def clue_rows(clues: dict, entries: list) -> list:
 
 def from_files() -> tuple[list, list, list, list, list]:
     """(clubs, players, entries, clues, notes) from the files of the season: the game's, football-data.org's, the album's."""
-    season_dir = PROJECT_DIR / "data" / "seasons" / SEASON
+    season_dir = PROJECT_DIR / "data" / "private" / SEASON  # with the levels and the clues (build_season.py)
     raw = {code: read(RAW_DIR / f"{code}_{SEASON}.json") for code in LEAGUES}
     season = {code: read(season_dir / f"{name}.json") for code, (name, _) in LEAGUES.items()}
     album = read(ALBUM_DIR / "index.json")

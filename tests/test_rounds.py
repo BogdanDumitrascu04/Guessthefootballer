@@ -12,7 +12,7 @@ from psycopg import errors
 
 from scripts.apply_schema import PROJECT_DIR
 from scripts.load_squads import write
-from tests.accounts import ANDREI, BOGDAN, CODE, as_owner, as_player, finish, needs_database, refused
+from tests.accounts import ANDREI, BOGDAN, CODE, as_owner, as_player, needs_database, refused
 
 pytestmark = needs_database
 
@@ -245,7 +245,7 @@ def test_a_hint_cannot_open_before_its_guesses(world, name):
     refused(world, errors.RaiseException, lambda: hint(world, round_id, name))
 
 
-def test_each_hint_gives_its_value_and_costs_one_step(world):
+def test_each_hint_gives_its_value_and_costs_half_a_step(world):
     as_player(world, BOGDAN)
     round_id = start(world)["round_id"]
     for player in WRONG[:4]:
@@ -315,7 +315,8 @@ def test_a_visitors_rounds_are_deleted_a_day_later(world):
 def test_the_browser_cannot_finish_a_server_round_itself(world):
     as_player(world, BOGDAN)
     round_id = start(world)["round_id"]
-    refused(world, errors.RaiseException, lambda: finish(world, round_id, guesses=1, won=True, target=SAKA))
+    refused(world, errors.InsufficientPrivilege, lambda: world.execute(
+        "update game_results set won = true, guesses = 1, finished_at = now() where id = %s", [round_id]))
 
 
 @pytest.mark.parametrize("helper", ["round_view(uuid)", "close_if_late(uuid)", "hide_player(uuid, integer, text)"])
